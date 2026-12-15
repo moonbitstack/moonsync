@@ -76,6 +76,8 @@ pub fn[T] Tx::read(self : Tx, tv : TVar[T]) -> T {
 
 ///|
 pub fn[T] Tx::write(self : Tx, tv : TVar[T], value : T) -> Unit {
+  let prev_tx = tv.staged_tx
+  let prev_val = tv.staged_val
   tv.staged_tx = self.id
   tv.staged_val = Some(value)
   self.commits.push(fn() {
@@ -86,8 +88,8 @@ pub fn[T] Tx::write(self : Tx, tv : TVar[T], value : T) -> Unit {
   })
   self.rollbacks.push(fn() {
     if tv.staged_tx == self.id {
-      tv.staged_val = None
-      tv.staged_tx = 0L
+      tv.staged_val = prev_val
+      tv.staged_tx = prev_tx
     }
   })
 }

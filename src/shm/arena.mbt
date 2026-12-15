@@ -197,6 +197,9 @@ pub fn ShmSample::read_bytes(self : ShmSample) -> Bytes raise @sync.SyncError {
 
 ///|
 pub fn ShmSample::clone_ref(self : ShmSample) -> ShmSample {
+  if self.released {
+    return { arena: self.arena, slot_idx: self.slot_idx, released: true, }
+  }
   let s = self.arena.slots[self.slot_idx]
   let _ = s.ref_count.fetch_add(1)
   { arena: self.arena, slot_idx: self.slot_idx, released: false, }

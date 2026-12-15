@@ -1,0 +1,27 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moonsync/laws/proof"
+
+// Values
+pub fn law_batch_gather_trigger(Int32, Int32) -> Bool
+
+pub fn law_chase_lev_size_nonneg(Int32, Int32) -> Bool
+
+pub fn law_semaphore_permits_bounded(Int32, Int32, Int32) -> Bool
+
+pub fn law_shm_refcount_nonneg(Int32) -> Bool
+
+pub fn law_shm_slot_index_bounds(Int32, Int32) -> Bool
+
+pub fn law_spsc_count_conservation(Int32, Int32, Int32) -> Bool
+
+pub fn law_spsc_mask_bounds(Int32, Int32) -> Bool
+
+pub fn law_timer_monotone_advance(Int64, Int64) -> Bool
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits
