@@ -1,0 +1,67 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moonsync/stream"
+
+import {
+  "moonbitstack/moonstl/spec",
+  "moonbitstack/moonsync",
+  "moonbitstack/moonsync/chan",
+  "moonbitstack/moonward",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct DropNewestPolicy {
+  cap : Int32
+}
+pub fn DropNewestPolicy::new(capacity? : Int32) -> Self
+pub impl BackpressurePolicy for DropNewestPolicy
+
+pub struct DropOldestPolicy {
+  cap : Int32
+}
+pub fn DropOldestPolicy::new(capacity? : Int32) -> Self
+pub impl BackpressurePolicy for DropOldestPolicy
+
+pub struct Stream[T] {
+  // private fields
+}
+pub fn[T] Stream::batch_within(Self[T], Int32, Int64, &@moonsync.Clock) -> Self[Array[T]]
+pub fn[T, U] Stream::buffer_unordered(Self[T], concurrency~ : Int32, (T) -> U) -> Self[U]
+pub fn[T] Stream::collect(Self[T]) -> Array[T]
+pub fn[T] Stream::debounce(Self[T], &@moonsync.Clock, Int64) -> Self[T]
+pub fn[T] Stream::drop(Self[T], Int32) -> Self[T]
+pub fn[T] Stream::filter(Self[T], (T) -> Bool) -> Self[T]
+pub fn[T, U] Stream::filter_map(Self[T], (T) -> U?) -> Self[U]
+pub fn[T, S] Stream::fold(Self[T], S, (S, T) -> S) -> S
+pub fn[T] Stream::from_array(ArrayView[T]) -> Self[T]
+pub fn[T] Stream::from_iter(Iter[T]) -> Self[T]
+pub fn[T] Stream::from_mpmc(@chan.Mpmc[T]) -> Self[T]
+pub fn[T] Stream::from_source(@moonsync.Source[T]) -> Self[T]
+pub fn[T] Stream::make(((T) -> Bool) -> Unit) -> Self[T]
+pub fn[T, U] Stream::map(Self[T], (T) -> U) -> Self[U]
+pub fn[T, U] Stream::map_async(Self[T], concurrency~ : Int32, (T) -> U) -> Self[U]
+pub fn[T] Stream::merge(Self[T], Self[T]) -> Self[T]
+pub fn[T, Out] Stream::retry(@moonward.Schedule[Unit, Out], &@moonsync.Clock, (Int32) -> T?) -> Self[T]
+pub fn[T] Stream::take(Self[T], Int32) -> Self[T]
+pub fn[T] Stream::throttle(Self[T], &@moonsync.Clock, Int64) -> Self[T]
+pub fn[T] Stream::to_step_fold(Self[T]) -> @spec.StepFold[T]
+pub fn[T, U] Stream::via(Self[T], @spec.Transducer[T, U]) -> Self[U]
+pub fn[T, U] Stream::zip(Self[T], Self[U]) -> Self[(T, U)]
+
+pub struct SuspendPolicy {
+  cap : Int32
+}
+pub fn SuspendPolicy::new(capacity? : Int32) -> Self
+pub impl BackpressurePolicy for SuspendPolicy
+
+// Type aliases
+
+// Traits
+pub(open) trait BackpressurePolicy {
+  fn should_drop_oldest(Self) -> Bool
+  fn should_drop_newest(Self) -> Bool
+  fn capacity(Self) -> Int32
+}

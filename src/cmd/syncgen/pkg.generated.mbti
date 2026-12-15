@@ -1,0 +1,23 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moonsync/cmd/syncgen"
+
+import {
+  "moonbitstack/moonast/gen",
+  "moonbitstack/moonast/quote",
+}
+
+// Values
+pub fn validate_pod_msgs(Array[@gen.Decl]) -> Array[String]
+
+// Errors
+
+// Types and methods
+pub struct SyncActorGen {
+  prefix : String
+}
+pub fn SyncActorGen::new(prefix? : String) -> Self
+pub impl @gen.Generator for SyncActorGen
+
+// Type aliases
+
+// Traits

@@ -1,0 +1,18 @@
+import {
+  "moonbitstack/moonsync" @sync,
+  "moonbitstack/moonsync/atomic",
+  "moonbitstack/moonsync/chan",
+  "moonbitstack/moonvar/slice",
+}
+
+import {
+  "moonbitlang/core/test",
+} for "test"
+
+options(
+  "native-stub": [ "shm_stub.c" ],
+  targets: {
+    "shm.native.mbt": [ "native" ],
+    "shm.other.mbt": [ "js", "wasm", "wasm-gc" ],
+  },
+)

@@ -1,0 +1,16 @@
+import {
+  "moonbitstack/moonsync" @sync,
+  "moonbitstack/moonsync/rt",
+}
+
+import {
+  "moonbitlang/core/test",
+} for "test"
+
+options(
+  "native-stub": [ "fiber_stub.c" ],
+  targets: {
+    "stackful.native.mbt": [ "native" ],
+    "stackful.other.mbt": [ "js", "wasm", "wasm-gc" ],
+  },
+)

@@ -1,0 +1,115 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moonsync/isolate"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitstack/moonsync",
+  "moonbitstack/moonsync/chan",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct ActorRef[Msg] {
+  // private fields
+}
+pub fn[Msg, Res] ActorRef::ask_sync(Self[Msg], (@chan.OneshotTx[Res]) -> Msg) -> Res raise @moonsync.SyncError
+pub fn[Msg] ActorRef::dead_letter_count(Self[Msg]) -> Int32
+pub fn[Msg] ActorRef::drain(Self[Msg]) -> Int32
+pub fn[Msg] ActorRef::is_stopped(Self[Msg]) -> Bool
+pub fn[Msg] ActorRef::name(Self[Msg]) -> String
+pub fn[Msg] ActorRef::restart_count(Self[Msg]) -> Int32
+pub fn[Msg] ActorRef::step_one(Self[Msg]) -> Bool
+pub fn[Msg] ActorRef::stop(Self[Msg]) -> Unit
+pub fn[Msg] ActorRef::tell_sync(Self[Msg], Msg) -> Unit raise @moonsync.SyncError
+pub fn[Msg] ActorRef::try_tell(Self[Msg], Msg) -> Bool
+
+pub struct ActorSystem {
+  // private fields
+}
+pub fn ActorSystem::new(policy? : &SupervisionPolicy) -> Self
+pub fn[Msg] ActorSystem::spawn(Self, String, capacity? : Int32, dead_letter? : ((Msg) -> Unit)?, (Msg) -> Unit raise) -> ActorRef[Msg]
+
+pub struct IsolatePool {
+  // private fields
+}
+pub fn IsolatePool::backend_name(Self) -> String
+pub fn IsolatePool::new(&IsolateBackend) -> Self
+pub fn IsolatePool::submit_owned(Self, @moonsync.OwnedBytes, (BytesView) -> Bytes) -> @moonsync.Task[@moonsync.OwnedBytes]
+pub fn IsolatePool::worker_count(Self) -> Int32
+
+pub struct LocalBackend {
+  workers : Int32
+}
+pub fn LocalBackend::new(workers? : Int32) -> Self
+pub impl IsolateBackend for LocalBackend
+
+pub struct NativeJobBackend {
+  workers : Int32
+}
+pub fn NativeJobBackend::new(workers? : Int32) -> Self
+pub impl IsolateBackend for NativeJobBackend
+
+pub struct OneForAll {
+  max_restarts : Int32
+}
+pub fn OneForAll::new(max_restarts? : Int32) -> Self
+pub impl SupervisionPolicy for OneForAll
+
+pub struct OneForOne {
+  max_restarts : Int32
+}
+pub fn OneForOne::new(max_restarts? : Int32) -> Self
+pub impl SupervisionPolicy for OneForOne
+
+pub struct ProcessShmBackend {
+  workers : Int32
+  slot_bytes : Int32
+}
+pub fn ProcessShmBackend::new(workers? : Int32, slot_bytes? : Int32) -> Self
+pub impl IsolateBackend for ProcessShmBackend
+
+pub struct RestForOne {
+  max_restarts : Int32
+}
+pub fn RestForOne::new(max_restarts? : Int32) -> Self
+pub impl SupervisionPolicy for RestForOne
+
+#derive(Eq, @debug.Debug)
+pub(all) enum SupervisionAction {
+  Restart
+  Stop
+  Escalate
+  RestartAll
+  RestartRest
+}
+pub fn SupervisionAction::equal(Self, Self) -> Bool
+pub fn SupervisionAction::not_equal(Self, Self) -> Bool
+pub fn SupervisionAction::to_repr(Self) -> @debug.Repr
+
+pub struct WorkerWasmBackend {
+  workers : Int32
+}
+pub fn WorkerWasmBackend::new(workers? : Int32) -> Self
+pub impl IsolateBackend for WorkerWasmBackend
+
+// Type aliases
+
+// Traits
+pub(open) trait IsolateBackend {
+  fn backend_name(Self) -> String
+  fn submit_bytes(Self, BytesView, (BytesView) -> Bytes) -> Bytes raise @moonsync.SyncError
+  fn worker_count(Self) -> Int32
+}
+
+pub(open) trait MailboxTransport {
+  fn enqueue_raw(Self, BytesView) -> Bool
+  fn dequeue_raw(Self) -> Bytes?
+  fn mailbox_len(Self) -> Int32
+}
+
+pub(open) trait SupervisionPolicy {
+  fn on_failure(Self, Int32, String) -> SupervisionAction
+}

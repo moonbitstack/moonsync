@@ -1,0 +1,56 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moonsync/loom"
+
+import {
+  "moonbitstack/moonsync",
+}
+
+// Values
+pub fn[S] check_linearizable(S, ArrayView[HistoryOp], (S, String, Int32) -> (S, Int32)) -> Bool
+
+pub fn explore(Array[Array[Op]], (Map[Int32, Int32], Map[Int32, Int32]) -> Bool, config? : LoomConfig) -> LoomReport
+
+pub fn loom_error(String) -> @moonsync.SyncError
+
+// Errors
+
+// Types and methods
+pub(all) struct HistoryOp {
+  call_t : Int64
+  ret_t : Int64
+  op_name : String
+  arg : Int32
+  res : Int32
+}
+
+pub struct LoomConfig {
+  max_schedules : Int32
+  tso_store_buffer : Bool
+}
+pub fn LoomConfig::new(max_schedules? : Int32, tso_store_buffer? : Bool) -> Self
+
+pub struct LoomReport {
+  explored : Int32
+  pruned : Int32
+  passed : Bool
+  counterexample : Array[TraceStep]?
+}
+
+pub(all) enum Op {
+  Load(var_id~ : Int32, reg~ : Int32)
+  Store(var_id~ : Int32, val~ : Int32)
+  StoreReg(var_id~ : Int32, reg~ : Int32)
+  AddReg(var_id~ : Int32, reg~ : Int32, delta~ : Int32)
+  Cas(var_id~ : Int32, expected~ : Int32, desired~ : Int32, reg~ : Int32)
+  Fence
+}
+
+pub(all) struct TraceStep {
+  tid : Int32
+  pc : Int32
+  op_desc : String
+}
+
+// Type aliases
+
+// Traits

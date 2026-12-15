@@ -1,0 +1,12 @@
+import {
+  "moonbitstack/moonsync" @sync,
+  "moonbitstack/moonsync/chan",
+  "moonbitstack/moonsync/shm",
+  "moonbitstack/moonsync/isolate",
+  "moonbitstack/moonsync/par",
+  "moonbitstack/moonsync/rt",
+  "moonbitstack/moonsync/stream",
+  "moonbitstack/moonstl/spec",
+}
+
+pkgtype(kind: "executable")

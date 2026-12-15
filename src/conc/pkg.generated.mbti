@@ -1,0 +1,82 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moonsync/conc"
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct ConcArt[V] {
+  // private fields
+}
+pub fn[V] ConcArt::get(Self[V], String) -> V?
+pub fn[V] ConcArt::insert(Self[V], String, V) -> V?
+pub fn[V] ConcArt::is_empty(Self[V]) -> Bool
+pub fn[V] ConcArt::len(Self[V]) -> Int32
+pub fn[V] ConcArt::new() -> Self[V]
+pub fn[V] ConcArt::prefix_scan(Self[V], String) -> Array[(String, V)]
+pub fn[V] ConcArt::range_scan(Self[V], String, String) -> Array[(String, V)]
+pub fn[V] ConcArt::remove(Self[V], String) -> V?
+
+pub struct ConcMap[K, V] {
+  // private fields
+}
+pub fn[K : Hash + Eq, V] ConcMap::contains(Self[K, V], K) -> Bool
+pub fn[K, V] ConcMap::for_each(Self[K, V], (K, V) -> Unit) -> Unit
+pub fn[K : Hash + Eq, V] ConcMap::get(Self[K, V], K) -> V?
+pub fn[K : Hash + Eq, V] ConcMap::get_or_insert_with(Self[K, V], K, () -> V) -> V
+pub fn[K : Hash + Eq, V] ConcMap::insert(Self[K, V], K, V) -> V?
+pub fn[K, V] ConcMap::keys(Self[K, V]) -> Array[K]
+pub fn[K, V] ConcMap::len(Self[K, V]) -> Int32
+pub fn[K : Hash + Eq, V] ConcMap::new(shards? : Int32) -> Self[K, V]
+pub fn[K : Hash + Eq, V] ConcMap::remove(Self[K, V], K) -> V?
+pub fn[K, V] ConcMap::shard_count(Self[K, V]) -> Int32
+
+pub struct Ebr {
+  // private fields
+}
+pub fn Ebr::epoch(Self) -> Int64
+pub fn Ebr::new() -> Self
+pub fn Ebr::pending_retired(Self) -> Int32
+pub impl Reclaimer for Ebr
+
+pub struct HazardPtr {
+  // private fields
+}
+pub fn HazardPtr::clear(Self, Int32) -> Unit
+pub fn HazardPtr::new(max_slots? : Int32) -> Self
+pub fn HazardPtr::protect(Self, Int32, UInt64) -> Unit
+pub fn HazardPtr::retire_ptr(Self, UInt64, () -> Unit) -> Unit
+pub impl Reclaimer for HazardPtr
+
+pub struct TreiberStack[T] {
+  // private fields
+}
+pub fn[T] TreiberStack::is_empty(Self[T]) -> Bool
+pub fn[T] TreiberStack::len(Self[T]) -> Int32
+pub fn[T] TreiberStack::new() -> Self[T]
+pub fn[T] TreiberStack::peek(Self[T]) -> T?
+pub fn[T] TreiberStack::pop(Self[T]) -> T?
+pub fn[T] TreiberStack::push(Self[T], T) -> Unit
+pub fn[T] TreiberStack::version(Self[T]) -> UInt64
+
+pub struct WorkStealingDeque[T] {
+  // private fields
+}
+pub fn[T] WorkStealingDeque::capacity(Self[T]) -> Int32
+pub fn[T] WorkStealingDeque::is_empty(Self[T]) -> Bool
+pub fn[T] WorkStealingDeque::len(Self[T]) -> Int32
+pub fn[T] WorkStealingDeque::new(capacity? : Int32) -> Self[T]
+pub fn[T] WorkStealingDeque::pop_bottom(Self[T]) -> T?
+pub fn[T] WorkStealingDeque::push_bottom(Self[T], T) -> Unit
+pub fn[T] WorkStealingDeque::steal_top(Self[T]) -> T?
+
+// Type aliases
+
+// Traits
+pub(open) trait Reclaimer {
+  fn enter(Self) -> Int64
+  fn leave(Self, Int64) -> Unit
+  fn retire(Self, () -> Unit) -> Unit
+  fn try_reclaim(Self) -> Int32
+}

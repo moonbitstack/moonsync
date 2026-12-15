@@ -1,0 +1,8 @@
+import {
+  "moonbitstack/moonvar/slice",
+  "moonbitstack/moonward",
+}
+
+import {
+  "moonbitlang/core/test",
+} for "test"

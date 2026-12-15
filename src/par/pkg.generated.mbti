@@ -1,0 +1,93 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moonsync/par"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitstack/moonstl/spec",
+  "moonbitstack/moonsync",
+}
+
+// Values
+pub fn par_for(Int32, schedule? : ParSchedule, grain? : Int32, (Int32) -> Unit) -> Unit
+
+pub fn[A, B] par_map(ArrayView[A], schedule? : ParSchedule, (A) -> B) -> Array[B]
+
+pub fn[T] par_reduce(ArrayView[T], T, (T, T) -> T) -> T
+
+pub fn par_reduce_det(ArrayView[Double], workers? : Int32) -> Double
+
+pub fn[M : @spec.Monoid] par_reduce_monoid(ArrayView[M]) -> M
+
+pub fn[T] par_scan(ArrayView[T], T, (T, T) -> T) -> Array[T]
+
+pub fn[T : Compare] par_sort(Array[T]) -> Unit
+
+pub fn[A, B] par_transduce(ArrayView[A], @spec.Transducer[A, B]) -> Array[B]
+
+// Errors
+
+// Types and methods
+pub struct AffinityMap {
+  // private fields
+}
+pub fn AffinityMap::new() -> Self
+pub fn AffinityMap::preferred_worker(Self, Int32) -> Int32?
+pub fn AffinityMap::record(Self, Int32, Int32) -> Unit
+
+pub struct AsyncComputePool {
+  // private fields
+}
+pub fn AsyncComputePool::drain(Self) -> Int64
+pub fn AsyncComputePool::new(workers? : Int32) -> Self
+pub impl @moonsync.Executor for AsyncComputePool
+
+pub struct ComputePool {
+  // private fields
+}
+pub fn ComputePool::drain(Self) -> Int64
+pub fn ComputePool::new(workers? : Int32) -> Self
+pub impl @moonsync.Executor for ComputePool
+
+pub struct IoPool {
+  // private fields
+}
+pub fn IoPool::drain(Self) -> Int64
+pub fn IoPool::new(workers? : Int32) -> Self
+pub impl @moonsync.Executor for IoPool
+
+#derive(Eq, @debug.Debug)
+pub(all) enum ParSchedule {
+  Static
+  Guided
+  WorkStealing
+  Affinity
+}
+pub fn ParSchedule::equal(Self, Self) -> Bool
+pub fn ParSchedule::not_equal(Self, Self) -> Bool
+pub fn ParSchedule::to_repr(Self) -> @debug.Repr
+
+pub struct RangeSplit {
+  start : Int32
+  end : Int32
+  grain : Int32
+}
+pub fn RangeSplit::new(Int32, Int32, grain? : Int32) -> Self
+pub impl Spliterator for RangeSplit
+
+pub struct TaskGraph {
+  // private fields
+}
+pub fn TaskGraph::add_edge(Self, Int32, Int32) -> Unit
+pub fn TaskGraph::add_node(Self, String, () -> Unit) -> Int32
+pub fn TaskGraph::execute(Self) -> Array[Int32] raise @moonsync.SyncError
+pub fn TaskGraph::new() -> Self
+pub fn TaskGraph::validate_acyclic(Self) -> Bool
+
+// Type aliases
+
+// Traits
+pub(open) trait Spliterator {
+  fn len(Self) -> Int32
+  fn split_point(Self) -> Int32?
+  fn min_grain(Self) -> Int32
+}

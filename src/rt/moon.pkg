@@ -1,0 +1,9 @@
+import {
+  "moonbitstack/moonsync" @sync,
+  "moonbitstack/moonsync/atomic",
+  "moonbitstack/moonward",
+}
+
+import {
+  "moonbitlang/core/test",
+} for "test"

@@ -1,0 +1,96 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moonsync/rt"
+
+import {
+  "moonbitstack/moonsync",
+  "moonbitstack/moonward",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct FrameDriver {
+  clock : @moonsync.SimClock
+  timers : TimerWheel
+  rt : Runtime
+}
+pub fn FrameDriver::new(start_ns? : Int64) -> Self
+pub fn FrameDriver::step_frame(Self, Int64) -> Int32
+pub impl @moonsync.Driver for FrameDriver
+
+pub struct IoSplit {
+  mut io_ops : Int64
+  mut io_bytes : Int64
+  mut compute_ns : Int64
+}
+pub fn IoSplit::new() -> Self
+pub fn IoSplit::record_compute(Self, Int64) -> Unit
+pub fn IoSplit::record_io(Self, Int64) -> Unit
+
+pub struct ProactorDriver {
+  clock : @moonsync.MonotonicClock
+  // private fields
+}
+pub fn ProactorDriver::new() -> Self
+pub fn ProactorDriver::pending_completions(Self) -> Int32
+pub fn ProactorDriver::submit_completion(Self, Int64, Int32, (Int64, Int32) -> Unit) -> Unit
+pub fn ProactorDriver::was_woken(Self) -> Bool
+pub impl @moonsync.Driver for ProactorDriver
+
+pub struct Runtime {
+  // private fields
+}
+pub fn Runtime::completed_count(Self) -> Int64
+pub fn Runtime::new(coop_budget? : Int32) -> Self
+pub fn Runtime::pending_count(Self) -> Int32
+pub fn Runtime::run_until_idle(Self) -> Int64
+pub fn Runtime::set_trace_hook(Self, &@moonsync.TraceHook) -> Unit
+pub fn Runtime::spawn(Self, () -> Unit) -> Unit
+pub fn Runtime::spawn_fifo(Self, () -> Unit) -> Unit
+pub fn Runtime::tick(Self) -> Int32
+pub impl @moonsync.Executor for Runtime
+
+pub struct SimDriver {
+  clock : @moonsync.SimClock
+  timers : TimerWheel
+  rt : Runtime
+}
+pub fn SimDriver::advance_next(Self) -> Bool
+pub fn SimDriver::new(start_ns? : Int64) -> Self
+pub fn SimDriver::run_all_virtual(Self) -> Int32
+pub impl @moonsync.Driver for SimDriver
+
+pub struct Slab[T] {
+  // private fields
+}
+pub fn[T] Slab::alloc(Self[T], T) -> Int32
+pub fn[T] Slab::free(Self[T], Int32) -> T?
+pub fn[T] Slab::get(Self[T], Int32) -> T?
+pub fn[T] Slab::len(Self[T]) -> Int32
+pub fn[T] Slab::new(capacity? : Int32) -> Self[T]
+
+pub struct TimerWheel {
+  // private fields
+}
+pub fn TimerWheel::advance_to(Self, Int64) -> Int32
+pub fn TimerWheel::cancel(Self, Int64) -> Bool
+pub fn TimerWheel::new(now_ns? : Int64) -> Self
+pub fn TimerWheel::next_deadline_ns(Self) -> Int64?
+pub fn TimerWheel::now_ns(Self) -> Int64
+pub fn TimerWheel::pending_count(Self) -> Int32
+pub fn TimerWheel::schedule_after(Self, Int64, () -> Unit) -> Int64
+pub fn[Out] TimerWheel::schedule_with_backoff(Self, @moonward.Schedule[Unit, Out], () -> Bool) -> Unit
+
+pub struct WaitGraph {
+  // private fields
+}
+pub fn WaitGraph::add_edge(Self, Int32, Int32) -> Unit
+pub fn WaitGraph::detect_cycle(Self) -> Array[Int32]?
+pub fn WaitGraph::new() -> Self
+pub fn WaitGraph::remove_waiter(Self, Int32) -> Unit
+
+// Type aliases
+
+// Traits
