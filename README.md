@@ -65,3 +65,7 @@ test {
 - Tier 2: `lock` (`Mutex`/`RwLock` + `WaitPolicy`, `Semaphore`, `Barrier`, `WaitGroup`, `Latch`, `Drain`, `OnceCell`, `LazyLock`, `FlightGroup`, `BatchGather`, `SeqLock`, `TripleBuffer`, `RcuCell`, TL2 `Stm`), `chan` (`Spsc`, `Mpmc`/`Mpsc`, `Oneshot`, `Watch`, `Broadcast`, `BytePipe`), `stream` (lazy backpressure `Stream` + `@moonstl/spec.Transducer`), `fiber` (`CoroFiber`, `FiberGroup`, `FrameScheduler`, `Signal`, native `StackfulFiber`).
 - Tier 3: `shm` (`OsShmRegion`, `ShmArena`, `ShmRing`, `Blackboard`, `AutoIpc`), `isolate` (`IsolateBackend`, `ActorSystem`, OTP supervision), `par` (`par_for`/`par_map`/`par_reduce_det`/`par_scan`/`par_sort`, `TaskGraph`, 3-tier pools).
 - Tier 4: `loom` (DPOR + TSO store-buffer + linearizability checker), `laws`, `cmd/syncgen`, `compat` (`moonbitlang/async` bridge).
+
+## Conformance
+
+`src/laws/proof` verifies 8 deductive theorems via `moon prove`, `scripts/verify_wmm.py` proves 8 protocols across 5 weak memory models (`x86-TSO`, `ARMv8-A`, `RISC-V-RVWMO`, `C11`, `Wasm`) via Z3 SMT, and `moonsync/loom` exhaustively model-checks interleavings via DPOR in the `conformance` CI job.

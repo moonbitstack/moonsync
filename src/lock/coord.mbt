@@ -59,7 +59,7 @@ pub struct Barrier {
 ///|
 pub fn Barrier::new(
   parties : Int32,
-  on_phase_complete~ : (() -> Unit)? = None,
+  on_phase_complete? : () -> Unit,
 ) -> Barrier {
   let p = if parties < 1 { 1 } else { parties }
   { parties: p, arrived: 0, gen: 0L, on_phase_complete, }

@@ -63,7 +63,7 @@ pub struct Event[T] {
   // private fields
 }
 pub fn[T] Event::always(T) -> Self[T]
-pub fn[T] Event::from_poll(try_poll~ : () -> T?, subscribe~ : ((T) -> Unit) -> Unit, nack? : (() -> Unit)?) -> Self[T]
+pub fn[T] Event::from_poll(try_poll~ : () -> T?, subscribe~ : ((T) -> Unit) -> Unit, nack? : () -> Unit) -> Self[T]
 pub fn[T, U] Event::map(Self[T], (T) -> U) -> Self[U]
 pub fn[T] Event::never() -> Self[T]
 pub fn[T] Event::try_wait(Self[T]) -> T?
@@ -132,7 +132,7 @@ pub fn Scope::close_all(Self) -> Unit
 pub fn[T] Scope::fiber(Self, () -> T raise SyncError) -> Task[T]
 pub fn[T] Scope::go(Self, async () -> T) -> Task[T]
 pub fn Scope::manage(Self, &Closable) -> Unit
-pub fn Scope::new(parent? : CancelToken?) -> Self
+pub fn Scope::new(parent? : CancelToken) -> Self
 pub fn[In, Out] Scope::process(Self, In, (In) -> Out raise SyncError) -> Task[Out]
 pub async fn[T] Scope::race(Self, async () -> T, async () -> T) -> T raise SyncError
 pub fn[C : Clock, Out, T] Scope::retry(Self, schedule~ : @moonward.Schedule[SyncError, Out], clock~ : C, () -> T raise SyncError) -> T raise SyncError

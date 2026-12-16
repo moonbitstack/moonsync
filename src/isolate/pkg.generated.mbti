@@ -30,7 +30,7 @@ pub struct ActorSystem {
   // private fields
 }
 pub fn ActorSystem::new(policy? : &SupervisionPolicy) -> Self
-pub fn[Msg] ActorSystem::spawn(Self, String, capacity? : Int32, dead_letter? : ((Msg) -> Unit)?, (Msg) -> Unit raise) -> ActorRef[Msg]
+pub fn[Msg] ActorSystem::spawn(Self, String, capacity? : Int32, dead_letter? : (Msg) -> Unit, (Msg) -> Unit raise) -> ActorRef[Msg]
 
 pub struct IsolatePool {
   // private fields

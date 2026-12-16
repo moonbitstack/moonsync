@@ -246,7 +246,7 @@ pub fn[Msg] ActorSystem::spawn(
   self : ActorSystem,
   name : String,
   capacity~ : Int32 = 64,
-  dead_letter~ : ((Msg) -> Unit)? = None,
+  dead_letter? : (Msg) -> Unit,
   handler : (Msg) -> Unit raise,
 ) -> ActorRef[Msg] {
   let sched : @moonward.Schedule[Unit, Int32] = @moonward.Schedule::recurs(16)

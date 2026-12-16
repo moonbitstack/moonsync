@@ -29,7 +29,7 @@ test "Semaphore, Barrier on_phase_complete, WaitGroup, Latch, Drain" {
   @test.assert_eq(sem.available(), 1)
 
   let mut phases = 0
-  let bar = @lock.Barrier::new(2, on_phase_complete=Some(fn() { phases += 1 }))
+  let bar = @lock.Barrier::new(2, on_phase_complete=fn() { phases += 1 })
   @test.assert_eq(bar.arrive_and_wait_sync(), false)
   @test.assert_eq(bar.arrive_and_wait_sync(), true)
   @test.assert_eq(phases, 1)

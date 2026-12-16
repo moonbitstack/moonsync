@@ -56,7 +56,7 @@ pub struct ShmSample {
 pub fn ShmArena::new(
   slot_count~ : Int32,
   slot_bytes~ : Int32,
-  backing_name~ : String? = None,
+  backing_name? : String,
 ) -> ShmArena raise @sync.SyncError {
   let n = if slot_count < 1 { 1 } else { slot_count }
   let sz = if slot_bytes < 16 { 16 } else { slot_bytes }

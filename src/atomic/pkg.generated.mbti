@@ -76,9 +76,9 @@ pub fn Futex::load(Self) -> Int32
 pub fn Futex::new(init? : Int32) -> Self
 pub fn Futex::store(Self, Int32) -> Unit
 pub fn Futex::wait_many(ArrayView[(Self, Int32)]) -> Int32?
-pub fn Futex::wait_timeout(Self, Int32, Int64, hook? : &ParkHook?) -> Unit raise @moonsync.SyncError
-pub fn Futex::wake_all(Self, hook? : &ParkHook?) -> Unit
-pub fn Futex::wake_one(Self, hook? : &ParkHook?) -> Unit
+pub fn Futex::wait_timeout(Self, Int32, Int64, hook? : &ParkHook) -> Unit raise @moonsync.SyncError
+pub fn Futex::wake_all(Self, hook? : &ParkHook) -> Unit
+pub fn Futex::wake_one(Self, hook? : &ParkHook) -> Unit
 
 #derive(Eq, @debug.Debug)
 pub(all) enum Ordering {

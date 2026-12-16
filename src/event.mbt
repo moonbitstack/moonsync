@@ -67,7 +67,7 @@ pub fn[T] Event::never() -> Event[T] {
 pub fn[T] Event::from_poll(
   try_poll~ : () -> T?,
   subscribe~ : ((T) -> Unit) -> Unit,
-  nack~ : (() -> Unit)? = None,
+  nack? : () -> Unit,
 ) -> Event[T] {
   { branches: [{ try_poll, subscribe, nack, }], }
 }

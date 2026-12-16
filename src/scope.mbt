@@ -14,7 +14,7 @@ pub struct Scope {
 }
 
 ///|
-pub fn Scope::new(parent~ : CancelToken? = None) -> Scope {
+pub fn Scope::new(parent? : CancelToken) -> Scope {
   let tok = match parent {
     Some(p) => p.child()
     None => CancelToken::new()

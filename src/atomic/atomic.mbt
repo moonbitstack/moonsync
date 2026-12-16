@@ -408,7 +408,7 @@ pub fn Futex::wait_timeout(
   self : Futex,
   expected : Int32,
   timeout_ms : Int64,
-  hook~ : &ParkHook? = None,
+  hook? : &ParkHook,
 ) -> Unit raise @sync.SyncError {
   if self.word.load() != expected {
     return ()
@@ -439,7 +439,7 @@ pub fn Futex::wait_many(pairs : ArrayView[(Futex, Int32)]) -> Int32? {
 }
 
 ///|
-pub fn Futex::wake_one(self : Futex, hook~ : &ParkHook? = None) -> Unit {
+pub fn Futex::wake_one(self : Futex, hook? : &ParkHook) -> Unit {
   match hook {
     Some(h) => h.on_wake(self.key, 1)
     None => ()
@@ -448,7 +448,7 @@ pub fn Futex::wake_one(self : Futex, hook~ : &ParkHook? = None) -> Unit {
 }
 
 ///|
-pub fn Futex::wake_all(self : Futex, hook~ : &ParkHook? = None) -> Unit {
+pub fn Futex::wake_all(self : Futex, hook? : &ParkHook) -> Unit {
   match hook {
     Some(h) => h.on_wake(self.key, -1)
     None => ()

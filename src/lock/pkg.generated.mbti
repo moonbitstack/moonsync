@@ -29,7 +29,7 @@ pub struct Barrier {
 pub fn Barrier::arrive_and_drop(Self) -> Bool
 pub fn Barrier::arrive_and_wait_sync(Self) -> Bool
 pub fn Barrier::generation(Self) -> Int64
-pub fn Barrier::new(Int32, on_phase_complete? : (() -> Unit)?) -> Self
+pub fn Barrier::new(Int32, on_phase_complete? : () -> Unit) -> Self
 pub fn Barrier::waiting(Self) -> Int32
 
 pub struct BatchGather[K, V] {
