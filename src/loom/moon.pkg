@@ -1,4 +1,6 @@
 import {
+  "moonbitlang/core/debug",
+  "moonbitstack/moonknob",
   "moonbitstack/moonsync" @sync,
   "moonbitstack/moonsync/atomic",
 }

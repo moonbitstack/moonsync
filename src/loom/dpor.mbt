@@ -13,9 +13,16 @@ pub(all) enum Op {
 }
 
 ///|
+#derive(Eq, @debug.Debug)
 pub struct LoomConfig {
   max_schedules : Int32
   tso_store_buffer : Bool
+}
+
+///|
+pub let loom_config : LoomConfig = {
+  max_schedules: 4096,
+  tso_store_buffer: false,
 }
 
 ///|
@@ -24,6 +31,39 @@ pub fn LoomConfig::new(
   tso_store_buffer~ : Bool = false,
 ) -> LoomConfig {
   { max_schedules, tso_store_buffer, }
+}
+
+///|
+/// Resolve `LoomConfig` against flat overrides via `@moonknob.Merge`.
+#callsite(autofill(loc))
+pub fn LoomConfig::resolve(
+  config~ : LoomConfig = loom_config,
+  max_schedules? : Int32,
+  tso_store_buffer? : Bool,
+  wins~ : @moonknob.Wins = Extra,
+  clash~ : @moonknob.OnClash[LoomConfig] = Ignore,
+  loc~ : SourceLoc,
+) -> LoomConfig {
+  let merge = @moonknob.Merge::new(wins)
+  let merged : LoomConfig = {
+    max_schedules: merge.pick(
+      "max_schedules",
+      config.max_schedules,
+      max_schedules,
+    ),
+    tso_store_buffer: merge.pick(
+      "tso_store_buffer",
+      config.tso_store_buffer,
+      tso_store_buffer,
+    ),
+  }
+  merge.settle(
+    clash,
+    config,
+    merged,
+    "LoomConfig::resolve: config and arguments",
+    loc~,
+  )
 }
 
 ///|

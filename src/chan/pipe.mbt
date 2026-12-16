@@ -86,6 +86,11 @@ pub fn PipeWriter::close(self : PipeWriter) -> Unit {
 }
 
 ///|
+pub impl @sync.Closable for PipeWriter with fn close_sync(self) {
+  self.close()
+}
+
+///|
 pub fn PipeReader::buffered_len(self : PipeReader) -> Int32 {
   self.state.write_pos - self.state.read_pos
 }

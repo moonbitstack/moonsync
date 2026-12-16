@@ -123,3 +123,34 @@ pub fn[R, T] bracket_sync(
   release(res)
   out
 }
+
+///|
+/// Synchronous RAII scope helper (`with res:` / `Drop` guard) backed by MoonBit `defer`.
+pub fn[R : Closable, T] with_resource(
+  res : R,
+  body : (R) -> T raise,
+) -> T raise {
+  defer res.close_sync()
+  body(res)
+}
+
+///|
+/// Asynchronous RAII scope helper (`async with res:`) guaranteeing
+/// `close_async` runs on normal exit, raised error, or cancellation.
+pub async fn[R : AsyncClosable, T] with_resource_async(
+  res : R,
+  body : async (R) -> T,
+) -> T {
+  errdefer {
+    let _ = capture_cancel(
+      async fn() noraise { res.close_async() catch { _ => () } },
+      handler=fn() { () },
+    )
+  }
+  let out = body(res)
+  let _ = capture_cancel(
+    async fn() noraise { res.close_async() catch { _ => () } },
+    handler=fn() { () },
+  )
+  out
+}

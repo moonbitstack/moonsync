@@ -132,3 +132,8 @@ pub fn OsShmRegion::close(self : OsShmRegion) -> Unit {
     self.handle = 0L
   }
 }
+
+///|
+pub impl @sync.Closable for OsShmRegion with fn close_sync(self) {
+  self.close()
+}

@@ -76,6 +76,7 @@ pub struct PipeWriter {
 }
 pub fn PipeWriter::close(Self) -> Unit
 pub fn PipeWriter::write_bytes(Self, BytesView) -> Int32 raise @moonsync.SyncError
+pub impl @moonsync.Closable for PipeWriter
 
 pub struct Spsc[T] {
   // private fields

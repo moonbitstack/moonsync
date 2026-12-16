@@ -102,3 +102,8 @@ pub fn OsShmRegion::read_at(
 pub fn OsShmRegion::close(self : OsShmRegion) -> Unit {
   self.slice = None
 }
+
+///|
+pub impl @sync.Closable for OsShmRegion with fn close_sync(self) {
+  self.close()
+}

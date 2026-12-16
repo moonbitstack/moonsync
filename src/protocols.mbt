@@ -8,6 +8,43 @@ pub(open) trait Closable {
 }
 
 ///|
+/// Asynchronous LIFO-managed closeable resource for `Scope::manage_async` and `using_async`.
+pub(open) trait AsyncClosable {
+  async fn close_async(Self) -> Unit
+}
+
+///|
+/// Idempotent RAII drop guard (`Drop` / `scopeguard` equivalent) that runs
+/// `on_drop` once on `close_sync` unless `disarm()`ed.
+pub struct DropGuard {
+  priv on_drop : () -> Unit
+  priv mut armed : Bool
+}
+
+///|
+pub fn DropGuard::new(on_drop : () -> Unit) -> DropGuard {
+  { on_drop, armed: true, }
+}
+
+///|
+pub fn DropGuard::disarm(self : DropGuard) -> Unit {
+  self.armed = false
+}
+
+///|
+pub fn DropGuard::is_armed(self : DropGuard) -> Bool {
+  self.armed
+}
+
+///|
+pub impl Closable for DropGuard with fn close_sync(self) {
+  if self.armed {
+    self.armed = false
+    (self.on_drop)()
+  }
+}
+
+///|
 /// Unified task submission seam implemented by `rt.Runtime`, `par.Pool`, and `isolate.Pool`.
 pub(open) trait Executor {
   fn submit(Self, () -> Unit) -> Unit

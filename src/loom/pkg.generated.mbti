@@ -2,6 +2,8 @@
 package "moonbitstack/moonsync/loom"
 
 import {
+  "moonbitlang/core/debug",
+  "moonbitstack/moonknob",
   "moonbitstack/moonsync",
 }
 
@@ -9,6 +11,8 @@ import {
 pub fn[S] check_linearizable(S, ArrayView[HistoryOp], (S, String, Int32) -> (S, Int32)) -> Bool
 
 pub fn explore(Array[Array[Op]], (Map[Int32, Int32], Map[Int32, Int32]) -> Bool, config? : LoomConfig) -> LoomReport
+
+pub let loom_config : LoomConfig
 
 pub fn loom_error(String) -> @moonsync.SyncError
 
@@ -23,11 +27,14 @@ pub(all) struct HistoryOp {
   res : Int32
 }
 
+#derive(Eq, @debug.Debug)
 pub struct LoomConfig {
   max_schedules : Int32
   tso_store_buffer : Bool
 }
 pub fn LoomConfig::new(max_schedules? : Int32, tso_store_buffer? : Bool) -> Self
+#callsite(autofill(loc))
+pub fn LoomConfig::resolve(config? : Self, max_schedules? : Int32, tso_store_buffer? : Bool, wins? : @moonknob.Wins, clash? : @moonknob.OnClash[Self], loc~ : SourceLoc) -> Self
 
 pub struct LoomReport {
   explored : Int32

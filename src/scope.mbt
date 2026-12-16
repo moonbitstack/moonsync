@@ -11,6 +11,7 @@ pub struct Scope {
   cancel_token : CancelToken
   priv on_teardown : Array[() -> Unit]
   priv resources : Array[&Closable]
+  priv async_resources : Array[&AsyncClosable]
 }
 
 ///|
@@ -19,13 +20,25 @@ pub fn Scope::new(parent? : CancelToken) -> Scope {
     Some(p) => p.child()
     None => CancelToken::new()
   }
-  { cancel_token: tok, on_teardown: [], resources: [], }
+  { cancel_token: tok, on_teardown: [], resources: [], async_resources: [], }
+}
+
+///|
+/// Registers a callback to run in LIFO order when the scope exits.
+pub fn Scope::defer_fn(self : Scope, f : () -> Unit) -> Unit {
+  self.on_teardown.push(f)
 }
 
 ///|
 /// Registers a resource to be closed in LIFO order when the scope exits.
 pub fn Scope::manage(self : Scope, res : &Closable) -> Unit {
   self.resources.push(res)
+}
+
+///|
+/// Registers an async resource to be closed in LIFO order when `close_all_async` runs.
+pub fn Scope::manage_async(self : Scope, res : &AsyncClosable) -> Unit {
+  self.async_resources.push(res)
 }
 
 ///|
@@ -44,6 +57,24 @@ pub fn Scope::close_all(self : Scope) -> Unit {
     j = j - 1
   }
   self.resources.clear()
+}
+
+///|
+/// Cancels all child tasks, closes async managed resources in LIFO order
+/// shielded from cancellation, and then runs `close_all()`.
+pub async fn Scope::close_all_async(self : Scope) -> Unit {
+  self.cancel_token.cancel()
+  let mut k = self.async_resources.length() - 1
+  while k >= 0 {
+    let res = self.async_resources[k]
+    let _ = capture_cancel(
+      async fn() noraise { res.close_async() catch { _ => () } },
+      handler=fn() { () },
+    )
+    k = k - 1
+  }
+  self.async_resources.clear()
+  self.close_all()
 }
 
 ///|

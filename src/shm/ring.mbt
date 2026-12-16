@@ -24,6 +24,11 @@ pub fn ShmRing::close(self : ShmRing) -> Unit {
 }
 
 ///|
+pub impl @sync.Closable for ShmRing with fn close_sync(self) {
+  self.close()
+}
+
+///|
 pub fn ShmRing::is_closed(self : ShmRing) -> Bool {
   self.closed
 }

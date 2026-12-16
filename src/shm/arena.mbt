@@ -247,3 +247,13 @@ pub fn ShmArena::close(self : ShmArena) -> Unit {
     None => ()
   }
 }
+
+///|
+pub impl @sync.Closable for ShmArena with fn close_sync(self) {
+  self.close()
+}
+
+///|
+pub impl @sync.Closable for ShmSample with fn close_sync(self) {
+  self.release()
+}

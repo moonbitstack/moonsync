@@ -39,6 +39,7 @@ pub fn OsShmRegion::open(String, Int32) -> Self raise @moonsync.SyncError
 pub fn OsShmRegion::read_at(Self, Int32, Int32) -> Bytes raise @moonsync.SyncError
 pub fn OsShmRegion::size(Self) -> Int32
 pub fn OsShmRegion::write_at(Self, Int32, BytesView) -> Int32 raise @moonsync.SyncError
+pub impl @moonsync.Closable for OsShmRegion
 
 pub struct ShmArena {
   // private fields
@@ -51,6 +52,7 @@ pub fn ShmArena::publish(Self, ShmLoan) -> ShmSample raise @moonsync.SyncError
 pub fn ShmArena::reclaim_dead_owners(Self, is_alive? : (Int32) -> Bool) -> Int32
 pub fn ShmArena::slot_bytes(Self) -> Int32
 pub fn ShmArena::slot_count(Self) -> Int32
+pub impl @moonsync.Closable for ShmArena
 
 pub struct ShmLoan {
   // private fields
@@ -70,6 +72,7 @@ pub fn ShmRing::len(Self) -> Int32
 pub fn ShmRing::new(capacity? : Int32, slot_bytes? : Int32) -> Self raise @moonsync.SyncError
 pub fn ShmRing::try_pop(Self) -> Bytes?
 pub fn ShmRing::try_push(Self, BytesView) -> Bool
+pub impl @moonsync.Closable for ShmRing
 
 pub struct ShmSample {
   // private fields
@@ -77,6 +80,7 @@ pub struct ShmSample {
 pub fn ShmSample::clone_ref(Self) -> Self
 pub fn ShmSample::read_bytes(Self) -> Bytes raise @moonsync.SyncError
 pub fn ShmSample::release(Self) -> Unit
+pub impl @moonsync.Closable for ShmSample
 
 // Type aliases
 

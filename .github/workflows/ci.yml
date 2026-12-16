@@ -192,3 +192,20 @@ jobs:
 
       - name: moon bench
         run: moon bench --target native
+
+      - name: wasm release size gate
+        run: |
+          moon build --target wasm --release
+          moon build --target wasm-gc --release
+          python3 - <<'PY'
+          import pathlib, sys
+          limit = 131072  # 128 KiB
+          for target in ("wasm", "wasm-gc"):
+              wasms = sorted(pathlib.Path(f"_build/{target}/release/build").rglob("*.wasm"))
+              assert wasms, f"no .wasm produced for {target}"
+              for w in wasms:
+                  sz = w.stat().st_size
+                  print(f"{target}: {w.name} = {sz} bytes (limit {limit})")
+                  if sz > limit:
+                      sys.exit(f"{target} artifact {w} exceeded {limit} bytes: {sz}")
+          PY

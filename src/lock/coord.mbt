@@ -211,6 +211,11 @@ pub fn Drain::close(self : Drain) -> Unit {
 }
 
 ///|
+pub impl @sync.Closable for Drain with fn close_sync(self) {
+  self.close()
+}
+
+///|
 pub fn Drain::is_drained(self : Drain) -> Bool {
   self.closed.load() && self.active.load() <= 0
 }

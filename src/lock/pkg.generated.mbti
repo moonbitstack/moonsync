@@ -47,6 +47,7 @@ pub fn Drain::enter(Self) -> Bool
 pub fn Drain::is_drained(Self) -> Bool
 pub fn Drain::leave(Self) -> Unit
 pub fn Drain::new() -> Self
+pub impl @moonsync.Closable for Drain
 
 pub struct FlightGroup[K, V] {
   // private fields
