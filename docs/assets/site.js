@@ -15,6 +15,16 @@
     scheduled: "Scheduled",
   };
 
+  /* One visit in twenty swaps the bold exchange mark (B) for the block
+     mark (C); the roll is kept in sessionStorage so pages agree. */
+  const LOGO_EGG_RATE = 0.05;
+  const LOGO_EGG_KEY = "moonsync.logo.egg";
+  const LOGO_C_VIEWBOX = "0 0 64 64";
+  const LOGO_C_MARK =
+    '<path fill="currentColor" stroke="currentColor" d="M4 18L14.5 10.5H20V25.5H14.5Z" stroke-width="2.2" stroke-linejoin="round"/><path fill="none" stroke="var(--add)" d="M28.5 14V22M35.5 14V22" stroke-width="3.4" stroke-linecap="round"/><path fill="currentColor" fill-rule="evenodd" d="M46.5 10.5 H53.5 A4 4 0 0 1 57.5 14.5 V21.5 A4 4 0 0 1 53.5 25.5 H46.5 A4 4 0 0 1 42.5 21.5 V14.5 A4 4 0 0 1 46.5 10.5 Z M48.6 15 H51.4 A1.6 1.6 0 0 1 53 16.6 V19.4 A1.6 1.6 0 0 1 51.4 21 H48.6 A1.6 1.6 0 0 1 47 19.4 V16.6 A1.6 1.6 0 0 1 48.6 15 Z"/><path fill="currentColor" d="M10.5 38.5 H17.5 A4 4 0 0 1 21.5 42.5 V49.5 A4 4 0 0 1 17.5 53.5 H10.5 A4 4 0 0 1 6.5 49.5 V42.5 A4 4 0 0 1 10.5 38.5 Z M12.6 43 H15.4 A1.6 1.6 0 0 1 17 44.6 V47.4 A1.6 1.6 0 0 1 15.4 49 H12.6 A1.6 1.6 0 0 1 11 47.4 V44.6 A1.6 1.6 0 0 1 12.6 43 Z"/><path fill="none" stroke="var(--add)" d="M28.5 42V50M35.5 42V50" stroke-width="3.4" stroke-linecap="round"/><path fill="currentColor" stroke="currentColor" d="M60 46L49.5 38.5H44V53.5H49.5Z" stroke-width="2.2" stroke-linejoin="round"/>';
+  const LOGO_C_FAVICON =
+    "data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Cpath%20d='M4%2018L14.5%2010.5H20V25.5H14.5Z'%20fill='%23111315'%20stroke='%23111315'%20stroke-width='2.2'%20stroke-linejoin='round'/%3E%3Cpath%20d='M28.5%2014V22M35.5%2014V22'%20stroke='%231a7f37'%20stroke-width='3.4'%20stroke-linecap='round'%20fill='none'/%3E%3Cpath%20d='M46.5%2010.5%20H53.5%20A4%204%200%200%201%2057.5%2014.5%20V21.5%20A4%204%200%200%201%2053.5%2025.5%20H46.5%20A4%204%200%200%201%2042.5%2021.5%20V14.5%20A4%204%200%200%201%2046.5%2010.5%20Z%20M48.6%2015%20H51.4%20A1.6%201.6%200%200%201%2053%2016.6%20V19.4%20A1.6%201.6%200%200%201%2051.4%2021%20H48.6%20A1.6%201.6%200%200%201%2047%2019.4%20V16.6%20A1.6%201.6%200%200%201%2048.6%2015%20Z'%20fill='%23111315'%20fill-rule='evenodd'/%3E%3Cpath%20d='M10.5%2038.5%20H17.5%20A4%204%200%200%201%2021.5%2042.5%20V49.5%20A4%204%200%200%201%2017.5%2053.5%20H10.5%20A4%204%200%200%201%206.5%2049.5%20V42.5%20A4%204%200%200%201%2010.5%2038.5%20Z%20M12.6%2043%20H15.4%20A1.6%201.6%200%200%201%2017%2044.6%20V47.4%20A1.6%201.6%200%200%201%2015.4%2049%20H12.6%20A1.6%201.6%200%200%201%2011%2047.4%20V44.6%20A1.6%201.6%200%200%201%2012.6%2043%20Z'%20fill='%23111315'%20fill-rule='evenodd'/%3E%3Cpath%20d='M28.5%2042V50M35.5%2042V50'%20stroke='%231a7f37'%20stroke-width='3.4'%20stroke-linecap='round'%20fill='none'/%3E%3Cpath%20d='M60%2046L49.5%2038.5H44V53.5H49.5Z'%20fill='%23111315'%20stroke='%23111315'%20stroke-width='2.2'%20stroke-linejoin='round'/%3E%3C/svg%3E";
+
   function store(key, value) {
     try {
       sessionStorage.setItem(key, value);
@@ -313,7 +323,29 @@
     apply();
   }
 
+  function applyLogoEgg() {
+    let choice = "";
+    try {
+      choice = sessionStorage.getItem(LOGO_EGG_KEY) || "";
+    } catch (_error) {}
+    if (choice !== "b" && choice !== "c") {
+      choice = Math.random() < LOGO_EGG_RATE ? "c" : "b";
+      try {
+        sessionStorage.setItem(LOGO_EGG_KEY, choice);
+      } catch (_error) {}
+    }
+    if (choice !== "c") return;
+    root.setAttribute("data-logo-egg", "c");
+    document.querySelectorAll("svg[data-logo]").forEach(function (mark) {
+      mark.setAttribute("viewBox", LOGO_C_VIEWBOX);
+      mark.innerHTML = LOGO_C_MARK;
+    });
+    const icon = document.querySelector('link[rel="icon"]');
+    if (icon) icon.setAttribute("href", LOGO_C_FAVICON);
+  }
+
   function init() {
+    applyLogoEgg();
     bindTheme();
     bindCopy();
     bindSelectionGuard();

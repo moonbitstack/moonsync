@@ -225,9 +225,10 @@ button {
 }
 
 .brand svg {
-  width: 25px;
-  height: 25px;
+  height: 26px;
+  width: auto;
   display: block;
+  flex: none;
 }
 
 .brand .brand-sub {
@@ -1806,8 +1807,8 @@ button {
 }
 
 .foot-brand svg {
-  width: 22px;
-  height: 22px;
+  height: 23px;
+  width: auto;
   flex: none;
   margin-top: 2px;
 }
@@ -1931,8 +1932,8 @@ button {
   }
 
   .brand svg {
-    width: 22px;
-    height: 22px;
+    height: 23px;
+    width: auto;
   }
 
   .brand .brand-sub {

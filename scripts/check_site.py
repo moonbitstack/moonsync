@@ -90,6 +90,8 @@ def check_pages() -> None:
             fail(f"{name}: missing IANA timezone control")
         if "data-theme-panel" not in text:
             fail(f"{name}: missing theme panel")
+        if "data-logo" not in text:
+            fail(f"{name}: missing data-logo hook for the easter egg")
         if name != "api.html":
             for marker in ("version",):
                 if f"<!-- {marker} -->" not in text:
@@ -153,6 +155,10 @@ def check_js() -> None:
         "dragstart",
         "data-api-filter",
         "navigator.clipboard",
+        "LOGO_EGG_RATE = 0.05",
+        "svg[data-logo]",
+        "LOGO_C_MARK",
+        "LOGO_C_FAVICON",
     ):
         if needle not in site:
             fail(f"assets/site.js: missing {needle}")
@@ -173,13 +179,18 @@ def check_assets() -> None:
         fail("logo.svg: missing xmlns")
     if "<rect" in logo:
         fail("logo.svg: must not place the mark inside a rectangle shell")
-    if logo.count(" C") < 3:
-        fail("logo.svg: expected smooth cubic curves for the four carriers")
+    if 'viewBox="0 0 72 40"' not in logo:
+        fail("logo.svg: expected the bold exchange mark (B) viewBox")
     if "prefers-color-scheme: dark" not in logo:
         fail("logo.svg: missing dark-theme colour adaptation")
-    if "stroke-linecap=\"round\"" not in logo:
-        fail("logo.svg: curves must use round caps")
-    print("logo: smooth four-strand mark with light and dark ink")
+    if 'stroke-linecap="round"' not in logo or "stroke:#1a7f37" not in logo:
+        fail("logo.svg: missing rounded strokes or accent colour")
+    egg = read(ASSETS / "logo-c.svg")
+    if 'viewBox="0 0 64 64"' not in egg or 'fill-rule="evenodd"' not in egg:
+        fail("logo-c.svg: missing the block-mark easter egg geometry")
+    if "prefers-color-scheme: dark" not in egg:
+        fail("logo-c.svg: missing dark-theme colour adaptation")
+    print("logo: bold exchange mark (B) with block-mark easter egg (C)")
 
 
 def check_readme() -> None:

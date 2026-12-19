@@ -1,4 +1,4 @@
-<p align="center"><img src="docs/assets/logo.svg" width="72" height="72" alt=""></p>
+<p align="center"><img src="docs/assets/logo.svg" width="144" height="80" alt=""></p>
 
 <h1 align="center">moonsync</h1>
 
