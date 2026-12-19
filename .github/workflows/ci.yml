@@ -170,6 +170,14 @@ jobs:
             fi
           done
 
+      - name: API reference is up to date
+        run: |
+          python3 scripts/gen_api.py
+          git -c core.autocrlf=false diff --exit-code docs/api.html
+
+      - name: site machine checks
+        run: python3 scripts/check_site.py
+
   bench:
     permissions:
       contents: read
