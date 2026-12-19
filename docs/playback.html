@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en" data-theme="light" data-mode="system">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Playback — moonsync</title>
+  <meta name="description" content="Run moonsync live in the browser: SimDriver virtual time, left-biased and fair event selection with nack, TL2 STM retry with or_else, moonward exponential schedules and loom DPOR interleavings.">
+  <meta name="theme-color" content="#fcfcfb">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Cg%20stroke-width='4.5'%20stroke-linecap='round'%20stroke-linejoin='round'%20fill='none'%3E%3Cpath%20stroke='%23111315'%20d='M8%2011%20C27%2011%2021%2032%2034%2032'/%3E%3Cpath%20stroke='%231a7f37'%20d='M8%2024%20C22%2024%2022%2032%2034%2032'/%3E%3Cpath%20stroke='%23111315'%20d='M8%2040%20C22%2040%2022%2032%2034%2032'/%3E%3Cpath%20stroke='%23111315'%20d='M8%2053%20C27%2053%2021%2032%2034%2032'/%3E%3Cpath%20stroke='%23111315'%20d='M34%2032%20H51'/%3E%3C/g%3E%3Ccircle%20cx='52'%20cy='32'%20r='4.5'%20fill='%23111315'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/site.css">
+  <script>
+    (function () {
+      try {
+        var m = sessionStorage.getItem("moonsync.theme") || "system";
+        var z = sessionStorage.getItem("moonsync.tz") || Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
+        var h = 12;
+        try { h = parseInt(new Intl.DateTimeFormat("en-GB", { timeZone: z, hour: "2-digit", hourCycle: "h23" }).format(new Date()), 10); } catch (e) {}
+        var t = m === "light" || m === "dark" ? m : m === "scheduled" ? (h >= 7 && h < 19 ? "light" : "dark") : (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", t);
+        document.documentElement.style.colorScheme = t;
+      } catch (e) {}
+    })();
+  </script>
+  <script src="assets/site.js" defer></script>
+  <script type="module" src="assets/demo.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="top">
+    <div class="top-inner">
+      <a class="brand" href="index.html" aria-label="moonsync home">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><g stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M8 11C27 11 21 32 34 32" stroke="currentColor"/><path d="M8 24C22 24 22 32 34 32" stroke="var(--add)"/><path d="M8 40C22 40 22 32 34 32" stroke="currentColor"/><path d="M8 53C27 53 21 32 34 32" stroke="currentColor"/><path d="M34 32H51" stroke="currentColor"/></g><circle cx="52" cy="32" r="4.5" fill="currentColor"/></svg>
+        <span>moonsync</span>
+        <span class="brand-sub">v<!-- version -->0.2.0<!-- /version --></span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="guide.html">Guide</a>
+        <a href="api.html">API</a>
+        <a href="playback.html" aria-current="page">Playback</a>
+      </nav>
+      <div class="top-tools">
+        <button class="icon-btn" type="button" data-theme-switch aria-expanded="false" aria-controls="theme-panel" title="Theme and daylight timezone">
+          <span data-theme-label>System</span>
+          <svg width="9" height="9" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+        </button>
+        <a class="icon-btn" href="https://github.com/moonbitstack/moonsync" target="_blank" rel="noopener" aria-label="moonsync on GitHub">
+          <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="theme-panel" id="theme-panel" data-theme-panel hidden>
+      <h2>Theme &amp; daylight</h2>
+      <p>Follow the system, pin a surface, or switch with local daylight hours in an IANA timezone.</p>
+      <span class="theme-label">Appearance</span>
+      <div class="theme-grid" role="group" aria-label="Theme">
+        <button type="button" data-theme-option="system" aria-pressed="true">System</button>
+        <button type="button" data-theme-option="light" aria-pressed="false">Light</button>
+        <button type="button" data-theme-option="dark" aria-pressed="false">Dark</button>
+        <button type="button" data-theme-option="scheduled" aria-pressed="false">Scheduled</button>
+      </div>
+      <label class="theme-label" for="tz-input">Daylight timezone</label>
+      <form class="tz-form" data-tz-form>
+        <input id="tz-input" data-tz-input type="text" value="UTC" spellcheck="false" autocomplete="off" placeholder="Europe/London">
+        <button type="submit">Set</button>
+      </form>
+      <div class="tz-presets">
+        <button type="button" data-tz-preset="UTC">UTC</button>
+        <button type="button" data-tz-preset="Europe/London">Europe/London</button>
+        <button type="button" data-tz-preset="America/New_York">America/New_York</button>
+        <button type="button" data-tz-preset="Asia/Shanghai">Asia/Shanghai</button>
+        <button type="button" data-tz-preset="Asia/Tokyo">Asia/Tokyo</button>
+      </div>
+      <p class="tz-status" data-tz-status aria-live="polite"></p>
+      <p class="theme-clock" data-theme-clock></p>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-head">
+      <div class="wrap">
+        <div class="eyebrow">Playback · five live stations</div>
+        <h1>Watch the runtime think.</h1>
+        <p>Every number below is computed by the MoonBit package in <code>src/examples/browser</code>, compiled to <code>docs/engine/moonsync.js</code> when this site is built. The page only renders the JSON it returns; change any control to call the compiled exports again.</p>
+        <div class="page-meta">
+          <span><b>engine</b> docs/engine/moonsync.js</span>
+          <span><b>source</b> src/examples/browser</span>
+          <span><b>guide</b> <a href="guide.html">read the walkthrough</a></span>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap work">
+      <section class="station" data-station="sim">
+        <div class="station-head">
+          <div class="station-idx">01</div>
+          <div>
+            <h2>Virtual clock</h2>
+            <p><code>SimDriver</code> schedules three timers and jumps straight to each deadline. The whole run finishes in wall-time microseconds even at a 48-hour horizon.</p>
+          </div>
+        </div>
+        <div class="station-body">
+          <div class="controls">
+            <div>
+              <span class="ctrl-label">Virtual horizon</span>
+              <div class="seg" data-sim-hours role="group" aria-label="Virtual horizon">
+                <button type="button" data-value="6" aria-pressed="false">6 h</button>
+                <button type="button" data-value="12" aria-pressed="false">12 h</button>
+                <button type="button" data-value="24" aria-pressed="true">24 h</button>
+                <button type="button" data-value="48" aria-pressed="false">48 h</button>
+              </div>
+            </div>
+            <div class="control-actions">
+              <button class="btn small" type="button" data-run="sim">Run virtual clock</button>
+            </div>
+            <p class="engine-note">Timers: 15 min warm, 1 h batch, horizon deadline.</p>
+          </div>
+          <div class="view" data-view="sim"><div class="empty-state">Loading compiled engine...</div></div>
+        </div>
+      </section>
+
+      <section class="station" data-station="event">
+        <div class="station-head">
+          <div class="station-idx">02</div>
+          <div>
+            <h2>Choice events</h2>
+            <p>Two oneshot channels become <code>Event</code> values. Switch a lane between ready and pending, then compare left-biased <code>|</code> priority with fair <code>^</code> selection and watch <code>with_nack</code> fire on the loser.</p>
+          </div>
+        </div>
+        <div class="station-body">
+          <div class="controls">
+            <div>
+              <span class="ctrl-label">Left lane</span>
+              <div class="seg" data-event-left role="group" aria-label="Left lane">
+                <button type="button" data-value="ready" aria-pressed="true">ready</button>
+                <button type="button" data-value="pending" aria-pressed="false">pending</button>
+              </div>
+            </div>
+            <div>
+              <span class="ctrl-label">Right lane</span>
+              <div class="seg" data-event-right role="group" aria-label="Right lane">
+                <button type="button" data-value="ready" aria-pressed="true">ready</button>
+                <button type="button" data-value="pending" aria-pressed="false">pending</button>
+              </div>
+            </div>
+            <div>
+              <span class="ctrl-label">Choice operator</span>
+              <div class="seg" data-event-op role="group" aria-label="Choice operator">
+                <button type="button" data-value="priority" aria-pressed="true">| priority</button>
+                <button type="button" data-value="fair" aria-pressed="false">^ fair</button>
+              </div>
+            </div>
+            <div class="control-actions">
+              <button class="btn small" type="button" data-run="event">Evaluate event</button>
+            </div>
+          </div>
+          <div class="view" data-view="event"><div class="empty-state">Loading compiled engine...</div></div>
+        </div>
+      </section>
+
+      <section class="station" data-station="stm">
+        <div class="station-head">
+          <div class="station-idx">03</div>
+          <div>
+            <h2>Transactional rollback</h2>
+            <p>One <code>atomically</code> block composes two branches with <code>or_else</code>. The left branch writes <code>a</code> and calls <code>retry()</code>; the right branch then writes <code>b</code>. Only the fallback write survives.</p>
+          </div>
+        </div>
+        <div class="station-body">
+          <div class="controls">
+            <div>
+              <span class="ctrl-label">Initial values</span>
+              <div class="field-row">
+                <label><span class="unit">a</span><input type="number" data-stm-a value="100" step="1" aria-label="Initial a"></label>
+                <label><span class="unit">b</span><input type="number" data-stm-b value="50" step="1" aria-label="Initial b"></label>
+              </div>
+            </div>
+            <div>
+              <span class="ctrl-label">Delta</span>
+              <div class="field-row">
+                <label><input type="number" data-stm-d value="20" step="1" aria-label="Delta"></label>
+                <span class="unit">units</span>
+              </div>
+            </div>
+            <div class="control-actions">
+              <button class="btn small" type="button" data-run="stm">Run transaction</button>
+            </div>
+            <p class="engine-note">The left branch writes a + delta, then retries; the fallback writes b - delta.</p>
+          </div>
+          <div class="view" data-view="stm"><div class="empty-state">Loading compiled engine...</div></div>
+        </div>
+      </section>
+
+      <section class="station" data-station="schedule">
+        <div class="station-head">
+          <div class="station-idx">04</div>
+          <div>
+            <h2>Retry rhythm</h2>
+            <p>A pure <code>@moonward.Schedule::exponential</code> value is stepped from virtual time zero. Each bar is the delay before the next attempt, doubling from the base and capped at 60 seconds.</p>
+          </div>
+        </div>
+        <div class="station-body">
+          <div class="controls">
+            <div>
+              <span class="ctrl-label">Attempts</span>
+              <div class="seg" data-sched-attempts role="group" aria-label="Attempts">
+                <button type="button" data-value="4" aria-pressed="false">4</button>
+                <button type="button" data-value="6" aria-pressed="true">6</button>
+                <button type="button" data-value="8" aria-pressed="false">8</button>
+              </div>
+            </div>
+            <div>
+              <span class="ctrl-label">Base delay</span>
+              <div class="seg" data-sched-base role="group" aria-label="Base delay">
+                <button type="button" data-value="50" aria-pressed="false">50 ms</button>
+                <button type="button" data-value="100" aria-pressed="true">100 ms</button>
+                <button type="button" data-value="250" aria-pressed="false">250 ms</button>
+              </div>
+            </div>
+            <div class="control-actions">
+              <button class="btn small" type="button" data-run="schedule">Step schedule</button>
+            </div>
+            <p class="engine-note">factor 2.0 · cap 60 s · random 0.0</p>
+          </div>
+          <div class="view" data-view="schedule"><div class="empty-state">Loading compiled engine...</div></div>
+        </div>
+      </section>
+
+      <section class="station" data-station="loom">
+        <div class="station-head">
+          <div class="station-idx">05</div>
+          <div>
+            <h2>Interleaving replay</h2>
+            <p>The Dekker litmus program runs under <code>@loom.explore</code>. With a TSO store buffer and no fence, DPOR reproduces the both-loads-zero counterexample; adding a fence removes it.</p>
+          </div>
+        </div>
+        <div class="station-body">
+          <div class="controls">
+            <div>
+              <span class="ctrl-label">Memory model</span>
+              <div class="seg" data-loom-tso role="group" aria-label="Memory model">
+                <button type="button" data-value="0" aria-pressed="false">SC</button>
+                <button type="button" data-value="1" aria-pressed="true">TSO buffer</button>
+              </div>
+            </div>
+            <div>
+              <span class="ctrl-label">Fence</span>
+              <div class="seg" data-loom-fence role="group" aria-label="Fence">
+                <button type="button" data-value="off" aria-pressed="true">off</button>
+                <button type="button" data-value="on" aria-pressed="false">on</button>
+              </div>
+            </div>
+            <div class="control-actions">
+              <button class="btn small" type="button" data-run="loom">Explore interleavings</button>
+            </div>
+            <p class="engine-note">Budget: 512 schedules. Counterexample trace is returned by the report.</p>
+          </div>
+          <div class="view" data-view="loom"><div class="empty-state">Loading compiled engine...</div></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <div class="foot-grid">
+        <div class="foot-brand">
+          <svg viewBox="0 0 64 64" aria-hidden="true"><g stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M8 11C27 11 21 32 34 32" stroke="currentColor"/><path d="M8 24C22 24 22 32 34 32" stroke="var(--add)"/><path d="M8 40C22 40 22 32 34 32" stroke="currentColor"/><path d="M8 53C27 53 21 32 34 32" stroke="currentColor"/><path d="M34 32H51" stroke="currentColor"/></g><circle cx="52" cy="32" r="4.5" fill="currentColor"/></svg>
+          <p>Unified async, concurrency, parallelism and zero-copy IPC for MoonBit.</p>
+        </div>
+        <div class="foot-links">
+          <a href="index.html">Home</a>
+          <a href="guide.html">Guide</a>
+          <a href="api.html">API</a>
+          <a href="playback.html">Playback</a>
+          <a href="https://github.com/moonbitstack/moonsync" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://mooncakes.io/docs/moonbitstack/moonsync" target="_blank" rel="noopener">mooncakes</a>
+        </div>
+      </div>
+      <div class="foot-end">
+        <span>moonbitstack/moonsync &middot; Apache-2.0</span>
+        <span>wasm &middot; wasm-gc &middot; js &middot; native</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

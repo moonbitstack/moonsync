@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en" data-theme="light" data-mode="system">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>moonsync — concurrency with a clean history</title>
+  <meta name="description" content="moonsync is the unified asynchronous, concurrent, parallel and zero-copy IPC foundation for MoonBit: one Scope, Task, event algebra, transaction and deterministic clock across wasm, wasm-gc, js and native.">
+  <meta name="theme-color" content="#fcfcfb">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Cg%20stroke-width='4.5'%20stroke-linecap='round'%20stroke-linejoin='round'%20fill='none'%3E%3Cpath%20stroke='%23111315'%20d='M8%2011%20C27%2011%2021%2032%2034%2032'/%3E%3Cpath%20stroke='%231a7f37'%20d='M8%2024%20C22%2024%2022%2032%2034%2032'/%3E%3Cpath%20stroke='%23111315'%20d='M8%2040%20C22%2040%2022%2032%2034%2032'/%3E%3Cpath%20stroke='%23111315'%20d='M8%2053%20C27%2053%2021%2032%2034%2032'/%3E%3Cpath%20stroke='%23111315'%20d='M34%2032%20H51'/%3E%3C/g%3E%3Ccircle%20cx='52'%20cy='32'%20r='4.5'%20fill='%23111315'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/site.css">
+  <script>
+    (function () {
+      try {
+        var m = sessionStorage.getItem("moonsync.theme") || "system";
+        var z = sessionStorage.getItem("moonsync.tz") || Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
+        var h = 12;
+        try { h = parseInt(new Intl.DateTimeFormat("en-GB", { timeZone: z, hour: "2-digit", hourCycle: "h23" }).format(new Date()), 10); } catch (e) {}
+        var t = m === "light" || m === "dark" ? m : m === "scheduled" ? (h >= 7 && h < 19 ? "light" : "dark") : (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", t);
+        document.documentElement.style.colorScheme = t;
+      } catch (e) {}
+    })();
+  </script>
+  <script src="assets/site.js" defer></script>
+  <script type="module" src="assets/demo.js"></script>
+</head>
+<body>
+  <!-- "moonbitstack/moonsync" @sync -->
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="top">
+    <div class="top-inner">
+      <a class="brand" href="index.html" aria-label="moonsync home">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><g stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M8 11C27 11 21 32 34 32" stroke="currentColor"/><path d="M8 24C22 24 22 32 34 32" stroke="var(--add)"/><path d="M8 40C22 40 22 32 34 32" stroke="currentColor"/><path d="M8 53C27 53 21 32 34 32" stroke="currentColor"/><path d="M34 32H51" stroke="currentColor"/></g><circle cx="52" cy="32" r="4.5" fill="currentColor"/></svg>
+        <span>moonsync</span>
+        <span class="brand-sub">v<!-- version -->0.2.0<!-- /version --></span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="index.html" aria-current="page">Home</a>
+        <a href="guide.html">Guide</a>
+        <a href="api.html">API</a>
+        <a href="playback.html">Playback</a>
+      </nav>
+      <div class="top-tools">
+        <button class="icon-btn" type="button" data-theme-switch aria-expanded="false" aria-controls="theme-panel" title="Theme and daylight timezone">
+          <span data-theme-label>System</span>
+          <svg width="9" height="9" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+        </button>
+        <a class="icon-btn" href="https://github.com/moonbitstack/moonsync" target="_blank" rel="noopener" aria-label="moonsync on GitHub">
+          <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="theme-panel" id="theme-panel" data-theme-panel hidden>
+      <h2>Theme &amp; daylight</h2>
+      <p>Follow the system, pin a surface, or switch with local daylight hours in an IANA timezone.</p>
+      <span class="theme-label">Appearance</span>
+      <div class="theme-grid" role="group" aria-label="Theme">
+        <button type="button" data-theme-option="system" aria-pressed="true">System</button>
+        <button type="button" data-theme-option="light" aria-pressed="false">Light</button>
+        <button type="button" data-theme-option="dark" aria-pressed="false">Dark</button>
+        <button type="button" data-theme-option="scheduled" aria-pressed="false">Scheduled</button>
+      </div>
+      <label class="theme-label" for="tz-input">Daylight timezone</label>
+      <form class="tz-form" data-tz-form>
+        <input id="tz-input" data-tz-input type="text" value="UTC" spellcheck="false" autocomplete="off" placeholder="Europe/London">
+        <button type="submit">Set</button>
+      </form>
+      <div class="tz-presets">
+        <button type="button" data-tz-preset="UTC">UTC</button>
+        <button type="button" data-tz-preset="Europe/London">Europe/London</button>
+        <button type="button" data-tz-preset="America/New_York">America/New_York</button>
+        <button type="button" data-tz-preset="Asia/Shanghai">Asia/Shanghai</button>
+        <button type="button" data-tz-preset="Asia/Tokyo">Asia/Tokyo</button>
+      </div>
+      <p class="tz-status" data-tz-status aria-live="polite"></p>
+      <p class="theme-clock" data-theme-clock></p>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="eyebrow">moonbitstack/moonsync · unified concurrency foundation</div>
+          <h1>A clean <em>history</em> for concurrent code.</h1>
+          <p class="hero-sub">Async coroutines, stackful fibers, OS threads and isolated processes share one Scope, one Task handle, one event algebra and one deterministic clock &mdash; compiled to wasm, wasm-gc, js and native without a second scheduler between them.</p>
+          <div class="actions">
+            <a class="btn" href="guide.html">Read the guide</a>
+            <a class="btn ghost" href="playback.html">Open the playback</a>
+          </div>
+          <div class="hero-meta">
+            <span><b>text</b> zero Future wrappers</span>
+            <span><b>Event</b> a | b &nbsp;and&nbsp; a ^ b</span>
+            <span><b>targets</b> wasm &middot; wasm-gc &middot; js &middot; native</span>
+          </div>
+        </div>
+
+        <div>
+          <div class="graph">
+            <div class="graph-head"><span>git log --graph --all</span><span>four carriers, one stream</span></div>
+            <svg viewBox="0 0 520 300" role="img" aria-label="A commit graph whose four branches for coroutine, fiber, thread and process merge into one main line ending at HEAD.">
+              <path class="graph-line soft" d="M48 160 H470"/>
+              <path class="graph-line" d="M90 160 C90 102 112 64 150 64 H190 C228 64 225 160 250 160"/>
+              <path class="graph-line" d="M120 160 C120 126 134 106 160 106 H220 C246 106 246 160 268 160"/>
+              <path class="graph-line" d="M140 160 C140 194 154 212 180 212 H260 C286 212 286 160 308 160"/>
+              <path class="graph-line" d="M165 160 C165 222 180 252 210 252 H300 C330 252 325 160 348 160"/>
+              <path class="graph-line add" d="M392 160 H470"/>
+              <circle class="graph-node solid" cx="48" cy="160" r="4.5"/>
+              <circle class="graph-node" cx="170" cy="64" r="4"/>
+              <circle class="graph-node" cx="196" cy="106" r="4"/>
+              <circle class="graph-node" cx="220" cy="212" r="4"/>
+              <circle class="graph-node" cx="260" cy="252" r="4"/>
+              <circle class="graph-node solid" cx="392" cy="160" r="4"/>
+              <circle class="graph-node add" cx="428" cy="160" r="4"/>
+              <circle class="graph-node ring" cx="470" cy="160" r="5.5"/>
+              <text class="graph-label" x="48" y="184" text-anchor="middle">init</text>
+              <text class="graph-label ink" x="178" y="54">coro</text>
+              <text class="graph-label ink" x="204" y="96">fiber</text>
+              <text class="graph-label ink" x="228" y="234">thread</text>
+              <text class="graph-label ink" x="268" y="274">process</text>
+              <text class="graph-label add" x="470" y="144" text-anchor="middle">HEAD</text>
+            </svg>
+            <div class="graph-foot"><span>main &middot; 4 lanes</span><span>each branch merges into the same Scope</span></div>
+          </div>
+
+          <div class="live" data-live-panel>
+            <div class="live-head">
+              <span>live run &middot; compiled from src/examples/browser</span>
+              <span class="live-state" data-live-state>loading engine</span>
+            </div>
+            <ul class="live-list" data-live-list></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="index-strip" aria-label="Packages">
+      <div class="wrap">
+        <span><b>root</b> moonsync</span>
+        <span>atomic</span>
+        <span>rt</span>
+        <span>stream</span>
+        <span>fiber</span>
+        <span>chan</span>
+        <span>lock</span>
+        <span>conc</span>
+        <span>shm</span>
+        <span>isolate</span>
+        <span>par</span>
+        <span>loom</span>
+        <span>laws</span>
+        <span>cmd/syncgen</span>
+        <span>compat</span>
+      </div>
+    </div>
+
+    <section class="section">
+      <div class="wrap sec-grid">
+        <div class="sec-num"><b>01</b>Carriers</div>
+        <div class="sec-body">
+          <h2 class="sec-title">Four carriers, one handle.</h2>
+          <p class="sec-lead">A coroutine, a fiber, an OS thread and an isolated process all return the same <code>Task[T]</code>. Join it, cancel it, race it, or wait on its completion event &mdash; the caller does not branch on the carrier.</p>
+          <div class="feature-list">
+            <div class="feature">
+              <h3>Coroutine</h3>
+              <p>Stackless compiler coroutines with ready-fast-path completion. Millions of concurrent tasks share the thread heap and a tiny state-machine frame.</p>
+            </div>
+            <div class="feature">
+              <h3>Fiber</h3>
+              <p>Same-thread stackful fibers for deep call chains and frame-loop scripts. A 2 ns symmetric transfer and frame scheduler let frame code await the event loop without <code>async</code> colouring.</p>
+            </div>
+            <div class="feature">
+              <h3>Thread</h3>
+              <p>Cross-thread tasks resolved through <code>Futex</code> and <code>Waker</code>. Transferable payloads are checked by <code>Transfer</code> so coroutine code can join a thread task without blocking its host.</p>
+            </div>
+            <div class="feature">
+              <h3>Process</h3>
+              <p>Address-space isolation over shared-memory arenas. Process tasks wake through pidfd, Win32 handles or UDS sentinels and can race directly with coroutine events.</p>
+            </div>
+            <div class="feature">
+              <h3>Scope</h3>
+              <p>Structured lifetime: <code>go</code>, <code>fiber</code>, <code>thread</code>, <code>process</code>, <code>both</code>, <code>race</code>, <code>all</code>, plus LIFO teardown. Cancellation reaches every child through one <code>CancelToken</code>.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap sec-grid">
+        <div class="sec-num"><b>02</b>Events</div>
+        <div class="sec-body">
+          <h2 class="sec-title">Choice as a first-class value.</h2>
+          <p class="sec-lead">Every waitable object projects to an <code>Event[T]</code>. <code>a | b</code> is left-biased deterministic priority so cancellation and control never starve; <code>a ^ b</code> is a fair random choice; <code>with_nack</code> runs when a branch loses. Commit with <code>try_wait</code>, <code>wait</code>, or <code>wait_sync</code>.</p>
+          <div class="feature-list">
+            <div class="feature">
+              <h3>Priority |</h3>
+              <p>Branches are polled left to right. Put cancel or control on the left and it is guaranteed to win when ready &mdash; no Go-style random select starving shutdown.</p>
+            </div>
+            <div class="feature">
+              <h3>Fair ^</h3>
+              <p>A seeded permutation of the combined branch table gives fair arbitration between symmetric producers while keeping the zero-suspend fast path.</p>
+            </div>
+            <div class="feature">
+              <h3>Nack</h3>
+              <p>Unselected branches receive an explicit negative acknowledgement so brokers, channel receivers and resource leases can release their stake immediately.</p>
+            </div>
+            <div class="feature">
+              <h3>One event source</h3>
+              <p>Tasks, channels, timers, shutdown tokens, drains and shared-memory subscribers all become events without a selector adapter layer.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap sec-grid">
+        <div class="sec-num"><b>03</b>State</div>
+        <div class="sec-body">
+          <h2 class="sec-title">Locks that forbid crossing suspension points.</h2>
+          <p class="sec-lead">Synchronous <code>with_lock</code> closures and explicit async gates make holding an OS lock across a suspension point a signature error. Shared invariants compose through TL2 software transactional memory instead of lock ordering.</p>
+          <div class="feature-list">
+            <div class="feature">
+              <h3>Stm</h3>
+              <p><code>TVar</code>, <code>atomically</code>, <code>retry</code> and <code>or_else</code> compose transactions optimistically. A retried branch rolls back its staged writes before the fallback runs.</p>
+            </div>
+            <div class="feature">
+              <h3>Locks</h3>
+              <p>Pluggable <code>WaitPolicy</code>, <code>Mutex</code>, <code>RwLock</code>, weighted <code>Semaphore</code>, phase-callback <code>Barrier</code>, <code>Drain</code>, <code>WaitGroup</code>, <code>Latch</code>, <code>OnceCell</code> and <code>LazyLock</code>.</p>
+            </div>
+            <div class="feature">
+              <h3>Read-mostly</h3>
+              <p><code>SeqLock</code>, <code>TripleBuffer</code> and <code>RcuCell</code> serve readers without blocking writers; <code>FlightGroup</code> and <code>BatchGather</code> coalesce in-flight work with no cache retention.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap sec-grid">
+        <div class="sec-num"><b>04</b>Time</div>
+        <div class="sec-body">
+          <h2 class="sec-title">Virtual time and replayable interleavings.</h2>
+          <p class="sec-lead">The same runtime is driven by an io_uring/IOCP/kqueue proactor, a frame clock or a virtual <code>SimDriver</code>. Timers and retries read <code>Clock</code>, so a 24-hour sleep completes in microseconds and weak-memory counterexamples replay deterministically.</p>
+          <div class="feature-list">
+            <div class="feature">
+              <h3>SimDriver</h3>
+              <p>Jumps directly to the next timer deadline and drains the runtime, giving deterministic tests for timeouts, retries and backpressure without wall-clock waits.</p>
+            </div>
+            <div class="feature">
+              <h3>Schedule</h3>
+              <p>Backoff and retry are pure <code>@moonward.Schedule</code> values composed with <code>&amp;</code>, <code>|</code> and <code>then</code>; the runtime advances a virtual clock from the same delays.</p>
+            </div>
+            <div class="feature">
+              <h3>Loom</h3>
+              <p>A DPOR explorer plus TSO store-buffer model finds the first failing interleaving and returns its trace. <code>check_linearizable</code> verifies operation histories against a sequential reference.</p>
+            </div>
+            <div class="feature">
+              <h3>Proof-carrying laws</h3>
+              <p>Conservation laws are checked by deductive theorems, Z3 weak-memory proofs, exhaustive interleavings and metamorphic comparison across drivers and backends.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap sec-grid">
+        <div class="sec-num"><b>05</b>Data</div>
+        <div class="sec-body">
+          <h2 class="sec-title">From a queue in a thread to a payload across processes.</h2>
+          <p class="sec-lead">Channels, byte pipes and shared-memory arenas share the same three verbs. <code>Spsc</code>, <code>Mpmc</code>, <code>Oneshot</code>, <code>Watch</code>, <code>Broadcast</code> and <code>BytePipe</code> cover in-process messaging; <code>ShmArena</code> lends a slot, publishes it once and exposes a zero-copy sample across processes.</p>
+          <div class="feature-list">
+            <div class="feature">
+              <h3>Shm</h3>
+              <p><code>loan</code> reserves a writable slot, <code>publish</code> freezes ownership, and samples are released with reference semantics. A crash sentinel reclaims slots of dead owners.</p>
+            </div>
+            <div class="feature">
+              <h3>Parallel</h3>
+              <p><code>par_for</code>, <code>par_map</code>, <code>par_reduce_det</code>, <code>par_scan</code>, <code>par_sort</code> and <code>TaskGraph</code> with static, guided, work-stealing and affinity schedules.</p>
+            </div>
+            <div class="feature">
+              <h3>Containers</h3>
+              <p>Hazard-pointer and epoch reclaimers underpin a Treiber stack, Chase-Lev deque, sharded concurrent map and an optimistic adaptive radix tree with range scans.</p>
+            </div>
+          </div>
+
+          <div class="code">
+            <div class="code-bar"><span>first scope</span><button class="copy-btn" type="button" data-copy>Copy</button></div>
+            <pre data-lang="mbt">test {
+  let scope = @sync.Scope::new()
+  let ch : @chan.Mpmc[Int32] = @chan.Mpmc::new(capacity=4)
+  let _ = ch.try_send(42)
+  assert_eq(ch.recv_event().try_wait(), Some(42))
+  scope.close_all()
+}</pre>
+          </div>
+          <div class="out">
+            <div class="out-bar"><span>result</span><span>wasm &middot; wasm-gc &middot; js &middot; native</span></div>
+            <pre>42 received on the ready fast path; scope closes with no pending children.</pre>
+          </div>
+          <div class="cta-row">
+            <a class="btn" href="playback.html">Run the five live stations</a>
+            <a class="btn ghost" href="guide.html">Build up from the guide</a>
+            <a class="btn ghost" href="api.html">Inspect every signature</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <div class="foot-grid">
+        <div class="foot-brand">
+          <svg viewBox="0 0 64 64" aria-hidden="true"><g stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M8 11C27 11 21 32 34 32" stroke="currentColor"/><path d="M8 24C22 24 22 32 34 32" stroke="var(--add)"/><path d="M8 40C22 40 22 32 34 32" stroke="currentColor"/><path d="M8 53C27 53 21 32 34 32" stroke="currentColor"/><path d="M34 32H51" stroke="currentColor"/></g><circle cx="52" cy="32" r="4.5" fill="currentColor"/></svg>
+          <p>Unified async, concurrency, parallelism and zero-copy IPC for MoonBit.</p>
+        </div>
+        <div class="foot-links">
+          <a href="index.html">Home</a>
+          <a href="guide.html">Guide</a>
+          <a href="api.html">API</a>
+          <a href="playback.html">Playback</a>
+          <a href="https://github.com/moonbitstack/moonsync" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://mooncakes.io/docs/moonbitstack/moonsync" target="_blank" rel="noopener">mooncakes</a>
+        </div>
+      </div>
+      <div class="foot-end">
+        <span>moonbitstack/moonsync &middot; Apache-2.0</span>
+        <span>wasm &middot; wasm-gc &middot; js &middot; native</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

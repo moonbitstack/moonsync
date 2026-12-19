@@ -1,0 +1,600 @@
+<!doctype html>
+<html lang="en" data-theme="light" data-mode="system">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Guide — moonsync</title>
+  <meta name="description" content="A progressive, runnable guide to moonsync: scopes, four carriers, event algebra, channels, locks, STM, virtual time, fibers, shared memory, data parallelism, loom and cancellation.">
+  <meta name="theme-color" content="#fcfcfb">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Cg%20stroke-width='4.5'%20stroke-linecap='round'%20stroke-linejoin='round'%20fill='none'%3E%3Cpath%20stroke='%23111315'%20d='M8%2011%20C27%2011%2021%2032%2034%2032'/%3E%3Cpath%20stroke='%231a7f37'%20d='M8%2024%20C22%2024%2022%2032%2034%2032'/%3E%3Cpath%20stroke='%23111315'%20d='M8%2040%20C22%2040%2022%2032%2034%2032'/%3E%3Cpath%20stroke='%23111315'%20d='M8%2053%20C27%2053%2021%2032%2034%2032'/%3E%3Cpath%20stroke='%23111315'%20d='M34%2032%20H51'/%3E%3C/g%3E%3Ccircle%20cx='52'%20cy='32'%20r='4.5'%20fill='%23111315'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/site.css">
+  <script>
+    (function () {
+      try {
+        var m = sessionStorage.getItem("moonsync.theme") || "system";
+        var z = sessionStorage.getItem("moonsync.tz") || Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
+        var h = 12;
+        try { h = parseInt(new Intl.DateTimeFormat("en-GB", { timeZone: z, hour: "2-digit", hourCycle: "h23" }).format(new Date()), 10); } catch (e) {}
+        var t = m === "light" || m === "dark" ? m : m === "scheduled" ? (h >= 7 && h < 19 ? "light" : "dark") : (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", t);
+        document.documentElement.style.colorScheme = t;
+      } catch (e) {}
+    })();
+  </script>
+  <script src="assets/site.js" defer></script>
+</head>
+<body>
+  <!-- "moonbitstack/moonsync" @sync -->
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="top">
+    <div class="top-inner">
+      <a class="brand" href="index.html" aria-label="moonsync home">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><g stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M8 11C27 11 21 32 34 32" stroke="currentColor"/><path d="M8 24C22 24 22 32 34 32" stroke="var(--add)"/><path d="M8 40C22 40 22 32 34 32" stroke="currentColor"/><path d="M8 53C27 53 21 32 34 32" stroke="currentColor"/><path d="M34 32H51" stroke="currentColor"/></g><circle cx="52" cy="32" r="4.5" fill="currentColor"/></svg>
+        <span>moonsync</span>
+        <span class="brand-sub">v<!-- version -->0.2.0<!-- /version --></span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="guide.html" aria-current="page">Guide</a>
+        <a href="api.html">API</a>
+        <a href="playback.html">Playback</a>
+      </nav>
+      <div class="top-tools">
+        <button class="icon-btn" type="button" data-theme-switch aria-expanded="false" aria-controls="theme-panel" title="Theme and daylight timezone">
+          <span data-theme-label>System</span>
+          <svg width="9" height="9" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+        </button>
+        <a class="icon-btn" href="https://github.com/moonbitstack/moonsync" target="_blank" rel="noopener" aria-label="moonsync on GitHub">
+          <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="theme-panel" id="theme-panel" data-theme-panel hidden>
+      <h2>Theme &amp; daylight</h2>
+      <p>Follow the system, pin a surface, or switch with local daylight hours in an IANA timezone.</p>
+      <span class="theme-label">Appearance</span>
+      <div class="theme-grid" role="group" aria-label="Theme">
+        <button type="button" data-theme-option="system" aria-pressed="true">System</button>
+        <button type="button" data-theme-option="light" aria-pressed="false">Light</button>
+        <button type="button" data-theme-option="dark" aria-pressed="false">Dark</button>
+        <button type="button" data-theme-option="scheduled" aria-pressed="false">Scheduled</button>
+      </div>
+      <label class="theme-label" for="tz-input">Daylight timezone</label>
+      <form class="tz-form" data-tz-form>
+        <input id="tz-input" data-tz-input type="text" value="UTC" spellcheck="false" autocomplete="off" placeholder="Europe/London">
+        <button type="submit">Set</button>
+      </form>
+      <div class="tz-presets">
+        <button type="button" data-tz-preset="UTC">UTC</button>
+        <button type="button" data-tz-preset="Europe/London">Europe/London</button>
+        <button type="button" data-tz-preset="America/New_York">America/New_York</button>
+        <button type="button" data-tz-preset="Asia/Shanghai">Asia/Shanghai</button>
+        <button type="button" data-tz-preset="Asia/Tokyo">Asia/Tokyo</button>
+      </div>
+      <p class="tz-status" data-tz-status aria-live="polite"></p>
+      <p class="theme-clock" data-theme-clock></p>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-head">
+      <div class="wrap">
+        <div class="eyebrow">Guide · from one scope to loom</div>
+        <h1>Read it top to bottom.</h1>
+        <p>Twelve runnable chapters cover every package in under a page each. Every snippet compiles against this repository on all four targets, and each output block is the real printed result.</p>
+        <div class="page-meta">
+          <span><b>packages</b> <span><!-- packages -->16<!-- /packages --></span></span>
+          <span><b>targets</b> wasm &middot; wasm-gc &middot; js &middot; native</span>
+          <span><b>next</b> <a href="api.html">API reference</a> &middot; <a href="playback.html">playback</a></span>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap doc-shell">
+      <nav class="toc" aria-label="Guide chapters">
+        <h2>Chapters</h2>
+        <ol>
+          <li><a href="#install"><span>01</span><span>Install &amp; first scope</span></a></li>
+          <li><a href="#events"><span>02</span><span>Event algebra</span></a></li>
+          <li><a href="#carriers"><span>03</span><span>Scope &amp; four carriers</span></a></li>
+          <li><a href="#channels"><span>04</span><span>Channels &amp; BytePipe</span></a></li>
+          <li><a href="#locks"><span>05</span><span>Locks &amp; read-mostly</span></a></li>
+          <li><a href="#stm"><span>06</span><span>Transactional memory</span></a></li>
+          <li><a href="#time"><span>07</span><span>Runtime &amp; time</span></a></li>
+          <li><a href="#fibers"><span>08</span><span>Fibers &amp; frames</span></a></li>
+          <li><a href="#shm"><span>09</span><span>Shared memory</span></a></li>
+          <li><a href="#parallel"><span>10</span><span>Data parallelism</span></a></li>
+          <li><a href="#loom"><span>11</span><span>Loom &amp; replay</span></a></li>
+          <li><a href="#streams"><span>12</span><span>Streams &amp; cleanup</span></a></li>
+        </ol>
+      </nav>
+
+      <article>
+        <section class="chapter" id="install">
+          <div class="chapter-kicker">01 / install</div>
+          <h2>Install and open a scope.</h2>
+          <p>Add the module to <code>moon.mod</code>, import the root alias once with <code>import { "moonbitstack/moonsync" }</code>, and open a <code>Scope</code>. Every child spawned inside belongs to that scope and is cancelled when it closes.</p>
+          <div class="code">
+            <div class="code-bar"><span>moon.mod</span><span>config</span></div>
+            <pre data-nocheck>import {
+  "moonbitstack/moonsync",
+}</pre>
+          </div>
+          <div class="code">
+            <div class="code-bar"><span>moonbit</span><button class="copy-btn" type="button" data-copy>Copy</button></div>
+            <pre data-lang="mbt">test {
+  let scope = @sync.Scope::new()
+  let ch : @chan.Mpmc[Int32] = @chan.Mpmc::new(capacity=4)
+  let _ = ch.try_send(42)
+  let selected = ch.recv_event().try_wait()
+  println("selected = " + selected.unwrap_or(-1).to_string())
+  scope.close_all()
+}</pre>
+          </div>
+          <div class="out">
+            <div class="out-bar"><span>output</span><span>all targets</span></div>
+            <pre>selected = 42</pre>
+          </div>
+          <p class="muted">The receive was already ready, so <code>try_wait</code> took the zero-suspend fast path and returned without registering a waiter.</p>
+        </section>
+
+        <section class="chapter" id="events">
+          <div class="chapter-kicker">02 / events</div>
+          <h2>Choice is a value, not a syntax.</h2>
+          <p><code>a | b</code> polls branches left to right: put cancellation or control on the left and it wins whenever ready. <code>a ^ b</code> shuffles branches fairly. Both produce an <code>Event[T]</code> that can be polled with <code>try_wait</code>, committed from async code with <code>wait</code>, or blocked on with <code>wait_sync</code>.</p>
+          <div class="code">
+            <div class="code-bar"><span>moonbit</span><button class="copy-btn" type="button" data-copy>Copy</button></div>
+            <pre data-lang="mbt">test {
+  let log : Array[String] = []
+  let pending : @sync.Event[Int32] = @sync.Event::from_poll(
+    try_poll=fn() { None },
+    subscribe=fn(_wake) {},
+    nack=fn() { log.push("pending") },
+  )
+  let ready = @sync.Event::always(7).with_nack(fn() { log.push("ready") })
+  let picked = (pending | ready).try_wait()
+  println("picked = " + picked.unwrap_or(-1).to_string())
+  println("nacked = " + log[0])
+}</pre>
+          </div>
+          <div class="out">
+            <div class="out-bar"><span>output</span><span>all targets</span></div>
+            <pre>picked = 7
+nacked = pending</pre>
+          </div>
+          <p>The unselected branch received its negative acknowledgement; the winner did not. Because <code>pending</code> sits on the left, a ready cancel branch there would always be selected first.</p>
+        </section>
+
+        <section class="chapter" id="carriers">
+          <div class="chapter-kicker">03 / scope</div>
+          <h2>Four carriers, one task handle.</h2>
+          <p>A coroutine, a stackful fiber, an OS-thread task and a process-isolated task all return <code>Task[T]</code>. Join them through the same method and inspect <code>carrier()</code> only when you need to branch on placement. Deferred callbacks run LIFO when the scope closes.</p>
+          <div class="code">
+            <div class="code-bar"><span>moonbit</span><button class="copy-btn" type="button" data-copy>Copy</button></div>
+            <pre data-lang="mbt">test {
+  let scope = @sync.Scope::new()
+  let log : Array[String] = []
+  scope.defer_fn(fn() { log.push("first") })
+  scope.defer_fn(fn() { log.push("second") })
+  let coro = scope.go(async fn() { 1 + 1 })
+  let fiber = scope.fiber(fn() { 20 + 22 })
+  let thread = scope.thread(10, fn(x) { x * 3 })
+  let process = scope.process(5, fn(x) { x + 7 })
+  println("coro = " + coro.join_sync().to_string())
+  println("fiber = " + fiber.join_sync().to_string())
+  println("thread = " + thread.join_sync().to_string())
+  println("process = " + process.join_sync().to_string())
+  println("is_coro = " + (coro.carrier() == @sync.CarrierKind::Coro).to_string())
+  scope.close_all()
+  println("teardown = " + log[0] + "," + log[1])
+}</pre>
+          </div>
+          <div class="out">
+            <div class="out-bar"><span>output</span><span>all targets</span></div>
+            <pre>coro = 2
+fiber = 42
+thread = 30
+process = 12
+is_coro = true
+teardown = second,first</pre>
+          </div>
+        </section>
+
+        <section class="chapter" id="channels">
+          <div class="chapter-kicker">04 / channels</div>
+          <h2>Three verbs from a ring to a byte pipe.</h2>
+          <p><code>Spsc</code> and <code>Mpmc</code> expose <code>try_send</code>/<code>send_sync</code>, <code>try_recv</code>/<code>recv_sync</code>, batches and events. <code>Oneshot</code> and <code>Broadcast</code> cover single replies and replayed fan-out. <code>BytePipe</code> mirrors <code>System.IO.Pipelines</code>: inspect bytes with <code>advance_to</code> before consuming them.</p>
+          <div class="code">
+            <div class="code-bar"><span>moonbit</span><button class="copy-btn" type="button" data-copy>Copy</button></div>
+            <pre data-lang="mbt">test {
+  let spsc : @chan.Spsc[Int32] = @chan.Spsc::new(capacity=4)
+  let sent = spsc.send_batch([10, 20, 30][:])
+  let first = spsc.recv_batch(2)
+  let (tx, rx) = @chan.oneshot()
+  let accepted = tx.send("ready")
+  let bus : @chan.Broadcast[Int32] = @chan.Broadcast::new(4, replay=2)
+  let _ = bus.send(1)
+  let _ = bus.send(2)
+  let sub = bus.subscribe()
+  let (writer, reader) = @chan.byte_pipe(capacity=32)
+  let written = writer.write_bytes(b"hello\nworld"[:])
+  reader.advance_to(consumed=0, examined=5)
+  let examined = reader.examined_len()
+  reader.advance_to(consumed=6, examined=6)
+  let rest_len = reader.buffered_len()
+  writer.close()
+  println("spsc = " + sent.to_string() + " " + first[0].to_string() + "," + first[1].to_string())
+  println("oneshot = " + rx.try_recv().unwrap_or("none") + " accepted = " + accepted.to_string())
+  println("broadcast first replay = " + sub.try_recv().unwrap_or(-1).to_string())
+  println("pipe = " + written.to_string() + " " + examined.to_string() + " " + rest_len.to_string())
+}</pre>
+          </div>
+          <div class="out">
+            <div class="out-bar"><span>output</span><span>all targets</span></div>
+            <pre>spsc = 3 10,20
+oneshot = ready accepted = true
+broadcast first replay = 1
+pipe = 11 5 5</pre>
+          </div>
+        </section>
+
+        <section class="chapter" id="locks">
+          <div class="chapter-kicker">05 / locks</div>
+          <h2>Locks, barriers and in-flight merging.</h2>
+          <p><code>Mutex::with_lock</code> and <code>RwLock::with_read</code> keep guards inside a closure so the borrow cannot cross a suspension point. Read-mostly state uses <code>SeqLock</code>, <code>TripleBuffer</code> or <code>RcuCell</code>. <code>Barrier</code> runs an optional phase callback on the last arrival; <code>FlightGroup</code> shares one in-flight computation without caching its result.</p>
+          <div class="code">
+            <div class="code-bar"><span>moonbit</span><button class="copy-btn" type="button" data-copy>Copy</button></div>
+            <pre data-lang="mbt">test {
+  let counter = @lock.Mutex::new(10)
+  let next = counter.with_lock_mut(fn(v) { (v + 1, v + 1) })
+  let seq = @lock.SeqLock::new(1)
+  seq.write(2)
+  let stable = seq.read_consistent()
+  let tri = @lock.TripleBuffer::new("a")
+  let initial = tri.has_update()
+  tri.publish("b")
+  let latest = tri.read()
+  let barrier = @lock.Barrier::new(2)
+  let early = barrier.arrive_and_wait_sync()
+  let last = barrier.arrive_and_wait_sync()
+  let flights : @lock.FlightGroup[String, Int32] = @lock.FlightGroup::new()
+  let (flight_val, shared) = flights.do_sync("k", fn() { 99 })
+  println("mutex = " + next.to_string() + ", seq = " + stable.to_string())
+  println("triple initial = " + initial.to_string() + ", latest = " + latest)
+  println("barrier early = " + early.to_string() + ", last = " + last.to_string())
+  println("flight = " + flight_val.to_string() + ", shared = " + shared.to_string())
+}</pre>
+          </div>
+          <div class="out">
+            <div class="out-bar"><span>output</span><span>all targets</span></div>
+            <pre>mutex = 11, seq = 2
+triple initial = false, latest = b
+barrier early = false, last = true
+flight = 99, shared = false</pre>
+          </div>
+        </section>
+
+        <section class="chapter" id="stm">
+          <div class="chapter-kicker">06 / stm</div>
+          <h2>Transactions replace lock ordering.</h2>
+          <p><code>TVar</code> values are read and written inside a <code>Tx</code> handed to <code>atomically</code>. Version validation commits only if every read is still current; otherwise the closure retries. <code>or_else</code> runs a second branch when the first calls <code>retry()</code>, rolling back everything the first branch staged.</p>
+          <div class="code">
+            <div class="code-bar"><span>moonbit</span><button class="copy-btn" type="button" data-copy>Copy</button></div>
+            <pre data-lang="mbt">test {
+  let a = @lock.TVar::new(100)
+  let b = @lock.TVar::new(50)
+  @lock.atomically(fn(tx) {
+    let x = tx.read(a)
+    let y = tx.read(b)
+    tx.write(a, x - 20)
+    tx.write(b, y + 20)
+  })
+  let pair = @lock.atomically(fn(tx) { (tx.read(a), tx.read(b)) })
+  let d = @lock.TVar::new(10)
+  let res = @lock.atomically(tx => {
+    @lock.or_else(
+      tx,
+      t => {
+        t.write(d, 999)
+        t.retry()
+      },
+      t => t.read(d),
+    )
+  })
+  println("a,b = " + pair.0.to_string() + "," + pair.1.to_string())
+  println("fallback = " + res.to_string())
+}</pre>
+          </div>
+          <div class="out">
+            <div class="out-bar"><span>output</span><span>all targets</span></div>
+            <pre>a,b = 80,70
+fallback = 10</pre>
+          </div>
+        </section>
+
+        <section class="chapter" id="time">
+          <div class="chapter-kicker">07 / time</div>
+          <h2>Move time without waiting for it.</h2>
+          <p><code>SimDriver</code> owns a virtual clock and timer wheel. Scheduling a callback after hours and calling <code>run_all_virtual</code> fires it immediately in wall time. Retries reuse the same clock through <code>Scope::retry</code>, whose schedule is a pure <code>@moonward.Schedule</code> value.</p>
+          <div class="code">
+            <div class="code-bar"><span>moonbit</span><button class="copy-btn" type="button" data-copy>Copy</button></div>
+            <pre data-lang="mbt">test {
+  let sim = @rt.SimDriver::new()
+  let order : Array[String] = []
+  let _ = sim.timers.schedule_after(900_000_000_000L, fn() { order.push("15m") })
+  let _ = sim.timers.schedule_after(3_600_000_000_000L, fn() { order.push("1h") })
+  let _ = sim.run_all_virtual()
+  println("order = " + order[0] + "," + order[1])
+  println("now_ns = " + sim.timers.now_ns().to_string())
+}</pre>
+          </div>
+          <div class="out">
+            <div class="out-bar"><span>output</span><span>all targets</span></div>
+            <pre>order = 15m,1h
+now_ns = 3600000000000</pre>
+          </div>
+          <div class="code">
+            <div class="code-bar"><span>moonbit</span><button class="copy-btn" type="button" data-copy>Copy</button></div>
+            <pre data-lang="mbt">test {
+  let clock = @sync.SimClock::new()
+  let attempts = [0]
+  let sched : @moonward.Schedule[@sync.SyncError, Int32] = @moonward.Schedule::recurs(3)
+  let value = @sync.run_sync(fn(scope) raise {
+    scope.retry(schedule=sched, clock~, fn() raise @sync.SyncError {
+      attempts[0] = attempts[0] + 1
+      if attempts[0] &lt; 3 {
+        raise @sync.SyncError::Timeout
+      }
+      77
+    })
+  })
+  println("value = " + value.to_string() + ", attempts = " + attempts[0].to_string())
+}</pre>
+          </div>
+          <div class="out">
+            <div class="out-bar"><span>output</span><span>all targets</span></div>
+            <pre>value = 77, attempts = 3</pre>
+          </div>
+        </section>
+
+        <section class="chapter" id="fibers">
+          <div class="chapter-kicker">08 / fibers</div>
+          <h2>Frame clocks and deep stacks.</h2>
+          <p><code>FrameScheduler</code> steps a deterministic frame clock: <code>wait_frames</code> and <code>wait_seconds</code> callbacks fire on exact frame boundaries. <code>Signal</code> is a tiny listener bus, while <code>CoroFiber</code> lets an async routine yield values without allocating a channel per yield.</p>
+          <div class="code">
+            <div class="code-bar"><span>moonbit</span><button class="copy-btn" type="button" data-copy>Copy</button></div>
+            <pre data-lang="mbt">test {
+  let fs = @fiber.FrameScheduler::new()
+  let fired : Array[String] = []
+  fs.wait_frames(2, fn() { fired.push("frame") })
+  let _ = fs.step_frame(16_000_000L)
+  let _ = fs.step_frame(16_000_000L)
+  let sig : @fiber.Signal[Int32] = @fiber.Signal::new()
+  sig.connect(fn(v) { fired.push("sig:" + v.to_string()) })
+  sig.emit(3)
+  let fiber : @fiber.CoroFiber[Int32] = @fiber.CoroFiber::new(async fn(y) {
+    y.yield_(10)
+    y.yield_(20)
+  })
+  let first = fiber.resume_()
+  let second = fiber.resume_()
+  let done = fiber.resume_()
+  println("fired = " + fired[0] + "," + fired[1])
+  println("frame_ns = " + fs.now_ns().to_string())
+  println("yields = " + first.unwrap_or(-1).to_string() + "," + second.unwrap_or(-1).to_string() + ", done = " + (done is None).to_string())
+}</pre>
+          </div>
+          <div class="out">
+            <div class="out-bar"><span>output</span><span>all targets</span></div>
+            <pre>fired = frame,sig:3
+frame_ns = 32000000
+yields = 10,20, done = true</pre>
+          </div>
+        </section>
+
+        <section class="chapter" id="shm">
+          <div class="chapter-kicker">09 / memory</div>
+          <h2>Lend, publish once, read zero-copy.</h2>
+          <p><code>ShmArena::loan</code> reserves a writable slot; <code>publish</code> freezes the loan and returns a reference-counted <code>ShmSample</code>. A published loan is consumed at compile time and rejected at run time if published twice. <code>ShmRing</code> and <code>Blackboard</code> add a shared channel and latest-value cell.</p>
+          <div class="code">
+            <div class="code-bar"><span>moonbit</span><button class="copy-btn" type="button" data-copy>Copy</button></div>
+            <pre data-lang="mbt">test {
+  let arena = @shm.ShmArena::new(slot_count=2, slot_bytes=64)
+  let loan = arena.loan()
+  loan.write_bytes(b"payload-42"[:])
+  let sample = arena.publish(loan)
+  let consumed = loan.is_consumed()
+  let copy = sample.clone_ref()
+  let first_len = sample.read_bytes().length()
+  sample.release()
+  let free_after_one = arena.free_slots()
+  copy.release()
+  let free_after_both = arena.free_slots()
+  arena.close()
+  let ring = @shm.ShmRing::new(capacity=4, slot_bytes=64)
+  let sink = ring.as_sink()
+  let src = ring.as_source()
+  sink.send_sync(b"msg-1")
+  let msg_len = src.recv_sync().length()
+  ring.close()
+  let board = @shm.Blackboard::new("v0")
+  let gen = board.write("v1")
+  println("consumed = " + consumed.to_string() + ", first_len = " + first_len.to_string())
+  println("free = " + free_after_one.to_string() + " then " + free_after_both.to_string())
+  println("ring_len = " + msg_len.to_string() + ", board = " + board.read() + " gen=" + gen.to_string())
+}</pre>
+          </div>
+          <div class="out">
+            <div class="out-bar"><span>output</span><span>all targets</span></div>
+            <pre>consumed = true, first_len = 10
+free = 1 then 2
+ring_len = 5, board = v1 gen=1</pre>
+          </div>
+        </section>
+
+        <section class="chapter" id="parallel">
+          <div class="chapter-kicker">10 / parallel</div>
+          <h2>Deterministic data parallelism.</h2>
+          <p><code>par_map</code>, <code>par_scan</code> and <code>par_sort</code> split inputs without sharing mutable state. <code>par_reduce_det</code> uses a fixed-order pairwise reduction, so its IEEE-754 result is bitwise identical for every worker count. <code>TaskGraph</code> runs dependencies and rejects cycles.</p>
+          <div class="code">
+            <div class="code-bar"><span>moonbit</span><button class="copy-btn" type="button" data-copy>Copy</button></div>
+            <pre data-lang="mbt">test {
+  let mapped = @par.par_map([1, 2, 3, 4][:], fn(x) { x * x })
+  let scanned = @par.par_scan([1, 2, 3, 4][:], 0, fn(a, b) { a + b })
+  let arr = [5, 1, 4, 2, 8, 3]
+  @par.par_sort(arr)
+  let xs : Array[Double] = [1.0e16, 1.0, -1.0e16, 0.5]
+  let one = @par.par_reduce_det(xs[:], workers=1).reinterpret_as_uint64()
+  let eight = @par.par_reduce_det(xs[:], workers=8).reinterpret_as_uint64()
+  let graph = @par.TaskGraph::new()
+  let trace : Array[String] = []
+  let root = graph.add_node("root", fn() { trace.push("root") })
+  let left = graph.add_node("left", fn() { trace.push("left") })
+  let right = graph.add_node("right", fn() { trace.push("right") })
+  graph.add_edge(root, left)
+  graph.add_edge(root, right)
+  let order = graph.execute()
+  println("mapped = " + mapped.length().to_string() + ", scan_last = " + scanned[3].to_string())
+  println("sorted = " + arr[0].to_string() + "," + arr[5].to_string())
+  println("det_equal = " + (one == eight).to_string() + ", dag_order = " + order.length().to_string())
+}</pre>
+          </div>
+          <div class="out">
+            <div class="out-bar"><span>output</span><span>all targets</span></div>
+            <pre>mapped = 4, scan_last = 10
+sorted = 1,8
+det_equal = true, dag_order = 3</pre>
+          </div>
+        </section>
+
+        <section class="chapter" id="loom">
+          <div class="chapter-kicker">11 / loom</div>
+          <h2>Explore interleavings, keep the counterexample.</h2>
+          <p><code>@loom.explore</code> runs a DPOR search over per-thread operation lists. The checker receives the final memory and register maps; when it returns false, the report carries the minimal trace. <code>check_linearizable</code> replays an operation history against a sequential reference.</p>
+          <div class="code">
+            <div class="code-bar"><span>moonbit</span><button class="copy-btn" type="button" data-copy>Copy</button></div>
+            <pre data-lang="mbt">test {
+  let racy : Array[Array[@loom.Op]] = [
+    [@loom.Load(var_id=0, reg=1), @loom.AddReg(var_id=0, reg=1, delta=1), @loom.StoreReg(var_id=0, reg=1)],
+    [@loom.Load(var_id=0, reg=2), @loom.AddReg(var_id=0, reg=2, delta=1), @loom.StoreReg(var_id=0, reg=2)],
+  ]
+  let report = @loom.explore(racy, fn(mem, _regs) { mem.get(0).unwrap_or(0) == 2 })
+  let cas : Array[Array[@loom.Op]] = [
+    [@loom.Cas(var_id=0, expected=0, desired=1, reg=1)],
+    [@loom.Cas(var_id=0, expected=0, desired=1, reg=2)],
+  ]
+  let cas_ok = @loom.explore(cas, fn(mem, regs) {
+    mem.get(0).unwrap_or(0) == 1 &amp;&amp; regs.get(1).unwrap_or(0) + regs.get(2).unwrap_or(0) == 1
+  })
+  let step = fn(q : Array[Int32], op : String, arg : Int32) {
+    let next = q.copy()
+    if op == "push" {
+      next.push(arg)
+      (next, 1)
+    } else if next.is_empty() {
+      (next, -1)
+    } else {
+      (next, next.remove(0))
+    }
+  }
+  let history : Array[@loom.HistoryOp] = [
+    { call_t: 0L, ret_t: 1L, op_name: "push", arg: 10, res: 1 },
+    { call_t: 2L, ret_t: 3L, op_name: "pop", arg: 0, res: 10 },
+  ]
+  let lin = @loom.check_linearizable([], history[:], step)
+  println("race_passed = " + report.passed.to_string() + ", counterexample = " + (report.counterexample is Some(_)).to_string())
+  println("cas_passed = " + cas_ok.passed.to_string() + ", linearizable = " + lin.to_string())
+}</pre>
+          </div>
+          <div class="out">
+            <div class="out-bar"><span>output</span><span>all targets</span></div>
+            <pre>race_passed = false, counterexample = true
+cas_passed = true, linearizable = true</pre>
+          </div>
+        </section>
+
+        <section class="chapter" id="streams">
+          <div class="chapter-kicker">12 / streams &amp; cleanup</div>
+          <h2>Pipelines and leak-free teardown.</h2>
+          <p><code>Stream</code> is a cold pull pipeline that composes with <code>@moonstl/spec.Transducer</code> through <code>via</code>; <code>map_async</code> bounds concurrency over a channel source. For resources, <code>bracket_sync</code> guarantees the release step runs even when the body raises, and a cancelled <code>CancelToken</code> propagates to every child token.</p>
+          <div class="code">
+            <div class="code-bar"><span>moonbit</span><button class="copy-btn" type="button" data-copy>Copy</button></div>
+            <pre data-lang="mbt">test {
+  let xf = @spec.Transducer::filtering(fn(x : Int32) { x % 2 == 0 }).and_then(
+    @spec.Transducer::mapping(fn(x) { x * 10 }),
+  )
+  let out = @stream.Stream::from_array([1, 2, 3, 4, 5, 6][:]).via(xf).collect()
+  let ch : @chan.Mpmc[Int32] = @chan.Mpmc::new(capacity=4)
+  let _ = ch.send_batch([1, 2, 3][:])
+  let doubled = @stream.Stream::from_mpmc(ch).map_async(concurrency=2, fn(x) { x * 2 }).collect()
+  println("stream = " + out.length().to_string() + ", first = " + out[0].to_string())
+  println("async_map = " + doubled.length().to_string() + ", last = " + doubled[2].to_string())
+}</pre>
+          </div>
+          <div class="out">
+            <div class="out-bar"><span>output</span><span>all targets</span></div>
+            <pre>stream = 3, first = 20
+async_map = 3, last = 6</pre>
+          </div>
+          <div class="code">
+            <div class="code-bar"><span>moonbit</span><button class="copy-btn" type="button" data-copy>Copy</button></div>
+            <pre data-lang="mbt">test {
+  let released : Array[String] = []
+  let failed = try {
+    @sync.bracket_sync(
+      acquire=fn() { "file" },
+      release=fn(name) { released.push(name) },
+      use_=fn(_name) raise { raise @sync.SyncError::Timeout },
+    )
+    false
+  } catch {
+    _ => true
+  }
+  let token = @sync.CancelToken::new()
+  let child = token.child()
+  token.cancel()
+  println("released = " + (released.length() == 1).to_string() + ", failed = " + failed.to_string())
+  println("child_cancelled = " + child.is_cancelled().to_string())
+}</pre>
+          </div>
+          <div class="out">
+            <div class="out-bar"><span>output</span><span>all targets</span></div>
+            <pre>released = true, failed = true
+child_cancelled = true</pre>
+          </div>
+          <div class="cta-row">
+            <a class="btn" href="playback.html">See these APIs run live</a>
+            <a class="btn ghost" href="api.html">Open the full API reference</a>
+          </div>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <div class="foot-grid">
+        <div class="foot-brand">
+          <svg viewBox="0 0 64 64" aria-hidden="true"><g stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M8 11C27 11 21 32 34 32" stroke="currentColor"/><path d="M8 24C22 24 22 32 34 32" stroke="var(--add)"/><path d="M8 40C22 40 22 32 34 32" stroke="currentColor"/><path d="M8 53C27 53 21 32 34 32" stroke="currentColor"/><path d="M34 32H51" stroke="currentColor"/></g><circle cx="52" cy="32" r="4.5" fill="currentColor"/></svg>
+          <p>Unified async, concurrency, parallelism and zero-copy IPC for MoonBit.</p>
+        </div>
+        <div class="foot-links">
+          <a href="index.html">Home</a>
+          <a href="guide.html">Guide</a>
+          <a href="api.html">API</a>
+          <a href="playback.html">Playback</a>
+          <a href="https://github.com/moonbitstack/moonsync" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://mooncakes.io/docs/moonbitstack/moonsync" target="_blank" rel="noopener">mooncakes</a>
+        </div>
+      </div>
+      <div class="foot-end">
+        <span>moonbitstack/moonsync &middot; Apache-2.0</span>
+        <span>wasm &middot; wasm-gc &middot; js &middot; native</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
