@@ -1,0 +1,21 @@
+import {
+  "moonbitstack/moondate",
+  "moonbitstack/moonsync" @sync,
+  "moonbitstack/moonsync/chan",
+  "moonbitstack/moonsync/lock",
+  "moonbitstack/moonsync/loom",
+  "moonbitstack/moonsync/par",
+  "moonbitstack/moonsync/rt",
+  "moonbitstack/moonsync/shm",
+  "moonbitstack/moonward",
+}
+
+import {
+  "moonbitlang/core/json",
+} for "wbtest"
+
+options(
+  link: { "js": { "format": "esm" } },
+)
+
+pkgtype(kind: "foreign_library")

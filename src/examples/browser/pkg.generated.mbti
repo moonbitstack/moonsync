@@ -1,0 +1,23 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moonsync/examples/browser"
+
+// Values
+pub fn demo_event(Bool, Bool, Bool) -> String
+
+pub fn demo_loom(Bool, Bool) -> String
+
+pub fn demo_overview() -> String
+
+pub fn demo_schedule(Int32, Int32) -> String
+
+pub fn demo_sim(Int32) -> String
+
+pub fn demo_stm(Int32, Int32, Int32) -> String
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits
