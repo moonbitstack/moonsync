@@ -109,6 +109,10 @@ test {
 - **Time is injectable.** Timers, retries and scheduling read `Clock`; `SimDriver` replaces wall time with a virtual clock that reaches a 24-hour deadline immediately.
 - **Zero-copy ownership is single-use.** `ShmArena::publish` consumes the `ShmLoan`; publishing it twice is rejected, and samples are released with reference counting.
 
+## Conformance
+
+CI verifies all targets on `ubuntu-26.04`, `macos-26`, and `windows-2025`, and runs a parallel `conformance` job covering `moon prove src/laws` formal invariants, `scripts/verify_wmm.py`, `scripts/gen_api.py`.
+
 ## License
 
 Apache-2.0. See `LICENSE`.
