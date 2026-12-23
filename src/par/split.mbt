@@ -69,8 +69,8 @@ pub extend ParSchedule with Debug::{to_repr}
 
 ///|
 /// Frame-to-frame cache-affinity partitioner (`TBB affinity_partitioner` pattern).
-pub struct AffinityMap {
-  priv prefs : Map[Int32, Int32]
+struct AffinityMap {
+  prefs : Map[Int32, Int32]
 }
 
 ///|

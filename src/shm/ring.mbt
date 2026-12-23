@@ -3,10 +3,10 @@
 
 ///|
 /// Cross-process zero-copy byte ring backed by `ShmArena` slots.
-pub struct ShmRing {
-  priv arena : ShmArena
-  priv queue : Array[ShmSample]
-  priv mut closed : Bool
+struct ShmRing {
+  arena : ShmArena
+  queue : Array[ShmSample]
+  mut closed : Bool
 }
 
 ///|
@@ -102,9 +102,9 @@ pub fn ShmRing::as_source(self : ShmRing) -> @sync.Source[Bytes] {
 
 ///|
 /// Shared-state blackboard publishing latest typed snapshot across contexts.
-pub struct Blackboard[T] {
-  priv mut value : T
-  priv gen : @atomic.AtomicInt64
+struct Blackboard[T] {
+  mut value : T
+  gen : @atomic.AtomicInt64
 }
 
 ///|

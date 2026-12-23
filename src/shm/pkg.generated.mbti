@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "moonbitstack/moonsync/shm"
 
 import {
@@ -15,25 +15,19 @@ pub fn is_pid_alive(Int32) -> Bool
 // Errors
 
 // Types and methods
-pub struct AutoIpc {
-  // private fields
-}
+type AutoIpc
 pub fn AutoIpc::as_sink(Self) -> @moonsync.Sink[Bytes]
 pub fn AutoIpc::as_source(Self) -> @moonsync.Source[Bytes]
 pub fn AutoIpc::new(capacity? : Int32, slot_bytes? : Int32) -> Self raise @moonsync.SyncError
 pub impl IpcTransport for AutoIpc
 
-pub struct Blackboard[T] {
-  // private fields
-}
+type Blackboard[T]
 pub fn[T] Blackboard::generation(Self[T]) -> Int64
 pub fn[T] Blackboard::new(T) -> Self[T]
 pub fn[T] Blackboard::read(Self[T]) -> T
 pub fn[T] Blackboard::write(Self[T], T) -> Int64
 
-pub struct OsShmRegion {
-  // private fields
-}
+type OsShmRegion
 pub fn OsShmRegion::close(Self) -> Unit
 pub fn OsShmRegion::open(String, Int32) -> Self raise @moonsync.SyncError
 pub fn OsShmRegion::read_at(Self, Int32, Int32) -> Bytes raise @moonsync.SyncError
@@ -41,9 +35,7 @@ pub fn OsShmRegion::size(Self) -> Int32
 pub fn OsShmRegion::write_at(Self, Int32, BytesView) -> Int32 raise @moonsync.SyncError
 pub impl @moonsync.Closable for OsShmRegion
 
-pub struct ShmArena {
-  // private fields
-}
+type ShmArena
 pub fn ShmArena::close(Self) -> Unit
 pub fn ShmArena::free_slots(Self) -> Int32
 pub fn ShmArena::loan(Self, owner_pid? : Int32) -> ShmLoan raise @moonsync.SyncError
@@ -54,16 +46,12 @@ pub fn ShmArena::slot_bytes(Self) -> Int32
 pub fn ShmArena::slot_count(Self) -> Int32
 pub impl @moonsync.Closable for ShmArena
 
-pub struct ShmLoan {
-  // private fields
-}
+type ShmLoan
 pub fn ShmLoan::is_consumed(Self) -> Bool
 pub fn ShmLoan::slot_index(Self) -> Int32
 pub fn ShmLoan::write_bytes(Self, BytesView) -> Unit raise @moonsync.SyncError
 
-pub struct ShmRing {
-  // private fields
-}
+type ShmRing
 pub fn ShmRing::as_sink(Self) -> @moonsync.Sink[Bytes]
 pub fn ShmRing::as_source(Self) -> @moonsync.Source[Bytes]
 pub fn ShmRing::close(Self) -> Unit
@@ -74,9 +62,7 @@ pub fn ShmRing::try_pop(Self) -> Bytes?
 pub fn ShmRing::try_push(Self, BytesView) -> Bool
 pub impl @moonsync.Closable for ShmRing
 
-pub struct ShmSample {
-  // private fields
-}
+type ShmSample
 pub fn ShmSample::clone_ref(Self) -> Self
 pub fn ShmSample::read_bytes(Self) -> Bytes raise @moonsync.SyncError
 pub fn ShmSample::release(Self) -> Unit

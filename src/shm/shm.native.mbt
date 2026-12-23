@@ -60,9 +60,9 @@ pub fn is_pid_alive(pid : Int32) -> Bool {
 
 ///|
 /// OS-backed shared memory mapping (`CreateFileMapping` / `shm_open` + `mmap`).
-pub struct OsShmRegion {
-  priv mut handle : Int64
-  priv size_bytes : Int32
+struct OsShmRegion {
+  mut handle : Int64
+  size_bytes : Int32
 }
 
 ///|

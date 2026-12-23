@@ -16,9 +16,9 @@ pub(open) trait AsyncClosable {
 ///|
 /// Idempotent RAII drop guard (`Drop` / `scopeguard` equivalent) that runs
 /// `on_drop` once on `close_sync` unless `disarm()`ed.
-pub struct DropGuard {
-  priv on_drop : () -> Unit
-  priv mut armed : Bool
+struct DropGuard {
+  on_drop : () -> Unit
+  mut armed : Bool
 }
 
 ///|
@@ -70,10 +70,10 @@ pub(open) trait TraceHook {
 
 ///|
 /// Horizontal Sink protocol decoupling producers from concrete channel/ring types.
-pub struct Sink[T] {
-  priv try_send_fn : (T) -> Bool
-  priv send_sync_fn : (T) -> Unit raise SyncError
-  priv close_fn : () -> Unit
+struct Sink[T] {
+  try_send_fn : (T) -> Bool
+  send_sync_fn : (T) -> Unit raise SyncError
+  close_fn : () -> Unit
 }
 
 ///|
@@ -102,10 +102,10 @@ pub fn[T] Sink::close(self : Sink[T]) -> Unit {
 
 ///|
 /// Horizontal Source protocol decoupling consumers from concrete channel/ring types.
-pub struct Source[T] {
-  priv try_recv_fn : () -> T?
-  priv recv_sync_fn : () -> T raise SyncError
-  priv is_closed_fn : () -> Bool
+struct Source[T] {
+  try_recv_fn : () -> T?
+  recv_sync_fn : () -> T raise SyncError
+  is_closed_fn : () -> Bool
 }
 
 ///|
@@ -134,8 +134,8 @@ pub fn[T] Source::is_closed(self : Source[T]) -> Bool {
 
 ///|
 /// Horizontal EventSource wrapper projecting any waitable into `Event[T]`.
-pub struct EventSource[T] {
-  priv to_event_fn : () -> Event[T]
+struct EventSource[T] {
+  to_event_fn : () -> Event[T]
 }
 
 ///|

@@ -12,12 +12,12 @@ fn pow2_cap(n : Int32) -> Int32 {
 
 ///|
 /// Cache-padded single-producer / single-consumer lock-free ring channel.
-pub struct Spsc[T] {
-  priv buf : Array[T?]
-  priv mask : Int32
-  priv head : @atomic.CachePadded[@atomic.AtomicInt64]
-  priv tail : @atomic.CachePadded[@atomic.AtomicInt64]
-  priv closed : @atomic.AtomicBool
+struct Spsc[T] {
+  buf : Array[T?]
+  mask : Int32
+  head : @atomic.CachePadded[@atomic.AtomicInt64]
+  tail : @atomic.CachePadded[@atomic.AtomicInt64]
+  closed : @atomic.AtomicBool
 }
 
 ///|

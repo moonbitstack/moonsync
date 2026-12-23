@@ -12,10 +12,10 @@ pub(open) trait Reclaimer {
 
 ///|
 /// Epoch-based reclamation (EBR) tracking per-epoch pin counts.
-pub struct Ebr {
-  priv mut current_epoch : Int64
-  priv active : Map[Int64, Int32]
-  priv retired : Array[(Int64, () -> Unit)]
+struct Ebr {
+  mut current_epoch : Int64
+  active : Map[Int64, Int32]
+  retired : Array[(Int64, () -> Unit)]
 }
 
 ///|
@@ -88,9 +88,9 @@ pub impl Reclaimer for Ebr with fn try_reclaim(self) {
 ///|
 /// Bounded hazard-pointer reclamation table preventing reclamation of protected
 /// pointer tokens (`UInt64`).
-pub struct HazardPtr {
-  priv slots : Array[UInt64]
-  priv retired : Array[(UInt64, () -> Unit)]
+struct HazardPtr {
+  slots : Array[UInt64]
+  retired : Array[(UInt64, () -> Unit)]
 }
 
 ///|

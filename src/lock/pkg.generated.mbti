@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "moonbitstack/moonsync/lock"
 
 import {
@@ -23,25 +23,19 @@ pub struct AsyncSuspend {
 pub fn AsyncSuspend::new() -> Self
 pub impl WaitPolicy for AsyncSuspend
 
-pub struct Barrier {
-  // private fields
-}
+type Barrier
 pub fn Barrier::arrive_and_drop(Self) -> Bool
 pub fn Barrier::arrive_and_wait_sync(Self) -> Bool
 pub fn Barrier::generation(Self) -> Int64
 pub fn Barrier::new(Int32, on_phase_complete? : () -> Unit) -> Self
 pub fn Barrier::waiting(Self) -> Int32
 
-pub struct BatchGather[K, V] {
-  // private fields
-}
+type BatchGather[K, V]
 pub fn[K, V] BatchGather::enqueue(Self[K, V], K) -> Int32
 pub fn[K, V] BatchGather::flush(Self[K, V]) -> Array[V]
 pub fn[K, V] BatchGather::new(Int32, (ArrayView[K]) -> Array[V]) -> Self[K, V]
 
-pub struct Drain {
-  // private fields
-}
+type Drain
 pub fn Drain::close(Self) -> Unit
 pub fn Drain::enter(Self) -> Bool
 pub fn Drain::is_drained(Self) -> Bool
@@ -49,31 +43,23 @@ pub fn Drain::leave(Self) -> Unit
 pub fn Drain::new() -> Self
 pub impl @moonsync.Closable for Drain
 
-pub struct FlightGroup[K, V] {
-  // private fields
-}
+type FlightGroup[K, V]
 pub fn[K : Hash + Eq, V] FlightGroup::do_sync(Self[K, V], K, () -> V) -> (V, Bool)
 pub fn[K, V] FlightGroup::in_flight_count(Self[K, V]) -> Int32
 pub fn[K : Hash + Eq, V] FlightGroup::new() -> Self[K, V]
 
-pub struct Latch {
-  // private fields
-}
+type Latch
 pub fn Latch::count_down(Self, n? : Int32) -> Unit
 pub fn Latch::is_ready(Self) -> Bool
 pub fn Latch::new(Int32) -> Self
 pub fn Latch::try_wait(Self) -> Bool
 
-pub struct LazyLock[T] {
-  // private fields
-}
+type LazyLock[T]
 pub fn[T] LazyLock::get(Self[T]) -> T
 pub fn[T] LazyLock::is_initialized(Self[T]) -> Bool
 pub fn[T] LazyLock::new(() -> T) -> Self[T]
 
-pub struct Mutex[T] {
-  // private fields
-}
+type Mutex[T]
 pub fn[T] Mutex::is_locked(Self[T]) -> Bool
 pub fn[T] Mutex::is_poisoned(Self[T]) -> Bool
 pub fn[T] Mutex::lock_sync(Self[T]) -> MutexGuard[T] raise @moonsync.SyncError
@@ -83,16 +69,12 @@ pub fn[T] Mutex::unlock(Self[T]) -> Unit
 pub fn[T, R] Mutex::with_lock(Self[T], (T) -> R) -> R raise @moonsync.SyncError
 pub fn[T, R] Mutex::with_lock_mut(Self[T], (T) -> (T, R)) -> R raise @moonsync.SyncError
 
-pub struct MutexGuard[T] {
-  // private fields
-}
+type MutexGuard[T]
 pub fn[T] MutexGuard::get(Self[T]) -> T
 pub fn[T] MutexGuard::release(Self[T]) -> Unit
 pub fn[T] MutexGuard::set(Self[T], T) -> Unit
 
-pub struct OnceCell[T] {
-  // private fields
-}
+type OnceCell[T]
 pub fn[T] OnceCell::get(Self[T]) -> T?
 pub fn[T] OnceCell::get_or_init(Self[T], () -> T) -> T
 pub fn[T] OnceCell::is_initialized(Self[T]) -> Bool
@@ -111,23 +93,17 @@ pub struct PriorityInherit {
 pub fn PriorityInherit::new(spins? : Int32) -> Self
 pub impl WaitPolicy for PriorityInherit
 
-pub struct RcuCell[T] {
-  // private fields
-}
+type RcuCell[T]
 pub fn[T] RcuCell::generation(Self[T]) -> Int64
 pub fn[T] RcuCell::new(T) -> Self[T]
 pub fn[T] RcuCell::read(Self[T]) -> T
 pub fn[T] RcuCell::update(Self[T], (T) -> T) -> Int64
 
-pub struct ReadGuard[T] {
-  // private fields
-}
+type ReadGuard[T]
 pub fn[T] ReadGuard::get(Self[T]) -> T
 pub fn[T] ReadGuard::release(Self[T]) -> Unit
 
-pub struct RwLock[T] {
-  // private fields
-}
+type RwLock[T]
 pub fn[T] RwLock::is_write_locked(Self[T]) -> Bool
 pub fn[T] RwLock::new(T) -> Self[T]
 pub fn[T] RwLock::read_sync(Self[T]) -> ReadGuard[T] raise @moonsync.SyncError
@@ -138,18 +114,14 @@ pub fn[T, R] RwLock::with_read(Self[T], (T) -> R) -> R raise @moonsync.SyncError
 pub fn[T, R] RwLock::with_write(Self[T], (T) -> (T, R)) -> R raise @moonsync.SyncError
 pub fn[T] RwLock::write_sync(Self[T]) -> WriteGuard[T] raise @moonsync.SyncError
 
-pub struct Semaphore {
-  // private fields
-}
+type Semaphore
 pub fn Semaphore::acquire_sync(Self, n? : Int32) -> Unit raise @moonsync.SyncError
 pub fn Semaphore::available(Self) -> Int32
 pub fn Semaphore::new(Int32) -> Self
 pub fn Semaphore::release(Self, n? : Int32) -> Unit
 pub fn Semaphore::try_acquire(Self, n? : Int32) -> Bool
 
-pub struct SeqLock[T] {
-  // private fields
-}
+type SeqLock[T]
 pub fn[T] SeqLock::new(T) -> Self[T]
 pub fn[T] SeqLock::read_consistent(Self[T]) -> T
 pub fn[T] SeqLock::version(Self[T]) -> Int64
@@ -161,33 +133,25 @@ pub struct SpinYield {
 pub fn SpinYield::new(spins? : Int32) -> Self
 pub impl WaitPolicy for SpinYield
 
-pub struct TVar[T] {
-  // private fields
-}
+type TVar[T]
 pub fn[T] TVar::id(Self[T]) -> Int64
 pub fn[T] TVar::new(T) -> Self[T]
 pub fn[T] TVar::version(Self[T]) -> Int64
 
-pub struct TripleBuffer[T] {
-  // private fields
-}
+type TripleBuffer[T]
 pub fn[T] TripleBuffer::has_update(Self[T]) -> Bool
 pub fn[T] TripleBuffer::new(T) -> Self[T]
 pub fn[T] TripleBuffer::publish(Self[T], T) -> Unit
 pub fn[T] TripleBuffer::read(Self[T]) -> T
 
-pub struct Tx {
-  // private fields
-}
+type Tx
 pub fn[T] Tx::abort_conflict(Self) -> T raise StmAbort
 pub fn Tx::bump_version(Self, TVar[Int32]) -> Unit
 pub fn[T] Tx::read(Self, TVar[T]) -> T
 pub fn[T] Tx::retry(Self) -> T raise StmAbort
 pub fn[T] Tx::write(Self, TVar[T], T) -> Unit
 
-pub struct WaitGroup {
-  // private fields
-}
+type WaitGroup
 pub fn WaitGroup::add(Self, Int32) -> Unit
 pub fn WaitGroup::count(Self) -> Int32
 pub fn WaitGroup::done(Self) -> Unit
@@ -195,9 +159,7 @@ pub fn WaitGroup::is_zero(Self) -> Bool
 pub fn WaitGroup::new() -> Self
 pub fn WaitGroup::wait_sync(Self) -> Unit raise @moonsync.SyncError
 
-pub struct WriteGuard[T] {
-  // private fields
-}
+type WriteGuard[T]
 pub fn[T] WriteGuard::get(Self[T]) -> T
 pub fn[T] WriteGuard::release(Self[T]) -> Unit
 pub fn[T] WriteGuard::set(Self[T], T) -> Unit

@@ -3,10 +3,10 @@
 
 ///|
 /// Sharded concurrent hash map partitioning keys across power-of-2 buckets.
-pub struct ConcMap[K, V] {
-  priv shards : Array[Map[K, V]]
-  priv mask : Int32
-  priv count : @atomic.AtomicInt
+struct ConcMap[K, V] {
+  shards : Array[Map[K, V]]
+  mask : Int32
+  count : @atomic.AtomicInt
 }
 
 ///|

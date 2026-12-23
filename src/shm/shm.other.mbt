@@ -21,9 +21,9 @@ pub fn is_pid_alive(pid : Int32) -> Bool {
 
 ///|
 /// Shared in-memory region fallback for wasm/wasm-gc/js targets.
-pub struct OsShmRegion {
-  priv mut slice : @slice.MutByteSlice?
-  priv size_bytes : Int32
+struct OsShmRegion {
+  mut slice : @slice.MutByteSlice?
+  size_bytes : Int32
 }
 
 ///|

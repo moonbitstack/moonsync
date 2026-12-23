@@ -107,16 +107,16 @@ pub impl SupervisionPolicy for OneForAll with fn on_failure(
 ///|
 /// Strongly typed actor handle with bounded mailbox, `ask_sync`, and dead-letter
 /// accounting.
-pub struct ActorRef[Msg] {
-  priv actor_name : String
-  priv mailbox : @chan.Mpmc[Msg]
-  priv handler : (Msg) -> Unit raise
-  priv dead_letter : ((Msg) -> Unit)?
-  priv policy : &SupervisionPolicy
-  priv mut stopped : Bool
-  priv mut restarts : Int32
-  priv mut dead_letters : Int32
-  priv backoff : @moonward.ScheduleRunner[Unit, Int32]
+struct ActorRef[Msg] {
+  actor_name : String
+  mailbox : @chan.Mpmc[Msg]
+  handler : (Msg) -> Unit raise
+  dead_letter : ((Msg) -> Unit)?
+  policy : &SupervisionPolicy
+  mut stopped : Bool
+  mut restarts : Int32
+  mut dead_letters : Int32
+  backoff : @moonward.ScheduleRunner[Unit, Int32]
 }
 
 ///|
@@ -230,8 +230,8 @@ pub fn[Msg, Res] ActorRef::ask_sync(
 
 ///|
 /// Actor supervision system hosting actors under a `SupervisionPolicy`.
-pub struct ActorSystem {
-  priv policy : &SupervisionPolicy
+struct ActorSystem {
+  policy : &SupervisionPolicy
 }
 
 ///|

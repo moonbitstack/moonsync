@@ -15,9 +15,9 @@ fn[V] ArtNode::new() -> ArtNode[V] {
 ///|
 /// Ordered adaptive radix trie supporting exact lookup, prefix scan, and
 /// lexicographical range scan.
-pub struct ConcArt[V] {
-  priv root : ArtNode[V]
-  priv mut count : Int32
+struct ConcArt[V] {
+  root : ArtNode[V]
+  mut count : Int32
 }
 
 ///|

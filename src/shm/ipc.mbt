@@ -4,11 +4,11 @@
 ///|
 /// Auto-negotiated IPC transport (`"shm"` on native OS targets, `"memory-ring"`
 /// fallback on wasm/js targets), adapting `ShmRing` and `@chan.Mpmc`.
-pub struct AutoIpc {
-  priv kind : String
-  priv ring : ShmRing
-  priv fallback : @chan.Mpmc[Bytes]
-  priv use_shm : Bool
+struct AutoIpc {
+  kind : String
+  ring : ShmRing
+  fallback : @chan.Mpmc[Bytes]
+  use_shm : Bool
 }
 
 ///|

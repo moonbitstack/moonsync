@@ -16,8 +16,8 @@ priv struct EventBranch[T] {
 /// - `a | b`: left-biased deterministic priority choice (cancel/control never starved)
 /// - `a ^ b`: pseudo-random fair choice
 /// - `try_wait` / `wait` / `wait_sync`: unified 3-verb commit
-pub struct Event[T] {
-  priv branches : Array[EventBranch[T]]
+struct Event[T] {
+  branches : Array[EventBranch[T]]
 }
 
 ///|

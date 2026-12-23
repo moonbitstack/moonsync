@@ -34,11 +34,11 @@ pub extend Outcome with Debug::{to_repr}
 
 ///|
 /// Unified four-carrier task handle (`Coro`, `Fiber`, `Thread`, `Process`).
-pub struct Task[T] {
-  priv carrier_kind : CarrierKind
-  priv cancel_tok : CancelToken
-  priv mut outcome : Outcome[T]?
-  priv waiters : Array[(Outcome[T]) -> Unit]
+struct Task[T] {
+  carrier_kind : CarrierKind
+  cancel_tok : CancelToken
+  mut outcome : Outcome[T]?
+  waiters : Array[(Outcome[T]) -> Unit]
 }
 
 ///|

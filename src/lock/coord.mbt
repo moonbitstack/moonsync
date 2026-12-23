@@ -3,8 +3,8 @@
 
 ///|
 /// Counting semaphore with bounded or unbounded permits.
-pub struct Semaphore {
-  priv permits : @atomic.AtomicInt
+struct Semaphore {
+  permits : @atomic.AtomicInt
 }
 
 ///|
@@ -49,11 +49,11 @@ pub fn Semaphore::release(self : Semaphore, n~ : Int32 = 1) -> Unit {
 ///|
 /// Reusable C++20-style barrier with optional `on_phase_complete` completion
 /// callback executed once per generation when the final party arrives.
-pub struct Barrier {
-  priv mut parties : Int32
-  priv mut arrived : Int32
-  priv mut gen : Int64
-  priv on_phase_complete : (() -> Unit)?
+struct Barrier {
+  mut parties : Int32
+  mut arrived : Int32
+  mut gen : Int64
+  on_phase_complete : (() -> Unit)?
 }
 
 ///|
@@ -114,8 +114,8 @@ pub fn Barrier::arrive_and_drop(self : Barrier) -> Bool {
 
 ///|
 /// Go-style counter wait-group.
-pub struct WaitGroup {
-  priv count : @atomic.AtomicInt
+struct WaitGroup {
+  count : @atomic.AtomicInt
 }
 
 ///|
@@ -152,8 +152,8 @@ pub fn WaitGroup::wait_sync(self : WaitGroup) -> Unit raise @sync.SyncError {
 
 ///|
 /// One-shot countdown latch (C++20 `std::latch`).
-pub struct Latch {
-  priv count : @atomic.AtomicInt
+struct Latch {
+  count : @atomic.AtomicInt
 }
 
 ///|
@@ -181,9 +181,9 @@ pub fn Latch::try_wait(self : Latch) -> Bool {
 ///|
 /// Graceful shutdown drain gate: rejects new `enter()` after `close()`,
 /// reporting `is_drained()` once active count hits zero.
-pub struct Drain {
-  priv active : @atomic.AtomicInt
-  priv closed : @atomic.AtomicBool
+struct Drain {
+  active : @atomic.AtomicInt
+  closed : @atomic.AtomicBool
 }
 
 ///|
@@ -222,8 +222,8 @@ pub fn Drain::is_drained(self : Drain) -> Bool {
 
 ///|
 /// Single-assignment thread-safe cell.
-pub struct OnceCell[T] {
-  priv mut val : T?
+struct OnceCell[T] {
+  mut val : T?
 }
 
 ///|
@@ -265,9 +265,9 @@ pub fn[T] OnceCell::get_or_init(self : OnceCell[T], init : () -> T) -> T {
 
 ///|
 /// Lazy-initialized value evaluated on first `get()`.
-pub struct LazyLock[T] {
-  priv cell : OnceCell[T]
-  priv init : () -> T
+struct LazyLock[T] {
+  cell : OnceCell[T]
+  init : () -> T
 }
 
 ///|
@@ -287,8 +287,8 @@ pub fn[T] LazyLock::get(self : LazyLock[T]) -> T {
 
 ///|
 /// Stateless singleflight request coalescing group (`FlightGroup`).
-pub struct FlightGroup[K, V] {
-  priv inflight : Map[K, V]
+struct FlightGroup[K, V] {
+  inflight : Map[K, V]
 }
 
 ///|
@@ -319,10 +319,10 @@ pub fn[K : Hash + Eq, V] FlightGroup::do_sync(
 
 ///|
 /// Key-coalescing batch loader (`DataLoader` / Haxl pattern).
-pub struct BatchGather[K, V] {
-  priv max_batch : Int32
-  priv pending : Array[K]
-  priv loader : (ArrayView[K]) -> Array[V]
+struct BatchGather[K, V] {
+  max_batch : Int32
+  pending : Array[K]
+  loader : (ArrayView[K]) -> Array[V]
 }
 
 ///|

@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "moonbitstack/moonsync/atomic"
 
 import {
@@ -16,18 +16,14 @@ pub fn spin_hint() -> Unit
 // Errors
 
 // Types and methods
-pub struct AtomicBool {
-  // private fields
-}
+type AtomicBool
 pub fn AtomicBool::compare_exchange(Self, Bool, Bool, succ? : Ordering, fail? : Ordering) -> Result[Bool, Bool]
 pub fn AtomicBool::load(Self, ord? : Ordering) -> Bool
 pub fn AtomicBool::new(Bool) -> Self
 pub fn AtomicBool::store(Self, Bool, ord? : Ordering) -> Unit
 pub fn AtomicBool::swap(Self, Bool, ord? : Ordering) -> Bool
 
-pub struct AtomicInt {
-  // private fields
-}
+type AtomicInt
 pub fn AtomicInt::compare_exchange(Self, Int32, Int32, succ? : Ordering, fail? : Ordering) -> Result[Int32, Int32]
 pub fn AtomicInt::fetch_add(Self, Int32, ord? : Ordering) -> Int32
 pub fn AtomicInt::fetch_sub(Self, Int32, ord? : Ordering) -> Int32
@@ -35,25 +31,19 @@ pub fn AtomicInt::load(Self, ord? : Ordering) -> Int32
 pub fn AtomicInt::new(Int32) -> Self
 pub fn AtomicInt::store(Self, Int32, ord? : Ordering) -> Unit
 
-pub struct AtomicInt64 {
-  // private fields
-}
+type AtomicInt64
 pub fn AtomicInt64::compare_exchange(Self, Int64, Int64, succ? : Ordering, fail? : Ordering) -> Result[Int64, Int64]
 pub fn AtomicInt64::fetch_add(Self, Int64, ord? : Ordering) -> Int64
 pub fn AtomicInt64::load(Self, ord? : Ordering) -> Int64
 pub fn AtomicInt64::new(Int64) -> Self
 pub fn AtomicInt64::store(Self, Int64, ord? : Ordering) -> Unit
 
-pub struct AtomicTaggedPtr {
-  // private fields
-}
+type AtomicTaggedPtr
 pub fn AtomicTaggedPtr::compare_exchange(Self, TaggedPtr, Int32, ord? : Ordering) -> Result[TaggedPtr, TaggedPtr]
 pub fn AtomicTaggedPtr::load(Self, ord? : Ordering) -> TaggedPtr
 pub fn AtomicTaggedPtr::new(Int32, tag? : UInt32) -> Self
 
-pub struct AtomicUInt64 {
-  // private fields
-}
+type AtomicUInt64
 pub fn AtomicUInt64::compare_exchange(Self, UInt64, UInt64, succ? : Ordering, fail? : Ordering) -> Result[UInt64, UInt64]
 pub fn AtomicUInt64::fetch_add(Self, UInt64, ord? : Ordering) -> UInt64
 pub fn AtomicUInt64::load(Self, ord? : Ordering) -> UInt64

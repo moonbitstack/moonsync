@@ -30,26 +30,26 @@ priv struct ArenaSlot {
 ///|
 /// Brokerless `iceoryx2`-style zero-copy shared memory arena with `loan ->
 /// publish -> Sample -> release` ownership handoff and crash-sentinel cleanup.
-pub struct ShmArena {
-  priv slots : Array[ArenaSlot]
-  priv slot_bytes : Int32
-  priv region : OsShmRegion?
+struct ShmArena {
+  slots : Array[ArenaSlot]
+  slot_bytes : Int32
+  region : OsShmRegion?
 }
 
 ///|
 /// Exclusive mutable loan handle; invalidated once published.
-pub struct ShmLoan {
-  priv arena : ShmArena
-  priv slot_idx : Int32
-  priv mut consumed : Bool
+struct ShmLoan {
+  arena : ShmArena
+  slot_idx : Int32
+  mut consumed : Bool
 }
 
 ///|
 /// Immutable shared sample handle with reference-counted slot release.
-pub struct ShmSample {
-  priv arena : ShmArena
-  priv slot_idx : Int32
-  priv mut released : Bool
+struct ShmSample {
+  arena : ShmArena
+  slot_idx : Int32
+  mut released : Bool
 }
 
 ///|

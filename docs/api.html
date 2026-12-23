@@ -33,7 +33,7 @@
       <a class="brand" href="index.html" aria-label="moonsync home">
         <svg data-logo viewBox="0 0 72 40" aria-hidden="true"><path d="M11 10.5H29" fill="none" stroke="currentColor" stroke-width="7.2" stroke-linecap="round"/><path d="M27.5 3.1L49 10.5L27.5 17.9Z" fill="currentColor" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M56.5 10.5H60.5" fill="none" stroke="var(--add)" stroke-width="6.4" stroke-linecap="round"/><path d="M11.5 29.5H15.5" fill="none" stroke="var(--add)" stroke-width="6.4" stroke-linecap="round"/><path d="M44.5 22.1L23 29.5L44.5 36.9Z" fill="currentColor" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M61 29.5H43" fill="none" stroke="currentColor" stroke-width="7.2" stroke-linecap="round"/></svg>
         <span>moonsync</span>
-        <span class="brand-sub">v0.2.1</span>
+        <span class="brand-sub">v0.3.0</span>
       </a>
       <nav class="nav" aria-label="Primary">
         <a href="index.html">Home</a>
@@ -83,7 +83,7 @@
         <h1>Every public signature.</h1>
         <p>Generated from each package's <code>pkg.generated.mbti</code> and its <code>///</code> doc comments. Signatures are copied verbatim; comments are attached where the source declares them.</p>
         <div class="page-meta">
-          <span><b>version</b> v0.2.1</span>
+          <span><b>version</b> v0.3.0</span>
           <span><b>packages</b> 16</span>
           <span><b>entries</b> 697</span>
           <span><b>targets</b> wasm &middot; wasm-gc &middot; js &middot; native</span>
@@ -259,14 +259,12 @@ pub(all) suberror SyncError {
   </div>
   <div class="api-kind-group" data-kind="Types and methods">
     <h3 class="api-kinds">Types and methods</h3>
-    <article class="api-entry" id="api-moonsync-15" data-entry-kind="struct">
+    <article class="api-entry" id="api-moonsync-15" data-entry-kind="type">
       <div class="api-entry-head">
-        <span class="api-entry-kind">struct</span>
+        <span class="api-entry-kind">type</span>
         <span class="api-entry-name">CancelToken</span>
       </div>
-      <pre class="api-sig" data-nocheck>pub struct CancelToken {
-  // private fields
-}</pre>
+      <pre class="api-sig" data-nocheck>type CancelToken</pre>
       <p class="api-doc">Hierarchical cancellation token (cancelling a parent cancels all children).</p>
     </article>
     <article class="api-entry" id="api-moonsync-16" data-entry-kind="method">
@@ -355,14 +353,12 @@ pub(all) enum CarrierKind {
       <pre class="api-sig" data-nocheck>pub fn CarrierKind::to_repr(Self) -&gt; @debug.Repr</pre>
       <p class="api-doc">Exported member of this package; see the signature above.</p>
     </article>
-    <article class="api-entry" id="api-moonsync-26" data-entry-kind="struct">
+    <article class="api-entry" id="api-moonsync-26" data-entry-kind="type">
       <div class="api-entry-head">
-        <span class="api-entry-kind">struct</span>
+        <span class="api-entry-kind">type</span>
         <span class="api-entry-name">DropGuard</span>
       </div>
-      <pre class="api-sig" data-nocheck>pub struct DropGuard {
-  // private fields
-}</pre>
+      <pre class="api-sig" data-nocheck>type DropGuard</pre>
       <p class="api-doc">Idempotent RAII drop guard (<code>Drop</code> / <code>scopeguard</code> equivalent) that runs <code>on_drop</code> once on <code>close_sync</code> unless <code>disarm()</code>ed.</p>
     </article>
     <article class="api-entry" id="api-moonsync-27" data-entry-kind="method">
@@ -397,14 +393,12 @@ pub(all) enum CarrierKind {
       <pre class="api-sig" data-nocheck>pub impl Closable for DropGuard</pre>
       <p class="api-doc">Trait implementation declared in this package for <code>Closable for DropGuard</code>.</p>
     </article>
-    <article class="api-entry" id="api-moonsync-31" data-entry-kind="struct">
+    <article class="api-entry" id="api-moonsync-31" data-entry-kind="type">
       <div class="api-entry-head">
-        <span class="api-entry-kind">struct</span>
+        <span class="api-entry-kind">type</span>
         <span class="api-entry-name">Event</span>
       </div>
-      <pre class="api-sig" data-nocheck>pub struct Event[T] {
-  // private fields
-}</pre>
+      <pre class="api-sig" data-nocheck>type Event[T]</pre>
       <p class="api-doc">First-class choice event algebra (F# <code>Hopac</code> / Reppy CML style). - <code>a | b</code>: left-biased deterministic priority choice (cancel/control never starved) - <code>a ^ b</code>: pseudo-random fair choice - <code>try_wait</code> / <code>wait</code> / <code>wait_sync</code>: unified 3-verb commit</p>
     </article>
     <article class="api-entry" id="api-moonsync-32" data-entry-kind="method">
@@ -487,14 +481,12 @@ pub(all) enum CarrierKind {
       <pre class="api-sig" data-nocheck>pub impl[T] BitXOr for Event[T]</pre>
       <p class="api-doc">Trait implementation declared in this package for <code>[T] BitXOr for Event[T]</code>.</p>
     </article>
-    <article class="api-entry" id="api-moonsync-42" data-entry-kind="struct">
+    <article class="api-entry" id="api-moonsync-42" data-entry-kind="type">
       <div class="api-entry-head">
-        <span class="api-entry-kind">struct</span>
+        <span class="api-entry-kind">type</span>
         <span class="api-entry-name">EventSource</span>
       </div>
-      <pre class="api-sig" data-nocheck>pub struct EventSource[T] {
-  // private fields
-}</pre>
+      <pre class="api-sig" data-nocheck>type EventSource[T]</pre>
       <p class="api-doc">Horizontal EventSource wrapper projecting any waitable into <code>Event[T]</code>.</p>
     </article>
     <article class="api-entry" id="api-moonsync-43" data-entry-kind="method">
@@ -513,14 +505,12 @@ pub(all) enum CarrierKind {
       <pre class="api-sig" data-nocheck>pub fn[T] EventSource::to_event(Self[T]) -&gt; Event[T]</pre>
       <p class="api-doc">Exported member of this package; see the signature above.</p>
     </article>
-    <article class="api-entry" id="api-moonsync-45" data-entry-kind="struct">
+    <article class="api-entry" id="api-moonsync-45" data-entry-kind="type">
       <div class="api-entry-head">
-        <span class="api-entry-kind">struct</span>
+        <span class="api-entry-kind">type</span>
         <span class="api-entry-name">Loan</span>
       </div>
-      <pre class="api-sig" data-nocheck>pub struct Loan[T] {
-  // private fields
-}</pre>
+      <pre class="api-sig" data-nocheck>type Loan[T]</pre>
       <p class="api-doc">Exclusive mutable loan handle: writing after <code>publish()</code> raises <code>SyncError::Closed</code>.</p>
     </article>
     <article class="api-entry" id="api-moonsync-46" data-entry-kind="method">
@@ -555,14 +545,12 @@ pub(all) enum CarrierKind {
       <pre class="api-sig" data-nocheck>pub fn[T] Loan::write(Self[T], T) -&gt; Unit raise SyncError</pre>
       <p class="api-doc">Exported member of this package; see the signature above.</p>
     </article>
-    <article class="api-entry" id="api-moonsync-50" data-entry-kind="struct">
+    <article class="api-entry" id="api-moonsync-50" data-entry-kind="type">
       <div class="api-entry-head">
-        <span class="api-entry-kind">struct</span>
+        <span class="api-entry-kind">type</span>
         <span class="api-entry-name">LocalKey</span>
       </div>
-      <pre class="api-sig" data-nocheck>pub struct LocalKey[T] {
-  // private fields
-}</pre>
+      <pre class="api-sig" data-nocheck>type LocalKey[T]</pre>
       <p class="api-doc">Lexically-scoped immutable context variable (OCaml <code>Eio</code> / Kotlin <code>CoroutineContext</code> style).</p>
     </article>
     <article class="api-entry" id="api-moonsync-51" data-entry-kind="method">
@@ -589,14 +577,12 @@ pub(all) enum CarrierKind {
       <pre class="api-sig" data-nocheck>pub fn[T, R] LocalKey::with_val(Self[T], T, () -&gt; R raise) -&gt; R raise</pre>
       <p class="api-doc">Binds <code>value</code> for the dynamic extent of <code>body</code>, restoring the prior value even if <code>body</code> raises.</p>
     </article>
-    <article class="api-entry" id="api-moonsync-54" data-entry-kind="struct">
+    <article class="api-entry" id="api-moonsync-54" data-entry-kind="type">
       <div class="api-entry-head">
-        <span class="api-entry-kind">struct</span>
+        <span class="api-entry-kind">type</span>
         <span class="api-entry-name">MonotonicClock</span>
       </div>
-      <pre class="api-sig" data-nocheck>pub struct MonotonicClock {
-  // private fields
-}</pre>
+      <pre class="api-sig" data-nocheck>type MonotonicClock</pre>
       <p class="api-doc">Portable monotonic logical/stepped clock usable across all 4 targets.</p>
     </article>
     <article class="api-entry" id="api-moonsync-55" data-entry-kind="method">
@@ -652,14 +638,12 @@ pub(all) enum Outcome[T] {
       <pre class="api-sig" data-nocheck>pub fn[T : @debug.Debug] Outcome::to_repr(Self[T]) -&gt; @debug.Repr</pre>
       <p class="api-doc">Exported member of this package; see the signature above.</p>
     </article>
-    <article class="api-entry" id="api-moonsync-61" data-entry-kind="struct">
+    <article class="api-entry" id="api-moonsync-61" data-entry-kind="type">
       <div class="api-entry-head">
-        <span class="api-entry-kind">struct</span>
+        <span class="api-entry-kind">type</span>
         <span class="api-entry-name">OwnedBytes</span>
       </div>
-      <pre class="api-sig" data-nocheck>pub struct OwnedBytes {
-  // private fields
-}</pre>
+      <pre class="api-sig" data-nocheck>type OwnedBytes</pre>
       <p class="api-doc">Single-owner move-only byte buffer (<code>take()</code> invalidates the source handle).</p>
     </article>
     <article class="api-entry" id="api-moonsync-62" data-entry-kind="method">
@@ -694,14 +678,12 @@ pub(all) enum Outcome[T] {
       <pre class="api-sig" data-nocheck>pub impl Transfer for OwnedBytes</pre>
       <p class="api-doc">Trait implementation declared in this package for <code>Transfer for OwnedBytes</code>.</p>
     </article>
-    <article class="api-entry" id="api-moonsync-66" data-entry-kind="struct">
+    <article class="api-entry" id="api-moonsync-66" data-entry-kind="type">
       <div class="api-entry-head">
-        <span class="api-entry-kind">struct</span>
+        <span class="api-entry-kind">type</span>
         <span class="api-entry-name">Sample</span>
       </div>
-      <pre class="api-sig" data-nocheck>pub struct Sample[T] {
-  // private fields
-}</pre>
+      <pre class="api-sig" data-nocheck>type Sample[T]</pre>
       <p class="api-doc">Immutable zero-copy published sample (<code>iceoryx2</code> model).</p>
     </article>
     <article class="api-entry" id="api-moonsync-67" data-entry-kind="method">
@@ -827,14 +809,12 @@ pub(all) enum Outcome[T] {
       <pre class="api-sig" data-nocheck>pub fn[In, Out] Scope::thread(Self, In, (In) -&gt; Out raise SyncError) -&gt; Task[Out]</pre>
       <p class="api-doc">Spawns a cross-thread transferable task (<code>CarrierKind::Thread</code>) inside <code>self</code>.</p>
     </article>
-    <article class="api-entry" id="api-moonsync-82" data-entry-kind="struct">
+    <article class="api-entry" id="api-moonsync-82" data-entry-kind="type">
       <div class="api-entry-head">
-        <span class="api-entry-kind">struct</span>
+        <span class="api-entry-kind">type</span>
         <span class="api-entry-name">SimClock</span>
       </div>
-      <pre class="api-sig" data-nocheck>pub struct SimClock {
-  // private fields
-}</pre>
+      <pre class="api-sig" data-nocheck>type SimClock</pre>
       <p class="api-doc">Deterministic virtual clock for <code>SimDriver</code> and unit tests (e.g., running 24-hour timeouts in &lt; 1 ms).</p>
     </article>
     <article class="api-entry" id="api-moonsync-83" data-entry-kind="method">
@@ -869,14 +849,12 @@ pub(all) enum Outcome[T] {
       <pre class="api-sig" data-nocheck>pub impl Clock for SimClock</pre>
       <p class="api-doc">Trait implementation declared in this package for <code>Clock for SimClock</code>.</p>
     </article>
-    <article class="api-entry" id="api-moonsync-87" data-entry-kind="struct">
+    <article class="api-entry" id="api-moonsync-87" data-entry-kind="type">
       <div class="api-entry-head">
-        <span class="api-entry-kind">struct</span>
+        <span class="api-entry-kind">type</span>
         <span class="api-entry-name">Sink</span>
       </div>
-      <pre class="api-sig" data-nocheck>pub struct Sink[T] {
-  // private fields
-}</pre>
+      <pre class="api-sig" data-nocheck>type Sink[T]</pre>
       <p class="api-doc">Horizontal Sink protocol decoupling producers from concrete channel/ring types.</p>
     </article>
     <article class="api-entry" id="api-moonsync-88" data-entry-kind="method">
@@ -911,14 +889,12 @@ pub(all) enum Outcome[T] {
       <pre class="api-sig" data-nocheck>pub fn[T] Sink::try_send(Self[T], T) -&gt; Bool</pre>
       <p class="api-doc">Exported member of this package; see the signature above.</p>
     </article>
-    <article class="api-entry" id="api-moonsync-92" data-entry-kind="struct">
+    <article class="api-entry" id="api-moonsync-92" data-entry-kind="type">
       <div class="api-entry-head">
-        <span class="api-entry-kind">struct</span>
+        <span class="api-entry-kind">type</span>
         <span class="api-entry-name">Source</span>
       </div>
-      <pre class="api-sig" data-nocheck>pub struct Source[T] {
-  // private fields
-}</pre>
+      <pre class="api-sig" data-nocheck>type Source[T]</pre>
       <p class="api-doc">Horizontal Source protocol decoupling consumers from concrete channel/ring types.</p>
     </article>
     <article class="api-entry" id="api-moonsync-93" data-entry-kind="method">
@@ -953,14 +929,12 @@ pub(all) enum Outcome[T] {
       <pre class="api-sig" data-nocheck>pub fn[T] Source::try_recv(Self[T]) -&gt; T?</pre>
       <p class="api-doc">Exported member of this package; see the signature above.</p>
     </article>
-    <article class="api-entry" id="api-moonsync-97" data-entry-kind="struct">
+    <article class="api-entry" id="api-moonsync-97" data-entry-kind="type">
       <div class="api-entry-head">
-        <span class="api-entry-kind">struct</span>
+        <span class="api-entry-kind">type</span>
         <span class="api-entry-name">Task</span>
       </div>
-      <pre class="api-sig" data-nocheck>pub struct Task[T] {
-  // private fields
-}</pre>
+      <pre class="api-sig" data-nocheck>type Task[T]</pre>
       <p class="api-doc">Unified four-carrier task handle (<code>Coro</code>, <code>Fiber</code>, <code>Thread</code>, <code>Process</code>).</p>
     </article>
     <article class="api-entry" id="api-moonsync-98" data-entry-kind="method">
@@ -1185,14 +1159,12 @@ pub(all) enum Outcome[T] {
   </div>
   <div class="api-kind-group" data-kind="Types and methods">
     <h3 class="api-kinds">Types and methods</h3>
-    <article class="api-entry" id="api-atomic-4" data-entry-kind="struct">
+    <article class="api-entry" id="api-atomic-4" data-entry-kind="type">
       <div class="api-entry-head">
-        <span class="api-entry-kind">struct</span>
+        <span class="api-entry-kind">type</span>
         <span class="api-entry-name">AtomicBool</span>
       </div>
-      <pre class="api-sig" data-nocheck>pub struct AtomicBool {
-  // private fields
-}</pre>
+      <pre class="api-sig" data-nocheck>type AtomicBool</pre>
       <p class="api-doc">Atomic boolean.</p>
     </article>
     <article class="api-entry" id="api-atomic-5" data-entry-kind="method">
@@ -1235,14 +1207,12 @@ pub(all) enum Outcome[T] {
       <pre class="api-sig" data-nocheck>pub fn AtomicBool::swap(Self, Bool, ord? : Ordering) -&gt; Bool</pre>
       <p class="api-doc">Exported member of this package; see the signature above.</p>
     </article>
-    <article class="api-entry" id="api-atomic-10" data-entry-kind="struct">
+    <article class="api-entry" id="api-atomic-10" data-entry-kind="type">
       <div class="api-entry-head">
-        <span class="api-entry-kind">struct</span>
+        <span class="api-entry-kind">type</span>
         <span class="api-entry-name">AtomicInt</span>
       </div>
-      <pre class="api-sig" data-nocheck>pub struct AtomicInt {
-  // private fields
-}</pre>
+      <pre class="api-sig" data-nocheck>type AtomicInt</pre>
       <p class="api-doc">Atomic 32-bit signed integer.</p>
     </article>
     <article class="api-entry" id="api-atomic-11" data-entry-kind="method">
@@ -1293,14 +1263,12 @@ pub(all) enum Outcome[T] {
       <pre class="api-sig" data-nocheck>pub fn AtomicInt::store(Self, Int32, ord? : Ordering) -&gt; Unit</pre>
       <p class="api-doc">Exported member of this package; see the signature above.</p>
     </article>
-    <article class="api-entry" id="api-atomic-17" data-entry-kind="struct">
+    <article class="api-entry" id="api-atomic-17" data-entry-kind="type">
       <div class="api-entry-head">
-        <span class="api-entry-kind">struct</span>
+        <span class="api-entry-kind">type</span>
         <span class="api-entry-name">AtomicInt64</span>
       </div>
-      <pre class="api-sig" data-nocheck>pub struct AtomicInt64 {
-  // private fields
-}</pre>
+      <pre class="api-sig" data-nocheck>type AtomicInt64</pre>
       <p class="api-doc">Atomic 64-bit signed integer.</p>
     </article>
     <article class="api-entry" id="api-atomic-18" data-entry-kind="method">
@@ -1343,14 +1311,12 @@ pub(all) enum Outcome[T] {
       <pre class="api-sig" data-nocheck>pub fn AtomicInt64::store(Self, Int64, ord? : Ordering) -&gt; Unit</pre>
       <p class="api-doc">Exported member of this package; see the signature above.</p>
     </article>
-    <article class="api-entry" id="api-atomic-23" data-entry-kind="struct">
+    <article class="api-entry" id="api-atomic-23" data-entry-kind="type">
       <div class="api-entry-head">
-        <span class="api-entry-kind">struct</span>
+        <span class="api-entry-kind">type</span>
         <span class="api-entry-name">AtomicTaggedPtr</span>
       </div>
-      <pre class="api-sig" data-nocheck>pub struct AtomicTaggedPtr {
-  // private fields
-}</pre>
+      <pre class="api-sig" data-nocheck>type AtomicTaggedPtr</pre>
       <p class="api-doc">Exported member of this package; see the signature above.</p>
     </article>
     <article class="api-entry" id="api-atomic-24" data-entry-kind="method">
@@ -1377,14 +1343,12 @@ pub(all) enum Outcome[T] {
       <pre class="api-sig" data-nocheck>pub fn AtomicTaggedPtr::new(Int32, tag? : UInt32) -&gt; Self</pre>
       <p class="api-doc">Exported member of this package; see the signature above.</p>
     </article>
-    <article class="api-entry" id="api-atomic-27" data-entry-kind="struct">
+    <article class="api-entry" id="api-atomic-27" data-entry-kind="type">
       <div class="api-entry-head">
-        <span class="api-entry-kind">struct</span>
+        <span class="api-entry-kind">type</span>
         <span class="api-entry-name">AtomicUInt64</span>
       </div>
-      <pre class="api-sig" data-nocheck>pub struct AtomicUInt64 {
-  // private fields
-}</pre>
+      <pre class="api-sig" data-nocheck>type AtomicUInt64</pre>
       <p class="api-doc">Atomic 64-bit unsigned integer.</p>
     </article>
     <article class="api-entry" id="api-atomic-28" data-entry-kind="method">
@@ -1751,14 +1715,12 @@ pub(all) struct TaggedPtr {
       <pre class="api-sig" data-nocheck>pub impl @moonsync.Driver for ProactorDriver</pre>
       <p class="api-doc">Trait implementation declared in this package for <code>@moonsync.Driver for ProactorDriver</code>.</p>
     </article>
-    <article class="api-entry" id="api-rt-15" data-entry-kind="struct">
+    <article class="api-entry" id="api-rt-15" data-entry-kind="type">
       <div class="api-entry-head">
-        <span class="api-entry-kind">struct</span>
+        <span class="api-entry-kind">type</span>
         <span class="api-entry-name">Runtime</span>
       </div>
-      <pre class="api-sig" data-nocheck>pub struct Runtime {
-  // private fields
-}</pre>
+      <pre class="api-sig" data-nocheck>type Runtime</pre>
       <p class="api-doc">Cooperative single-shard scheduler with Go-style <code>runnext</code> 1-slot LIFO fast path, 61-step anti-starvation fairness, and Tokio-style coop budget.</p>
     </article>
     <article class="api-entry" id="api-rt-16" data-entry-kind="method">
@@ -1877,14 +1839,12 @@ pub(all) struct TaggedPtr {
       <pre class="api-sig" data-nocheck>pub impl @moonsync.Driver for SimDriver</pre>
       <p class="api-doc">Trait implementation declared in this package for <code>@moonsync.Driver for SimDriver</code>.</p>
     </article>
-    <article class="api-entry" id="api-rt-30" data-entry-kind="struct">
+    <article class="api-entry" id="api-rt-30" data-entry-kind="type">
       <div class="api-entry-head">
-        <span class="api-entry-kind">struct</span>
+        <span class="api-entry-kind">type</span>
         <span class="api-entry-name">Slab</span>
       </div>
-      <pre class="api-sig" data-nocheck>pub struct Slab[T] {
-  // private fields
-}</pre>
+      <pre class="api-sig" data-nocheck>type Slab[T]</pre>
       <p class="api-doc">Intrusive-freelist slab allocator returning dense integer slot handles.</p>
     </article>
     <article class="api-entry" id="api-rt-31" data-entry-kind="method">
@@ -1927,14 +1887,12 @@ pub(all) struct TaggedPtr {
       <pre class="api-sig" data-nocheck>pub fn[T] Slab::new(capacity? : Int32) -&gt; Self[T]</pre>
       <p class="api-doc">Exported member of this package; see the signature above.</p>
     </article>
-    <article class="api-entry" id="api-rt-36" data-entry-kind="struct">
+    <article class="api-entry" id="api-rt-36" data-entry-kind="type">
       <div class="api-entry-head">
-        <span class="api-entry-kind">struct</span>
+        <span class="api-entry-kind">type</span>
         <span class="api-entry-name">TimerWheel</span>
       </div>
-      <pre class="api-sig" data-nocheck>pub struct TimerWheel {
-  // private fields
-}</pre>
+      <pre class="api-sig" data-nocheck>type TimerWheel</pre>
       <p class="api-doc">Deterministic timer wheel keyed by monotonic nanosecond deadlines.</p>
     </article>
     <article class="api-entry" id="api-rt-37" data-entry-kind="method">
@@ -2001,14 +1959,12 @@ pub(all) struct TaggedPtr {
       <pre class="api-sig" data-nocheck>pub fn[Out] TimerWheel::schedule_with_backoff(Self, @moonward.Schedule[Unit, Out], () -&gt; Bool) -&gt; Unit</pre>
       <p class="api-doc">Schedules a repeatable action governed by a <code>@moonward.Schedule</code> until it succeeds (<code>job()</code> returns <code>true</code>) or the schedule stops.</p>
     </article>
-    <article class="api-entry" id="api-rt-45" data-entry-kind="struct">
+    <article class="api-entry" id="api-rt-45" data-entry-kind="type">
       <div class="api-entry-head">
-        <span class="api-entry-kind">struct</span>
+        <span class="api-entry-kind">type</span>
         <span class="api-entry-name">WaitGraph</span>
       </div>
-      <pre class="api-sig" data-nocheck>pub struct WaitGraph {
-  // private fields
-}</pre>
+      <pre class="api-sig" data-nocheck>type WaitGraph</pre>
       <p class="api-doc">Wait-for dependency graph with DFS cycle detection for deadlock diagnosis.</p>
     </article>
     <article class="api-entry" id="api-rt-46" data-entry-kind="method">
@@ -2105,14 +2061,12 @@ pub(all) struct TaggedPtr {
       <pre class="api-sig" data-nocheck>pub impl BackpressurePolicy for DropOldestPolicy</pre>
       <p class="api-doc">Trait implementation declared in this package for <code>BackpressurePolicy for DropOldestPolicy</code>.</p>
     </article>
-    <article class="api-entry" id="api-stream-7" data-entry-kind="struct">
+    <article class="api-entry" id="api-stream-7" data-entry-kind="type">
       <div class="api-entry-head">
-        <span class="api-entry-kind">struct</span>
+        <span class="api-entry-kind">type</span>
         <span class="api-entry-name">Stream</span>
       </div>
-      <pre class="api-sig" data-nocheck>pub struct Stream[T] {
-  // private fields
-}</pre>
+      <pre class="api-sig" data-nocheck>type Stream[T]</pre>
       <p class="api-doc">Lazy push-driven stream with early-stop backpressure and zero-allocation <code>@moonstl/spec.Transducer</code> composition.</p>
     </article>
     <article class="api-entry" id="api-stream-8" data-entry-kind="method">
@@ -2353,14 +2307,12 @@ pub(all) struct TaggedPtr {
   </div>
   <div class="api-kind-group" data-kind="Types and methods">
     <h3 class="api-kinds">Types and methods</h3>
-    <article class="api-entry" id="api-fiber-2" data-entry-kind="struct">
+    <article class="api-entry" id="api-fiber-2" data-entry-kind="type">
       <div class="api-entry-head">
-        <span class="api-entry-kind">struct</span>
+        <span class="api-entry-kind">type</span>
         <span class="api-entry-name">CoroFiber</span>
       </div>
-      <pre class="api-sig" data-nocheck>pub struct CoroFiber[T] {
-  // private fields
-}</pre>
+      <pre class="api-sig" data-nocheck>type CoroFiber[T]</pre>
       <p class="api-doc">4-target stackless cooperative fiber (<code>CoroFiber</code>) supporting asymmetric <code>resume</code>/<code>yield_</code>.</p>
     </article>
     <article class="api-entry" id="api-fiber-3" data-entry-kind="method">
@@ -2413,14 +2365,12 @@ pub(all) struct TaggedPtr {
       <pre class="api-sig" data-nocheck>pub impl StackAllocator for DefaultStackAllocator</pre>
       <p class="api-doc">Trait implementation declared in this package for <code>StackAllocator for DefaultStackAllocator</code>.</p>
     </article>
-    <article class="api-entry" id="api-fiber-9" data-entry-kind="struct">
+    <article class="api-entry" id="api-fiber-9" data-entry-kind="type">
       <div class="api-entry-head">
-        <span class="api-entry-kind">struct</span>
+        <span class="api-entry-kind">type</span>
         <span class="api-entry-name">FiberGroup</span>
       </div>
-      <pre class="api-sig" data-nocheck>pub struct FiberGroup {
-  // private fields
-}</pre>
+      <pre class="api-sig" data-nocheck>type FiberGroup</pre>
       <p class="api-doc">Exported member of this package; see the signature above.</p>
     </article>
     <article class="api-entry" id="api-fiber-10" data-entry-kind="method">
@@ -2447,14 +2397,12 @@ pub(all) struct TaggedPtr {
       <pre class="api-sig" data-nocheck>pub fn FiberGroup::spawn(Self, String, async (SymCtx) -&gt; Unit) -&gt; Unit</pre>
       <p class="api-doc">Exported member of this package; see the signature above.</p>
     </article>
-    <article class="api-entry" id="api-fiber-13" data-entry-kind="struct">
+    <article class="api-entry" id="api-fiber-13" data-entry-kind="type">
       <div class="api-entry-head">
-        <span class="api-entry-kind">struct</span>
+        <span class="api-entry-kind">type</span>
         <span class="api-entry-name">FiberYielder</span>
       </div>
-      <pre class="api-sig" data-nocheck>pub struct FiberYielder[T] {
-  // private fields
-}</pre>
+      <pre class="api-sig" data-nocheck>type FiberYielder[T]</pre>
       <p class="api-doc">Yield handle for 4-target asymmetric cooperative fibers (<code>CoroFiber</code>).</p>
     </article>
     <article class="api-entry" id="api-fiber-14" data-entry-kind="method">
@@ -2540,14 +2488,12 @@ pub(all) struct TaggedPtr {
       <pre class="api-sig" data-nocheck>pub fn FrameScheduler::wait_seconds(Self, Double, () -&gt; Unit) -&gt; Unit</pre>
       <p class="api-doc">Exported member of this package; see the signature above.</p>
     </article>
-    <article class="api-entry" id="api-fiber-24" data-entry-kind="struct">
+    <article class="api-entry" id="api-fiber-24" data-entry-kind="type">
       <div class="api-entry-head">
-        <span class="api-entry-kind">struct</span>
+        <span class="api-entry-kind">type</span>
         <span class="api-entry-name">Signal</span>
       </div>
-      <pre class="api-sig" data-nocheck>pub struct Signal[T] {
-  // private fields
-}</pre>
+      <pre class="api-sig" data-nocheck>type Signal[T]</pre>
       <p class="api-doc">Frame-engine signal (<code>Godot</code> / <code>Unity</code> style) with persistent and one-shot listeners.</p>
     </article>
     <article class="api-entry" id="api-fiber-25" data-entry-kind="method">
@@ -2598,14 +2544,12 @@ pub(all) struct TaggedPtr {
       <pre class="api-sig" data-nocheck>pub fn[T] Signal::new() -&gt; Self[T]</pre>
       <p class="api-doc">Exported member of this package; see the signature above.</p>
     </article>
-    <article class="api-entry" id="api-fiber-31" data-entry-kind="struct">
+    <article class="api-entry" id="api-fiber-31" data-entry-kind="type">
       <div class="api-entry-head">
-        <span class="api-entry-kind">struct</span>
+        <span class="api-entry-kind">type</span>
         <span class="api-entry-name">StackfulFiber</span>
       </div>
-      <pre class="api-sig" data-nocheck>pub struct StackfulFiber {
-  // private fields
-}</pre>
+      <pre class="api-sig" data-nocheck>type StackfulFiber</pre>
       <p class="api-doc">OS-stackful fiber backed by Win32 Fibers (<code>_WIN32</code>) or <code>mmap</code> red-zone + <code>ucontext</code> (POSIX). Supports asymmetric <code>resume</code>/<code>yield_now</code> and symmetric <code>transfer_to</code> across arbitrary non-async call stacks.</p>
     </article>
     <article class="api-entry" id="api-fiber-32" data-entry-kind="method">
@@ -2656,14 +2600,12 @@ pub(all) struct TaggedPtr {
       <pre class="api-sig" data-nocheck>pub fn StackfulFiber::yield_now() -&gt; Unit</pre>
       <p class="api-doc">Exported member of this package; see the signature above.</p>
     </article>
-    <article class="api-entry" id="api-fiber-38" data-entry-kind="struct">
+    <article class="api-entry" id="api-fiber-38" data-entry-kind="type">
       <div class="api-entry-head">
-        <span class="api-entry-kind">struct</span>
+        <span class="api-entry-kind">type</span>
         <span class="api-entry-name">SymCtx</span>
       </div>
-      <pre class="api-sig" data-nocheck>pub struct SymCtx {
-  // private fields
-}</pre>
+      <pre class="api-sig" data-nocheck>type SymCtx</pre>
       <p class="api-doc">Exported member of this package; see the signature above.</p>
     </article>
     <article class="api-entry" id="api-fiber-39" data-entry-kind="method">
@@ -2726,14 +2668,12 @@ pub(all) struct TaggedPtr {
   </div>
   <div class="api-kind-group" data-kind="Types and methods">
     <h3 class="api-kinds">Types and methods</h3>
-    <article class="api-entry" id="api-chan-4" data-entry-kind="struct">
+    <article class="api-entry" id="api-chan-4" data-entry-kind="type">
       <div class="api-entry-head">
-        <span class="api-entry-kind">struct</span>
+        <span class="api-entry-kind">type</span>
         <span class="api-entry-name">Broadcast</span>
       </div>
-      <pre class="api-sig" data-nocheck>pub struct Broadcast[T] {
-  // private fields
-}</pre>
+      <pre class="api-sig" data-nocheck>type Broadcast[T]</pre>
       <p class="api-doc">Multi-subscriber bounded broadcast bus with configurable <code>replay</code> history.</p>
     </article>
     <article class="api-entry" id="api-chan-5" data-entry-kind="method">
@@ -2768,14 +2708,12 @@ pub(all) struct TaggedPtr {
       <pre class="api-sig" data-nocheck>pub fn[T] Broadcast::subscribe(Self[T]) -&gt; BroadcastRx[T]</pre>
       <p class="api-doc">Exported member of this package; see the signature above.</p>
     </article>
-    <article class="api-entry" id="api-chan-9" data-entry-kind="struct">
+    <article class="api-entry" id="api-chan-9" data-entry-kind="type">
       <div class="api-entry-head">
-        <span class="api-entry-kind">struct</span>
+        <span class="api-entry-kind">type</span>
         <span class="api-entry-name">BroadcastRx</span>
       </div>
-      <pre class="api-sig" data-nocheck>pub struct BroadcastRx[T] {
-  // private fields
-}</pre>
+      <pre class="api-sig" data-nocheck>type BroadcastRx[T]</pre>
       <p class="api-doc">Exported member of this package; see the signature above.</p>
     </article>
     <article class="api-entry" id="api-chan-10" data-entry-kind="method">
@@ -2794,15 +2732,13 @@ pub(all) struct TaggedPtr {
       <pre class="api-sig" data-nocheck>pub fn[T] BroadcastRx::try_recv(Self[T]) -&gt; T?</pre>
       <p class="api-doc">Receives the next unseen item, or raises <code>SyncError::Empty</code> / <code>Closed</code> / <code>IpcFault("lagged")</code> if older items were evicted before this subscriber read.</p>
     </article>
-    <article class="api-entry" id="api-chan-12" data-entry-kind="struct">
+    <article class="api-entry" id="api-chan-12" data-entry-kind="type">
       <div class="api-entry-head">
-        <span class="api-entry-kind">struct</span>
+        <span class="api-entry-kind">type</span>
         <span class="api-entry-name">Mpmc</span>
       </div>
       <pre class="api-sig" data-nocheck>#alias(Mpsc)
-pub struct Mpmc[T] {
-  // private fields
-}</pre>
+type Mpmc[T]</pre>
       <p class="api-doc">Bounded / rendezvous / byte-weighted multi-producer multi-consumer channel.</p>
     </article>
     <article class="api-entry" id="api-chan-13" data-entry-kind="method">
@@ -2925,14 +2861,12 @@ pub struct Mpmc[T] {
       <pre class="api-sig" data-nocheck>pub fn[T] Mpmc::try_send(Self[T], T) -&gt; Bool</pre>
       <p class="api-doc">Exported member of this package; see the signature above.</p>
     </article>
-    <article class="api-entry" id="api-chan-28" data-entry-kind="struct">
+    <article class="api-entry" id="api-chan-28" data-entry-kind="type">
       <div class="api-entry-head">
-        <span class="api-entry-kind">struct</span>
+        <span class="api-entry-kind">type</span>
         <span class="api-entry-name">OneshotRx</span>
       </div>
-      <pre class="api-sig" data-nocheck>pub struct OneshotRx[T] {
-  // private fields
-}</pre>
+      <pre class="api-sig" data-nocheck>type OneshotRx[T]</pre>
       <p class="api-doc">Exported member of this package; see the signature above.</p>
     </article>
     <article class="api-entry" id="api-chan-29" data-entry-kind="method">
@@ -2959,14 +2893,12 @@ pub struct Mpmc[T] {
       <pre class="api-sig" data-nocheck>pub fn[T] OneshotRx::try_recv(Self[T]) -&gt; T?</pre>
       <p class="api-doc">Receives the next unseen item, or raises <code>SyncError::Empty</code> / <code>Closed</code> / <code>IpcFault("lagged")</code> if older items were evicted before this subscriber read.</p>
     </article>
-    <article class="api-entry" id="api-chan-32" data-entry-kind="struct">
+    <article class="api-entry" id="api-chan-32" data-entry-kind="type">
       <div class="api-entry-head">
-        <span class="api-entry-kind">struct</span>
+        <span class="api-entry-kind">type</span>
         <span class="api-entry-name">OneshotTx</span>
       </div>
-      <pre class="api-sig" data-nocheck>pub struct OneshotTx[T] {
-  // private fields
-}</pre>
+      <pre class="api-sig" data-nocheck>type OneshotTx[T]</pre>
       <p class="api-doc">Exported member of this package; see the signature above.</p>
     </article>
     <article class="api-entry" id="api-chan-33" data-entry-kind="method">
@@ -2985,14 +2917,12 @@ pub struct Mpmc[T] {
       <pre class="api-sig" data-nocheck>pub fn[T] OneshotTx::send(Self[T], T) -&gt; Bool</pre>
       <p class="api-doc">Exported member of this package; see the signature above.</p>
     </article>
-    <article class="api-entry" id="api-chan-35" data-entry-kind="struct">
+    <article class="api-entry" id="api-chan-35" data-entry-kind="type">
       <div class="api-entry-head">
-        <span class="api-entry-kind">struct</span>
+        <span class="api-entry-kind">type</span>
         <span class="api-entry-name">PipeReader</span>
       </div>
-      <pre class="api-sig" data-nocheck>pub struct PipeReader {
-  // private fields
-}</pre>
+      <pre class="api-sig" data-nocheck>type PipeReader</pre>
       <p class="api-doc">Exported member of this package; see the signature above.</p>
     </article>
     <article class="api-entry" id="api-chan-36" data-entry-kind="method">
@@ -3035,14 +2965,12 @@ pub struct Mpmc[T] {
       <pre class="api-sig" data-nocheck>pub fn PipeReader::read_bytes(Self) -&gt; Bytes raise @moonsync.SyncError</pre>
       <p class="api-doc">Exported member of this package; see the signature above.</p>
     </article>
-    <article class="api-entry" id="api-chan-41" data-entry-kind="struct">
+    <article class="api-entry" id="api-chan-41" data-entry-kind="type">
       <div class="api-entry-head">
-        <span class="api-entry-kind">struct</span>
+        <span class="api-entry-kind">type</span>
         <span class="api-entry-name">PipeWriter</span>
       </div>
-      <pre class="api-sig" data-nocheck>pub struct PipeWriter {
-  // private fields
-}</pre>
+      <pre class="api-sig" data-nocheck>type PipeWriter</pre>
       <p class="api-doc">Exported member of this package; see the signature above.</p>
     </article>
     <article class="api-entry" id="api-chan-42" data-entry-kind="method">
@@ -3069,14 +2997,12 @@ pub struct Mpmc[T] {
       <pre class="api-sig" data-nocheck>pub impl @moonsync.Closable for PipeWriter</pre>
       <p class="api-doc">Trait implementation declared in this package for <code>@moonsync.Closable for PipeWriter</code>.</p>
     </article>
-    <article class="api-entry" id="api-chan-45" data-entry-kind="struct">
+    <article class="api-entry" id="api-chan-45" data-entry-kind="type">
       <div class="api-entry-head">
-        <span class="api-entry-kind">struct</span>
+        <span class="api-entry-kind">type</span>
         <span class="api-entry-name">Spsc</span>
       </div>
-      <pre class="api-sig" data-nocheck>pub struct Spsc[T] {
-  // private fields
-}</pre>
+      <pre class="api-sig" data-nocheck>type Spsc[T]</pre>
       <p class="api-doc">Cache-padded single-producer / single-consumer lock-free ring channel.</p>
     </article>
     <article class="api-entry" id="api-chan-46" data-entry-kind="method">
@@ -3183,14 +3109,12 @@ pub struct Mpmc[T] {
       <pre class="api-sig" data-nocheck>pub fn[T] Spsc::try_send(Self[T], T) -&gt; Bool</pre>
       <p class="api-doc">Exported member of this package; see the signature above.</p>
     </article>
-    <article class="api-entry" id="api-chan-59" data-entry-kind="struct">
+    <article class="api-entry" id="api-chan-59" data-entry-kind="type">
       <div class="api-entry-head">
-        <span class="api-entry-kind">struct</span>
+        <span class="api-entry-kind">type</span>
         <span class="api-entry-name">Watch</span>
       </div>
-      <pre class="api-sig" data-nocheck>pub struct Watch[T] {
-  // private fields
-}</pre>
+      <pre class="api-sig" data-nocheck>type Watch[T]</pre>
       <p class="api-doc">Latest-value broadcast state (<code>Watch</code>), where subscribers track version bumps.</p>
     </article>
     <article class="api-entry" id="api-chan-60" data-entry-kind="method">
@@ -3233,14 +3157,12 @@ pub struct Mpmc[T] {
       <pre class="api-sig" data-nocheck>pub fn[T] Watch::version(Self[T]) -&gt; Int64</pre>
       <p class="api-doc">Exported member of this package; see the signature above.</p>
     </article>
-    <article class="api-entry" id="api-chan-65" data-entry-kind="struct">
+    <article class="api-entry" id="api-chan-65" data-entry-kind="type">
       <div class="api-entry-head">
-        <span class="api-entry-kind">struct</span>
+        <span class="api-entry-kind">type</span>
         <span class="api-entry-name">WatchRx</span>
       </div>
-      <pre class="api-sig" data-nocheck>pub struct WatchRx[T] {
-  // private fields
-}</pre>
+      <pre class="api-sig" data-nocheck>type WatchRx[T]</pre>
       <p class="api-doc">Exported member of this package; see the signature above.</p>
     </article>
     <article class="api-entry" id="api-chan-66" data-entry-kind="method">
@@ -3336,14 +3258,12 @@ pub struct Mpmc[T] {
       <pre class="api-sig" data-nocheck>pub impl WaitPolicy for AsyncSuspend</pre>
       <p class="api-doc">Trait implementation declared in this package for <code>WaitPolicy for AsyncSuspend</code>.</p>
     </article>
-    <article class="api-entry" id="api-lock-7" data-entry-kind="struct">
+    <article class="api-entry" id="api-lock-7" data-entry-kind="type">
       <div class="api-entry-head">
-        <span class="api-entry-kind">struct</span>
+        <span class="api-entry-kind">type</span>
         <span class="api-entry-name">Barrier</span>
       </div>
-      <pre class="api-sig" data-nocheck>pub struct Barrier {
-  // private fields
-}</pre>
+      <pre class="api-sig" data-nocheck>type Barrier</pre>
       <p class="api-doc">Reusable C++20-style barrier with optional <code>on_phase_complete</code> completion callback executed once per generation when the final party arrives.</p>
     </article>
     <article class="api-entry" id="api-lock-8" data-entry-kind="method">
@@ -3386,14 +3306,12 @@ pub struct Mpmc[T] {
       <pre class="api-sig" data-nocheck>pub fn Barrier::waiting(Self) -&gt; Int32</pre>
       <p class="api-doc">Exported member of this package; see the signature above.</p>
     </article>
-    <article class="api-entry" id="api-lock-13" data-entry-kind="struct">
+    <article class="api-entry" id="api-lock-13" data-entry-kind="type">
       <div class="api-entry-head">
-        <span class="api-entry-kind">struct</span>
+        <span class="api-entry-kind">type</span>
         <span class="api-entry-name">BatchGather</span>
       </div>
-      <pre class="api-sig" data-nocheck>pub struct BatchGather[K, V] {
-  // private fields
-}</pre>
+      <pre class="api-sig" data-nocheck>type BatchGather[K, V]</pre>
       <p class="api-doc">Key-coalescing batch loader (<code>DataLoader</code> / Haxl pattern).</p>
     </article>
     <article class="api-entry" id="api-lock-14" data-entry-kind="method">
@@ -3420,14 +3338,12 @@ pub struct Mpmc[T] {
       <pre class="api-sig" data-nocheck>pub fn[K, V] BatchGather::new(Int32, (ArrayView[K]) -&gt; Array[V]) -&gt; Self[K, V]</pre>
       <p class="api-doc">Creates an MPMC channel. <code>capacity == 0</code> creates a rendezvous channel requiring direct handoff; <code>capacity &gt; 0</code> creates an item-bounded channel.</p>
     </article>
-    <article class="api-entry" id="api-lock-17" data-entry-kind="struct">
+    <article class="api-entry" id="api-lock-17" data-entry-kind="type">
       <div class="api-entry-head">
-        <span class="api-entry-kind">struct</span>
+        <span class="api-entry-kind">type</span>
         <span class="api-entry-name">Drain</span>
       </div>
-      <pre class="api-sig" data-nocheck>pub struct Drain {
-  // private fields
-}</pre>
+      <pre class="api-sig" data-nocheck>type Drain</pre>
       <p class="api-doc">Graceful shutdown drain gate: rejects new <code>enter()</code> after <code>close()</code>, reporting <code>is_drained()</code> once active count hits zero.</p>
     </article>
     <article class="api-entry" id="api-lock-18" data-entry-kind="method">
@@ -3478,14 +3394,12 @@ pub struct Mpmc[T] {
       <pre class="api-sig" data-nocheck>pub impl @moonsync.Closable for Drain</pre>
       <p class="api-doc">Trait implementation declared in this package for <code>@moonsync.Closable for Drain</code>.</p>
     </article>
-    <article class="api-entry" id="api-lock-24" data-entry-kind="struct">
+    <article class="api-entry" id="api-lock-24" data-entry-kind="type">
       <div class="api-entry-head">
-        <span class="api-entry-kind">struct</span>
+        <span class="api-entry-kind">type</span>
         <span class="api-entry-name">FlightGroup</span>
       </div>
-      <pre class="api-sig" data-nocheck>pub struct FlightGroup[K, V] {
-  // private fields
-}</pre>
+      <pre class="api-sig" data-nocheck>type FlightGroup[K, V]</pre>
       <p class="api-doc">Stateless singleflight request coalescing group (<code>FlightGroup</code>).</p>
     </article>
     <article class="api-entry" id="api-lock-25" data-entry-kind="method">
@@ -3512,14 +3426,12 @@ pub struct Mpmc[T] {
       <pre class="api-sig" data-nocheck>pub fn[K : Hash + Eq, V] FlightGroup::new() -&gt; Self[K, V]</pre>
       <p class="api-doc">Creates an MPMC channel. <code>capacity == 0</code> creates a rendezvous channel requiring direct handoff; <code>capacity &gt; 0</code> creates an item-bounded channel.</p>
     </article>
-    <article class="api-entry" id="api-lock-28" data-entry-kind="struct">
+    <article class="api-entry" id="api-lock-28" data-entry-kind="type">
       <div class="api-entry-head">
-        <span class="api-entry-kind">struct</span>
+        <span class="api-entry-kind">type</span>
         <span class="api-entry-name">Latch</span>
       </div>
-      <pre class="api-sig" data-nocheck>pub struct Latch {
-  // private fields
-}</pre>
+      <pre class="api-sig" data-nocheck>type Latch</pre>
       <p class="api-doc">One-shot countdown latch (C++20 <code>std::latch</code>).</p>
     </article>
     <article class="api-entry" id="api-lock-29" data-entry-kind="method">
@@ -3554,14 +3466,12 @@ pub struct Mpmc[T] {
       <pre class="api-sig" data-nocheck>pub fn Latch::try_wait(Self) -&gt; Bool</pre>
       <p class="api-doc">Non-blocking zero-suspend fast path (<code>ValueTask</code> style): checks branches in order and fires <code>nack</code> on all unselected branches if one is ready.</p>
     </article>
-    <article class="api-entry" id="api-lock-33" data-entry-kind="struct">
+    <article class="api-entry" id="api-lock-33" data-entry-kind="type">
       <div class="api-entry-head">
-        <span class="api-entry-kind">struct</span>
+        <span class="api-entry-kind">type</span>
         <span class="api-entry-name">LazyLock</span>
       </div>
-      <pre class="api-sig" data-nocheck>pub struct LazyLock[T] {
-  // private fields
-}</pre>
+      <pre class="api-sig" data-nocheck>type LazyLock[T]</pre>
       <p class="api-doc">Lazy-initialized value evaluated on first <code>get()</code>.</p>
     </article>
     <article class="api-entry" id="api-lock-34" data-entry-kind="method">
@@ -3588,14 +3498,12 @@ pub struct Mpmc[T] {
       <pre class="api-sig" data-nocheck>pub fn[T] LazyLock::new(() -&gt; T) -&gt; Self[T]</pre>
       <p class="api-doc">Creates an MPMC channel. <code>capacity == 0</code> creates a rendezvous channel requiring direct handoff; <code>capacity &gt; 0</code> creates an item-bounded channel.</p>
     </article>
-    <article class="api-entry" id="api-lock-37" data-entry-kind="struct">
+    <article class="api-entry" id="api-lock-37" data-entry-kind="type">
       <div class="api-entry-head">
-        <span class="api-entry-kind">struct</span>
+        <span class="api-entry-kind">type</span>
         <span class="api-entry-name">Mutex</span>
       </div>
-      <pre class="api-sig" data-nocheck>pub struct Mutex[T] {
-  // private fields
-}</pre>
+      <pre class="api-sig" data-nocheck>type Mutex[T]</pre>
       <p class="api-doc">Mutual exclusion lock protecting a value <code>T</code> with pluggable <code>WaitPolicy</code>.</p>
     </article>
     <article class="api-entry" id="api-lock-38" data-entry-kind="method">
@@ -3662,14 +3570,12 @@ pub struct Mpmc[T] {
       <pre class="api-sig" data-nocheck>pub fn[T, R] Mutex::with_lock_mut(Self[T], (T) -&gt; (T, R)) -&gt; R raise @moonsync.SyncError</pre>
       <p class="api-doc">Exported member of this package; see the signature above.</p>
     </article>
-    <article class="api-entry" id="api-lock-46" data-entry-kind="struct">
+    <article class="api-entry" id="api-lock-46" data-entry-kind="type">
       <div class="api-entry-head">
-        <span class="api-entry-kind">struct</span>
+        <span class="api-entry-kind">type</span>
         <span class="api-entry-name">MutexGuard</span>
       </div>
-      <pre class="api-sig" data-nocheck>pub struct MutexGuard[T] {
-  // private fields
-}</pre>
+      <pre class="api-sig" data-nocheck>type MutexGuard[T]</pre>
       <p class="api-doc">RAII-style guard returned by <code>Mutex::lock_sync</code> / <code>Mutex::try_lock</code>.</p>
     </article>
     <article class="api-entry" id="api-lock-47" data-entry-kind="method">
@@ -3696,14 +3602,12 @@ pub struct Mpmc[T] {
       <pre class="api-sig" data-nocheck>pub fn[T] MutexGuard::set(Self[T], T) -&gt; Unit</pre>
       <p class="api-doc">Exported member of this package; see the signature above.</p>
     </article>
-    <article class="api-entry" id="api-lock-50" data-entry-kind="struct">
+    <article class="api-entry" id="api-lock-50" data-entry-kind="type">
       <div class="api-entry-head">
-        <span class="api-entry-kind">struct</span>
+        <span class="api-entry-kind">type</span>
         <span class="api-entry-name">OnceCell</span>
       </div>
-      <pre class="api-sig" data-nocheck>pub struct OnceCell[T] {
-  // private fields
-}</pre>
+      <pre class="api-sig" data-nocheck>type OnceCell[T]</pre>
       <p class="api-doc">Single-assignment thread-safe cell.</p>
     </article>
     <article class="api-entry" id="api-lock-51" data-entry-kind="method">
@@ -3798,14 +3702,12 @@ pub struct Mpmc[T] {
       <pre class="api-sig" data-nocheck>pub impl WaitPolicy for PriorityInherit</pre>
       <p class="api-doc">Trait implementation declared in this package for <code>WaitPolicy for PriorityInherit</code>.</p>
     </article>
-    <article class="api-entry" id="api-lock-62" data-entry-kind="struct">
+    <article class="api-entry" id="api-lock-62" data-entry-kind="type">
       <div class="api-entry-head">
-        <span class="api-entry-kind">struct</span>
+        <span class="api-entry-kind">type</span>
         <span class="api-entry-name">RcuCell</span>
       </div>
-      <pre class="api-sig" data-nocheck>pub struct RcuCell[T] {
-  // private fields
-}</pre>
+      <pre class="api-sig" data-nocheck>type RcuCell[T]</pre>
       <p class="api-doc">Read-Copy-Update cell with generation tracking.</p>
     </article>
     <article class="api-entry" id="api-lock-63" data-entry-kind="method">
@@ -3840,14 +3742,12 @@ pub struct Mpmc[T] {
       <pre class="api-sig" data-nocheck>pub fn[T] RcuCell::update(Self[T], (T) -&gt; T) -&gt; Int64</pre>
       <p class="api-doc">Exported member of this package; see the signature above.</p>
     </article>
-    <article class="api-entry" id="api-lock-67" data-entry-kind="struct">
+    <article class="api-entry" id="api-lock-67" data-entry-kind="type">
       <div class="api-entry-head">
-        <span class="api-entry-kind">struct</span>
+        <span class="api-entry-kind">type</span>
         <span class="api-entry-name">ReadGuard</span>
       </div>
-      <pre class="api-sig" data-nocheck>pub struct ReadGuard[T] {
-  // private fields
-}</pre>
+      <pre class="api-sig" data-nocheck>type ReadGuard[T]</pre>
       <p class="api-doc">Exported member of this package; see the signature above.</p>
     </article>
     <article class="api-entry" id="api-lock-68" data-entry-kind="method">
@@ -3866,14 +3766,12 @@ pub struct Mpmc[T] {
       <pre class="api-sig" data-nocheck>pub fn[T] ReadGuard::release(Self[T]) -&gt; Unit</pre>
       <p class="api-doc">Exported member of this package; see the signature above.</p>
     </article>
-    <article class="api-entry" id="api-lock-70" data-entry-kind="struct">
+    <article class="api-entry" id="api-lock-70" data-entry-kind="type">
       <div class="api-entry-head">
-        <span class="api-entry-kind">struct</span>
+        <span class="api-entry-kind">type</span>
         <span class="api-entry-name">RwLock</span>
       </div>
-      <pre class="api-sig" data-nocheck>pub struct RwLock[T] {
-  // private fields
-}</pre>
+      <pre class="api-sig" data-nocheck>type RwLock[T]</pre>
       <p class="api-doc">Multiple-reader / single-writer lock.</p>
     </article>
     <article class="api-entry" id="api-lock-71" data-entry-kind="method">
@@ -3948,14 +3846,12 @@ pub struct Mpmc[T] {
       <pre class="api-sig" data-nocheck>pub fn[T] RwLock::write_sync(Self[T]) -&gt; WriteGuard[T] raise @moonsync.SyncError</pre>
       <p class="api-doc">Exported member of this package; see the signature above.</p>
     </article>
-    <article class="api-entry" id="api-lock-80" data-entry-kind="struct">
+    <article class="api-entry" id="api-lock-80" data-entry-kind="type">
       <div class="api-entry-head">
-        <span class="api-entry-kind">struct</span>
+        <span class="api-entry-kind">type</span>
         <span class="api-entry-name">Semaphore</span>
       </div>
-      <pre class="api-sig" data-nocheck>pub struct Semaphore {
-  // private fields
-}</pre>
+      <pre class="api-sig" data-nocheck>type Semaphore</pre>
       <p class="api-doc">Counting semaphore with bounded or unbounded permits.</p>
     </article>
     <article class="api-entry" id="api-lock-81" data-entry-kind="method">
@@ -3998,14 +3894,12 @@ pub struct Mpmc[T] {
       <pre class="api-sig" data-nocheck>pub fn Semaphore::try_acquire(Self, n? : Int32) -&gt; Bool</pre>
       <p class="api-doc">Exported member of this package; see the signature above.</p>
     </article>
-    <article class="api-entry" id="api-lock-86" data-entry-kind="struct">
+    <article class="api-entry" id="api-lock-86" data-entry-kind="type">
       <div class="api-entry-head">
-        <span class="api-entry-kind">struct</span>
+        <span class="api-entry-kind">type</span>
         <span class="api-entry-name">SeqLock</span>
       </div>
-      <pre class="api-sig" data-nocheck>pub struct SeqLock[T] {
-  // private fields
-}</pre>
+      <pre class="api-sig" data-nocheck>type SeqLock[T]</pre>
       <p class="api-doc">Optimistic sequence lock (odd version = write in progress, even = stable).</p>
     </article>
     <article class="api-entry" id="api-lock-87" data-entry-kind="method">
@@ -4066,14 +3960,12 @@ pub struct Mpmc[T] {
       <pre class="api-sig" data-nocheck>pub impl WaitPolicy for SpinYield</pre>
       <p class="api-doc">Trait implementation declared in this package for <code>WaitPolicy for SpinYield</code>.</p>
     </article>
-    <article class="api-entry" id="api-lock-94" data-entry-kind="struct">
+    <article class="api-entry" id="api-lock-94" data-entry-kind="type">
       <div class="api-entry-head">
-        <span class="api-entry-kind">struct</span>
+        <span class="api-entry-kind">type</span>
         <span class="api-entry-name">TVar</span>
       </div>
-      <pre class="api-sig" data-nocheck>pub struct TVar[T] {
-  // private fields
-}</pre>
+      <pre class="api-sig" data-nocheck>type TVar[T]</pre>
       <p class="api-doc">Transactional memory variable versioned for optimistic TL2 validation.</p>
     </article>
     <article class="api-entry" id="api-lock-95" data-entry-kind="method">
@@ -4100,14 +3992,12 @@ pub struct Mpmc[T] {
       <pre class="api-sig" data-nocheck>pub fn[T] TVar::version(Self[T]) -&gt; Int64</pre>
       <p class="api-doc">Exported member of this package; see the signature above.</p>
     </article>
-    <article class="api-entry" id="api-lock-98" data-entry-kind="struct">
+    <article class="api-entry" id="api-lock-98" data-entry-kind="type">
       <div class="api-entry-head">
-        <span class="api-entry-kind">struct</span>
+        <span class="api-entry-kind">type</span>
         <span class="api-entry-name">TripleBuffer</span>
       </div>
-      <pre class="api-sig" data-nocheck>pub struct TripleBuffer[T] {
-  // private fields
-}</pre>
+      <pre class="api-sig" data-nocheck>type TripleBuffer[T]</pre>
       <p class="api-doc">Wait-free 3-slot triple buffer for decoupled producer/render snapshot handoff.</p>
     </article>
     <article class="api-entry" id="api-lock-99" data-entry-kind="method">
@@ -4142,14 +4032,12 @@ pub struct Mpmc[T] {
       <pre class="api-sig" data-nocheck>pub fn[T] TripleBuffer::read(Self[T]) -&gt; T</pre>
       <p class="api-doc">Exported member of this package; see the signature above.</p>
     </article>
-    <article class="api-entry" id="api-lock-103" data-entry-kind="struct">
+    <article class="api-entry" id="api-lock-103" data-entry-kind="type">
       <div class="api-entry-head">
-        <span class="api-entry-kind">struct</span>
+        <span class="api-entry-kind">type</span>
         <span class="api-entry-name">Tx</span>
       </div>
-      <pre class="api-sig" data-nocheck>pub struct Tx {
-  // private fields
-}</pre>
+      <pre class="api-sig" data-nocheck>type Tx</pre>
       <p class="api-doc">Active Software Transactional Memory (STM) transaction context.</p>
     </article>
     <article class="api-entry" id="api-lock-104" data-entry-kind="method">
@@ -4192,14 +4080,12 @@ pub struct Mpmc[T] {
       <pre class="api-sig" data-nocheck>pub fn[T] Tx::write(Self, TVar[T], T) -&gt; Unit</pre>
       <p class="api-doc">Exported member of this package; see the signature above.</p>
     </article>
-    <article class="api-entry" id="api-lock-109" data-entry-kind="struct">
+    <article class="api-entry" id="api-lock-109" data-entry-kind="type">
       <div class="api-entry-head">
-        <span class="api-entry-kind">struct</span>
+        <span class="api-entry-kind">type</span>
         <span class="api-entry-name">WaitGroup</span>
       </div>
-      <pre class="api-sig" data-nocheck>pub struct WaitGroup {
-  // private fields
-}</pre>
+      <pre class="api-sig" data-nocheck>type WaitGroup</pre>
       <p class="api-doc">Go-style counter wait-group.</p>
     </article>
     <article class="api-entry" id="api-lock-110" data-entry-kind="method">
@@ -4250,14 +4136,12 @@ pub struct Mpmc[T] {
       <pre class="api-sig" data-nocheck>pub fn WaitGroup::wait_sync(Self) -&gt; Unit raise @moonsync.SyncError</pre>
       <p class="api-doc">Synchronous blocking commit (for non-async contexts where an event must already be ready or becomes ready via <code>subscribe</code>).</p>
     </article>
-    <article class="api-entry" id="api-lock-116" data-entry-kind="struct">
+    <article class="api-entry" id="api-lock-116" data-entry-kind="type">
       <div class="api-entry-head">
-        <span class="api-entry-kind">struct</span>
+        <span class="api-entry-kind">type</span>
         <span class="api-entry-name">WriteGuard</span>
       </div>
-      <pre class="api-sig" data-nocheck>pub struct WriteGuard[T] {
-  // private fields
-}</pre>
+      <pre class="api-sig" data-nocheck>type WriteGuard[T]</pre>
       <p class="api-doc">Exported member of this package; see the signature above.</p>
     </article>
     <article class="api-entry" id="api-lock-117" data-entry-kind="method">
@@ -4308,14 +4192,12 @@ pub struct Mpmc[T] {
   <p class="api-package-desc">Epoch and hazard-pointer reclamation under a Treiber stack, Chase-Lev deque, sharded concurrent map and adaptive radix tree.</p>
   <div class="api-kind-group" data-kind="Types and methods">
     <h3 class="api-kinds">Types and methods</h3>
-    <article class="api-entry" id="api-conc-1" data-entry-kind="struct">
+    <article class="api-entry" id="api-conc-1" data-entry-kind="type">
       <div class="api-entry-head">
-        <span class="api-entry-kind">struct</span>
+        <span class="api-entry-kind">type</span>
         <span class="api-entry-name">ConcArt</span>
       </div>
-      <pre class="api-sig" data-nocheck>pub struct ConcArt[V] {
-  // private fields
-}</pre>
+      <pre class="api-sig" data-nocheck>type ConcArt[V]</pre>
       <p class="api-doc">Ordered adaptive radix trie supporting exact lookup, prefix scan, and lexicographical range scan.</p>
     </article>
     <article class="api-entry" id="api-conc-2" data-entry-kind="method">
@@ -4382,14 +4264,12 @@ pub struct Mpmc[T] {
       <pre class="api-sig" data-nocheck>pub fn[V] ConcArt::remove(Self[V], String) -&gt; V?</pre>
       <p class="api-doc">Exported member of this package; see the signature above.</p>
     </article>
-    <article class="api-entry" id="api-conc-10" data-entry-kind="struct">
+    <article class="api-entry" id="api-conc-10" data-entry-kind="type">
       <div class="api-entry-head">
-        <span class="api-entry-kind">struct</span>
+        <span class="api-entry-kind">type</span>
         <span class="api-entry-name">ConcMap</span>
       </div>
-      <pre class="api-sig" data-nocheck>pub struct ConcMap[K, V] {
-  // private fields
-}</pre>
+      <pre class="api-sig" data-nocheck>type ConcMap[K, V]</pre>
       <p class="api-doc">Sharded concurrent hash map partitioning keys across power-of-2 buckets.</p>
     </article>
     <article class="api-entry" id="api-conc-11" data-entry-kind="method">
@@ -4472,14 +4352,12 @@ pub struct Mpmc[T] {
       <pre class="api-sig" data-nocheck>pub fn[K, V] ConcMap::shard_count(Self[K, V]) -&gt; Int32</pre>
       <p class="api-doc">Exported member of this package; see the signature above.</p>
     </article>
-    <article class="api-entry" id="api-conc-21" data-entry-kind="struct">
+    <article class="api-entry" id="api-conc-21" data-entry-kind="type">
       <div class="api-entry-head">
-        <span class="api-entry-kind">struct</span>
+        <span class="api-entry-kind">type</span>
         <span class="api-entry-name">Ebr</span>
       </div>
-      <pre class="api-sig" data-nocheck>pub struct Ebr {
-  // private fields
-}</pre>
+      <pre class="api-sig" data-nocheck>type Ebr</pre>
       <p class="api-doc">Epoch-based reclamation (EBR) tracking per-epoch pin counts.</p>
     </article>
     <article class="api-entry" id="api-conc-22" data-entry-kind="method">
@@ -4514,14 +4392,12 @@ pub struct Mpmc[T] {
       <pre class="api-sig" data-nocheck>pub impl Reclaimer for Ebr</pre>
       <p class="api-doc">Trait implementation declared in this package for <code>Reclaimer for Ebr</code>.</p>
     </article>
-    <article class="api-entry" id="api-conc-26" data-entry-kind="struct">
+    <article class="api-entry" id="api-conc-26" data-entry-kind="type">
       <div class="api-entry-head">
-        <span class="api-entry-kind">struct</span>
+        <span class="api-entry-kind">type</span>
         <span class="api-entry-name">HazardPtr</span>
       </div>
-      <pre class="api-sig" data-nocheck>pub struct HazardPtr {
-  // private fields
-}</pre>
+      <pre class="api-sig" data-nocheck>type HazardPtr</pre>
       <p class="api-doc">Bounded hazard-pointer reclamation table preventing reclamation of protected pointer tokens (<code>UInt64</code>).</p>
     </article>
     <article class="api-entry" id="api-conc-27" data-entry-kind="method">
@@ -4564,14 +4440,12 @@ pub struct Mpmc[T] {
       <pre class="api-sig" data-nocheck>pub impl Reclaimer for HazardPtr</pre>
       <p class="api-doc">Trait implementation declared in this package for <code>Reclaimer for HazardPtr</code>.</p>
     </article>
-    <article class="api-entry" id="api-conc-32" data-entry-kind="struct">
+    <article class="api-entry" id="api-conc-32" data-entry-kind="type">
       <div class="api-entry-head">
-        <span class="api-entry-kind">struct</span>
+        <span class="api-entry-kind">type</span>
         <span class="api-entry-name">TreiberStack</span>
       </div>
-      <pre class="api-sig" data-nocheck>pub struct TreiberStack[T] {
-  // private fields
-}</pre>
+      <pre class="api-sig" data-nocheck>type TreiberStack[T]</pre>
       <p class="api-doc">ABA-versioned lock-free Treiber LIFO stack.</p>
     </article>
     <article class="api-entry" id="api-conc-33" data-entry-kind="method">
@@ -4630,14 +4504,12 @@ pub struct Mpmc[T] {
       <pre class="api-sig" data-nocheck>pub fn[T] TreiberStack::version(Self[T]) -&gt; UInt64</pre>
       <p class="api-doc">Exported member of this package; see the signature above.</p>
     </article>
-    <article class="api-entry" id="api-conc-40" data-entry-kind="struct">
+    <article class="api-entry" id="api-conc-40" data-entry-kind="type">
       <div class="api-entry-head">
-        <span class="api-entry-kind">struct</span>
+        <span class="api-entry-kind">type</span>
         <span class="api-entry-name">WorkStealingDeque</span>
       </div>
-      <pre class="api-sig" data-nocheck>pub struct WorkStealingDeque[T] {
-  // private fields
-}</pre>
+      <pre class="api-sig" data-nocheck>type WorkStealingDeque[T]</pre>
       <p class="api-doc">Chase-Lev work-stealing deque: owner pushes/pops LIFO at bottom; thieves steal FIFO from top.</p>
     </article>
     <article class="api-entry" id="api-conc-41" data-entry-kind="method">
@@ -4749,14 +4621,12 @@ pub struct Mpmc[T] {
   </div>
   <div class="api-kind-group" data-kind="Types and methods">
     <h3 class="api-kinds">Types and methods</h3>
-    <article class="api-entry" id="api-shm-4" data-entry-kind="struct">
+    <article class="api-entry" id="api-shm-4" data-entry-kind="type">
       <div class="api-entry-head">
-        <span class="api-entry-kind">struct</span>
+        <span class="api-entry-kind">type</span>
         <span class="api-entry-name">AutoIpc</span>
       </div>
-      <pre class="api-sig" data-nocheck>pub struct AutoIpc {
-  // private fields
-}</pre>
+      <pre class="api-sig" data-nocheck>type AutoIpc</pre>
       <p class="api-doc">Auto-negotiated IPC transport (<code>"shm"</code> on native OS targets, <code>"memory-ring"</code> fallback on wasm/js targets), adapting <code>ShmRing</code> and <code>@chan.Mpmc</code>.</p>
     </article>
     <article class="api-entry" id="api-shm-5" data-entry-kind="method">
@@ -4791,14 +4661,12 @@ pub struct Mpmc[T] {
       <pre class="api-sig" data-nocheck>pub impl IpcTransport for AutoIpc</pre>
       <p class="api-doc">Trait implementation declared in this package for <code>IpcTransport for AutoIpc</code>.</p>
     </article>
-    <article class="api-entry" id="api-shm-9" data-entry-kind="struct">
+    <article class="api-entry" id="api-shm-9" data-entry-kind="type">
       <div class="api-entry-head">
-        <span class="api-entry-kind">struct</span>
+        <span class="api-entry-kind">type</span>
         <span class="api-entry-name">Blackboard</span>
       </div>
-      <pre class="api-sig" data-nocheck>pub struct Blackboard[T] {
-  // private fields
-}</pre>
+      <pre class="api-sig" data-nocheck>type Blackboard[T]</pre>
       <p class="api-doc">Shared-state blackboard publishing latest typed snapshot across contexts.</p>
     </article>
     <article class="api-entry" id="api-shm-10" data-entry-kind="method">
@@ -4833,14 +4701,12 @@ pub struct Mpmc[T] {
       <pre class="api-sig" data-nocheck>pub fn[T] Blackboard::write(Self[T], T) -&gt; Int64</pre>
       <p class="api-doc">Exported member of this package; see the signature above.</p>
     </article>
-    <article class="api-entry" id="api-shm-14" data-entry-kind="struct">
+    <article class="api-entry" id="api-shm-14" data-entry-kind="type">
       <div class="api-entry-head">
-        <span class="api-entry-kind">struct</span>
+        <span class="api-entry-kind">type</span>
         <span class="api-entry-name">OsShmRegion</span>
       </div>
-      <pre class="api-sig" data-nocheck>pub struct OsShmRegion {
-  // private fields
-}</pre>
+      <pre class="api-sig" data-nocheck>type OsShmRegion</pre>
       <p class="api-doc">OS-backed shared memory mapping (<code>CreateFileMapping</code> / <code>shm_open</code> + <code>mmap</code>).</p>
     </article>
     <article class="api-entry" id="api-shm-15" data-entry-kind="method">
@@ -4891,14 +4757,12 @@ pub struct Mpmc[T] {
       <pre class="api-sig" data-nocheck>pub impl @moonsync.Closable for OsShmRegion</pre>
       <p class="api-doc">Trait implementation declared in this package for <code>@moonsync.Closable for OsShmRegion</code>.</p>
     </article>
-    <article class="api-entry" id="api-shm-21" data-entry-kind="struct">
+    <article class="api-entry" id="api-shm-21" data-entry-kind="type">
       <div class="api-entry-head">
-        <span class="api-entry-kind">struct</span>
+        <span class="api-entry-kind">type</span>
         <span class="api-entry-name">ShmArena</span>
       </div>
-      <pre class="api-sig" data-nocheck>pub struct ShmArena {
-  // private fields
-}</pre>
+      <pre class="api-sig" data-nocheck>type ShmArena</pre>
       <p class="api-doc">Brokerless <code>iceoryx2</code>-style zero-copy shared memory arena with <code>loan -&gt; publish -&gt; Sample -&gt; release</code> ownership handoff and crash-sentinel cleanup.</p>
     </article>
     <article class="api-entry" id="api-shm-22" data-entry-kind="method">
@@ -4973,14 +4837,12 @@ pub struct Mpmc[T] {
       <pre class="api-sig" data-nocheck>pub impl @moonsync.Closable for ShmArena</pre>
       <p class="api-doc">Trait implementation declared in this package for <code>@moonsync.Closable for ShmArena</code>.</p>
     </article>
-    <article class="api-entry" id="api-shm-31" data-entry-kind="struct">
+    <article class="api-entry" id="api-shm-31" data-entry-kind="type">
       <div class="api-entry-head">
-        <span class="api-entry-kind">struct</span>
+        <span class="api-entry-kind">type</span>
         <span class="api-entry-name">ShmLoan</span>
       </div>
-      <pre class="api-sig" data-nocheck>pub struct ShmLoan {
-  // private fields
-}</pre>
+      <pre class="api-sig" data-nocheck>type ShmLoan</pre>
       <p class="api-doc">Exclusive mutable loan handle; invalidated once published.</p>
     </article>
     <article class="api-entry" id="api-shm-32" data-entry-kind="method">
@@ -5007,14 +4869,12 @@ pub struct Mpmc[T] {
       <pre class="api-sig" data-nocheck>pub fn ShmLoan::write_bytes(Self, BytesView) -&gt; Unit raise @moonsync.SyncError</pre>
       <p class="api-doc">Exported member of this package; see the signature above.</p>
     </article>
-    <article class="api-entry" id="api-shm-35" data-entry-kind="struct">
+    <article class="api-entry" id="api-shm-35" data-entry-kind="type">
       <div class="api-entry-head">
-        <span class="api-entry-kind">struct</span>
+        <span class="api-entry-kind">type</span>
         <span class="api-entry-name">ShmRing</span>
       </div>
-      <pre class="api-sig" data-nocheck>pub struct ShmRing {
-  // private fields
-}</pre>
+      <pre class="api-sig" data-nocheck>type ShmRing</pre>
       <p class="api-doc">Cross-process zero-copy byte ring backed by <code>ShmArena</code> slots.</p>
     </article>
     <article class="api-entry" id="api-shm-36" data-entry-kind="method">
@@ -5089,14 +4949,12 @@ pub struct Mpmc[T] {
       <pre class="api-sig" data-nocheck>pub impl @moonsync.Closable for ShmRing</pre>
       <p class="api-doc">Trait implementation declared in this package for <code>@moonsync.Closable for ShmRing</code>.</p>
     </article>
-    <article class="api-entry" id="api-shm-45" data-entry-kind="struct">
+    <article class="api-entry" id="api-shm-45" data-entry-kind="type">
       <div class="api-entry-head">
-        <span class="api-entry-kind">struct</span>
+        <span class="api-entry-kind">type</span>
         <span class="api-entry-name">ShmSample</span>
       </div>
-      <pre class="api-sig" data-nocheck>pub struct ShmSample {
-  // private fields
-}</pre>
+      <pre class="api-sig" data-nocheck>type ShmSample</pre>
       <p class="api-doc">Immutable shared sample handle with reference-counted slot release.</p>
     </article>
     <article class="api-entry" id="api-shm-46" data-entry-kind="method">
@@ -5157,14 +5015,12 @@ pub struct Mpmc[T] {
   <p class="api-package-desc">IsolateBackend implementations, typed ActorRef mailboxes and OTP-style supervision policies.</p>
   <div class="api-kind-group" data-kind="Types and methods">
     <h3 class="api-kinds">Types and methods</h3>
-    <article class="api-entry" id="api-isolate-1" data-entry-kind="struct">
+    <article class="api-entry" id="api-isolate-1" data-entry-kind="type">
       <div class="api-entry-head">
-        <span class="api-entry-kind">struct</span>
+        <span class="api-entry-kind">type</span>
         <span class="api-entry-name">ActorRef</span>
       </div>
-      <pre class="api-sig" data-nocheck>pub struct ActorRef[Msg] {
-  // private fields
-}</pre>
+      <pre class="api-sig" data-nocheck>type ActorRef[Msg]</pre>
       <p class="api-doc">Strongly typed actor handle with bounded mailbox, <code>ask_sync</code>, and dead-letter accounting.</p>
     </article>
     <article class="api-entry" id="api-isolate-2" data-entry-kind="method">
@@ -5247,14 +5103,12 @@ pub struct Mpmc[T] {
       <pre class="api-sig" data-nocheck>pub fn[Msg] ActorRef::try_tell(Self[Msg], Msg) -&gt; Bool</pre>
       <p class="api-doc">Exported member of this package; see the signature above.</p>
     </article>
-    <article class="api-entry" id="api-isolate-12" data-entry-kind="struct">
+    <article class="api-entry" id="api-isolate-12" data-entry-kind="type">
       <div class="api-entry-head">
-        <span class="api-entry-kind">struct</span>
+        <span class="api-entry-kind">type</span>
         <span class="api-entry-name">ActorSystem</span>
       </div>
-      <pre class="api-sig" data-nocheck>pub struct ActorSystem {
-  // private fields
-}</pre>
+      <pre class="api-sig" data-nocheck>type ActorSystem</pre>
       <p class="api-doc">Actor supervision system hosting actors under a <code>SupervisionPolicy</code>.</p>
     </article>
     <article class="api-entry" id="api-isolate-13" data-entry-kind="method">
@@ -5273,14 +5127,12 @@ pub struct Mpmc[T] {
       <pre class="api-sig" data-nocheck>pub fn[Msg] ActorSystem::spawn(Self, String, capacity? : Int32, dead_letter? : (Msg) -&gt; Unit, (Msg) -&gt; Unit raise) -&gt; ActorRef[Msg]</pre>
       <p class="api-doc">Exported member of this package; see the signature above.</p>
     </article>
-    <article class="api-entry" id="api-isolate-15" data-entry-kind="struct">
+    <article class="api-entry" id="api-isolate-15" data-entry-kind="type">
       <div class="api-entry-head">
-        <span class="api-entry-kind">struct</span>
+        <span class="api-entry-kind">type</span>
         <span class="api-entry-name">IsolatePool</span>
       </div>
-      <pre class="api-sig" data-nocheck>pub struct IsolatePool {
-  // private fields
-}</pre>
+      <pre class="api-sig" data-nocheck>type IsolatePool</pre>
       <p class="api-doc">Execution pool dispatching <code>OwnedBytes</code> transfers onto a chosen <code>IsolateBackend</code>.</p>
     </article>
     <article class="api-entry" id="api-isolate-16" data-entry-kind="method">
@@ -5651,14 +5503,12 @@ pub(all) enum SupervisionAction {
   </div>
   <div class="api-kind-group" data-kind="Types and methods">
     <h3 class="api-kinds">Types and methods</h3>
-    <article class="api-entry" id="api-par-9" data-entry-kind="struct">
+    <article class="api-entry" id="api-par-9" data-entry-kind="type">
       <div class="api-entry-head">
-        <span class="api-entry-kind">struct</span>
+        <span class="api-entry-kind">type</span>
         <span class="api-entry-name">AffinityMap</span>
       </div>
-      <pre class="api-sig" data-nocheck>pub struct AffinityMap {
-  // private fields
-}</pre>
+      <pre class="api-sig" data-nocheck>type AffinityMap</pre>
       <p class="api-doc">Frame-to-frame cache-affinity partitioner (<code>TBB affinity_partitioner</code> pattern).</p>
     </article>
     <article class="api-entry" id="api-par-10" data-entry-kind="method">
@@ -5685,14 +5535,12 @@ pub(all) enum SupervisionAction {
       <pre class="api-sig" data-nocheck>pub fn AffinityMap::record(Self, Int32, Int32) -&gt; Unit</pre>
       <p class="api-doc">Exported member of this package; see the signature above.</p>
     </article>
-    <article class="api-entry" id="api-par-13" data-entry-kind="struct">
+    <article class="api-entry" id="api-par-13" data-entry-kind="type">
       <div class="api-entry-head">
-        <span class="api-entry-kind">struct</span>
+        <span class="api-entry-kind">type</span>
         <span class="api-entry-name">AsyncComputePool</span>
       </div>
-      <pre class="api-sig" data-nocheck>pub struct AsyncComputePool {
-  // private fields
-}</pre>
+      <pre class="api-sig" data-nocheck>type AsyncComputePool</pre>
       <p class="api-doc">Dedicated background async-compute pool (<code>Bevy AsyncComputeTaskPool</code> pattern).</p>
     </article>
     <article class="api-entry" id="api-par-14" data-entry-kind="method">
@@ -5719,14 +5567,12 @@ pub(all) enum SupervisionAction {
       <pre class="api-sig" data-nocheck>pub impl @moonsync.Executor for AsyncComputePool</pre>
       <p class="api-doc">Trait implementation declared in this package for <code>@moonsync.Executor for AsyncComputePool</code>.</p>
     </article>
-    <article class="api-entry" id="api-par-17" data-entry-kind="struct">
+    <article class="api-entry" id="api-par-17" data-entry-kind="type">
       <div class="api-entry-head">
-        <span class="api-entry-kind">struct</span>
+        <span class="api-entry-kind">type</span>
         <span class="api-entry-name">ComputePool</span>
       </div>
-      <pre class="api-sig" data-nocheck>pub struct ComputePool {
-  // private fields
-}</pre>
+      <pre class="api-sig" data-nocheck>type ComputePool</pre>
       <p class="api-doc">Dedicated CPU-bound compute pool (<code>Bevy ComputeTaskPool</code> pattern).</p>
     </article>
     <article class="api-entry" id="api-par-18" data-entry-kind="method">
@@ -5753,14 +5599,12 @@ pub(all) enum SupervisionAction {
       <pre class="api-sig" data-nocheck>pub impl @moonsync.Executor for ComputePool</pre>
       <p class="api-doc">Trait implementation declared in this package for <code>@moonsync.Executor for ComputePool</code>.</p>
     </article>
-    <article class="api-entry" id="api-par-21" data-entry-kind="struct">
+    <article class="api-entry" id="api-par-21" data-entry-kind="type">
       <div class="api-entry-head">
-        <span class="api-entry-kind">struct</span>
+        <span class="api-entry-kind">type</span>
         <span class="api-entry-name">IoPool</span>
       </div>
-      <pre class="api-sig" data-nocheck>pub struct IoPool {
-  // private fields
-}</pre>
+      <pre class="api-sig" data-nocheck>type IoPool</pre>
       <p class="api-doc">Dedicated I/O pool (<code>Bevy IoTaskPool</code> pattern).</p>
     </article>
     <article class="api-entry" id="api-par-22" data-entry-kind="method">
@@ -5853,14 +5697,12 @@ pub(all) enum ParSchedule {
       <pre class="api-sig" data-nocheck>pub impl Spliterator for RangeSplit</pre>
       <p class="api-doc">Trait implementation declared in this package for <code>Spliterator for RangeSplit</code>.</p>
     </article>
-    <article class="api-entry" id="api-par-32" data-entry-kind="struct">
+    <article class="api-entry" id="api-par-32" data-entry-kind="type">
       <div class="api-entry-head">
-        <span class="api-entry-kind">struct</span>
+        <span class="api-entry-kind">type</span>
         <span class="api-entry-name">TaskGraph</span>
       </div>
-      <pre class="api-sig" data-nocheck>pub struct TaskGraph {
-  // private fields
-}</pre>
+      <pre class="api-sig" data-nocheck>type TaskGraph</pre>
       <p class="api-doc">Atomic-indegree dependency task graph (<code>Taskflow</code> pattern).</p>
     </article>
     <article class="api-entry" id="api-par-33" data-entry-kind="method">

@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "moonbitstack/moonsync"
 
 import {
@@ -42,9 +42,7 @@ pub impl Show for SyncError
 pub impl @moonward.ErrorClassified for SyncError
 
 // Types and methods
-pub struct CancelToken {
-  // private fields
-}
+type CancelToken
 pub fn CancelToken::cancel(Self) -> Unit
 pub fn CancelToken::check(Self) -> Unit raise SyncError
 pub fn CancelToken::child(Self) -> Self
@@ -63,17 +61,13 @@ pub fn CarrierKind::equal(Self, Self) -> Bool
 pub fn CarrierKind::not_equal(Self, Self) -> Bool
 pub fn CarrierKind::to_repr(Self) -> @debug.Repr
 
-pub struct DropGuard {
-  // private fields
-}
+type DropGuard
 pub fn DropGuard::disarm(Self) -> Unit
 pub fn DropGuard::is_armed(Self) -> Bool
 pub fn DropGuard::new(() -> Unit) -> Self
 pub impl Closable for DropGuard
 
-pub struct Event[T] {
-  // private fields
-}
+type Event[T]
 pub fn[T] Event::always(T) -> Self[T]
 pub fn[T] Event::from_poll(try_poll~ : () -> T?, subscribe~ : ((T) -> Unit) -> Unit, nack? : () -> Unit) -> Self[T]
 pub fn[T, U] Event::map(Self[T], (T) -> U) -> Self[U]
@@ -85,30 +79,22 @@ pub fn[T] Event::with_nack(Self[T], () -> Unit) -> Self[T]
 pub impl[T] BitOr for Event[T]
 pub impl[T] BitXOr for Event[T]
 
-pub struct EventSource[T] {
-  // private fields
-}
+type EventSource[T]
 pub fn[T] EventSource::new(to_event~ : () -> Event[T]) -> Self[T]
 pub fn[T] EventSource::to_event(Self[T]) -> Event[T]
 
-pub struct Loan[T] {
-  // private fields
-}
+type Loan[T]
 pub fn[T] Loan::is_published(Self[T]) -> Bool
 pub fn[T] Loan::new(T) -> Self[T]
 pub fn[T] Loan::publish(Self[T]) -> Sample[T] raise SyncError
 pub fn[T] Loan::write(Self[T], T) -> Unit raise SyncError
 
-pub struct LocalKey[T] {
-  // private fields
-}
+type LocalKey[T]
 pub fn[T] LocalKey::get(Self[T]) -> T
 pub fn[T] LocalKey::new(default~ : T) -> Self[T]
 pub fn[T, R] LocalKey::with_val(Self[T], T, () -> R raise) -> R raise
 
-pub struct MonotonicClock {
-  // private fields
-}
+type MonotonicClock
 pub fn MonotonicClock::new(start_ns? : Int64) -> Self
 pub impl Clock for MonotonicClock
 
@@ -122,17 +108,13 @@ pub fn[T : Eq] Outcome::equal(Self[T], Self[T]) -> Bool
 pub fn[T : Eq] Outcome::not_equal(Self[T], Self[T]) -> Bool
 pub fn[T : @debug.Debug] Outcome::to_repr(Self[T]) -> @debug.Repr
 
-pub struct OwnedBytes {
-  // private fields
-}
+type OwnedBytes
 pub fn OwnedBytes::is_consumed(Self) -> Bool
 pub fn OwnedBytes::new(Bytes) -> Self
 pub fn OwnedBytes::take(Self) -> Bytes raise SyncError
 pub impl Transfer for OwnedBytes
 
-pub struct Sample[T] {
-  // private fields
-}
+type Sample[T]
 pub fn[T] Sample::read(Self[T]) -> T
 
 pub struct Scope {
@@ -153,33 +135,25 @@ pub async fn[T] Scope::race(Self, async () -> T, async () -> T) -> T raise SyncE
 pub fn[C : Clock, Out, T] Scope::retry(Self, schedule~ : @moonward.Schedule[SyncError, Out], clock~ : C, () -> T raise SyncError) -> T raise SyncError
 pub fn[In, Out] Scope::thread(Self, In, (In) -> Out raise SyncError) -> Task[Out]
 
-pub struct SimClock {
-  // private fields
-}
+type SimClock
 pub fn SimClock::advance_ns(Self, Int64) -> Unit
 pub fn SimClock::new(start_ns? : Int64) -> Self
 pub fn SimClock::set_ns(Self, Int64) -> Unit
 pub impl Clock for SimClock
 
-pub struct Sink[T] {
-  // private fields
-}
+type Sink[T]
 pub fn[T] Sink::close(Self[T]) -> Unit
 pub fn[T] Sink::new(try_send~ : (T) -> Bool, send_sync~ : (T) -> Unit raise SyncError, close~ : () -> Unit) -> Self[T]
 pub fn[T] Sink::send_sync(Self[T], T) -> Unit raise SyncError
 pub fn[T] Sink::try_send(Self[T], T) -> Bool
 
-pub struct Source[T] {
-  // private fields
-}
+type Source[T]
 pub fn[T] Source::is_closed(Self[T]) -> Bool
 pub fn[T] Source::new(try_recv~ : () -> T?, recv_sync~ : () -> T raise SyncError, is_closed~ : () -> Bool) -> Self[T]
 pub fn[T] Source::recv_sync(Self[T]) -> T raise SyncError
 pub fn[T] Source::try_recv(Self[T]) -> T?
 
-pub struct Task[T] {
-  // private fields
-}
+type Task[T]
 pub fn[T] Task::cancel(Self[T]) -> Unit
 pub fn[T] Task::carrier(Self[T]) -> CarrierKind
 pub fn[T] Task::complete(Self[T], Outcome[T]) -> Unit

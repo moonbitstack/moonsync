@@ -12,13 +12,13 @@ priv struct PipeState {
 }
 
 ///|
-pub struct PipeWriter {
-  priv state : PipeState
+struct PipeWriter {
+  state : PipeState
 }
 
 ///|
-pub struct PipeReader {
-  priv state : PipeState
+struct PipeReader {
+  state : PipeState
 }
 
 ///|

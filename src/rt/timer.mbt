@@ -11,10 +11,10 @@ priv struct TimerEntry {
 
 ///|
 /// Deterministic timer wheel keyed by monotonic nanosecond deadlines.
-pub struct TimerWheel {
-  priv entries : Array[TimerEntry]
-  priv mut next_id : Int64
-  priv mut now_ns : Int64
+struct TimerWheel {
+  entries : Array[TimerEntry]
+  mut next_id : Int64
+  mut now_ns : Int64
 }
 
 ///|

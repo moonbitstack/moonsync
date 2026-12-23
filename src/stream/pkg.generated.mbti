@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "moonbitstack/moonsync/stream"
 
 import {
@@ -25,9 +25,7 @@ pub struct DropOldestPolicy {
 pub fn DropOldestPolicy::new(capacity? : Int32) -> Self
 pub impl BackpressurePolicy for DropOldestPolicy
 
-pub struct Stream[T] {
-  // private fields
-}
+type Stream[T]
 pub fn[T] Stream::batch_within(Self[T], Int32, Int64, &@moonsync.Clock) -> Self[Array[T]]
 pub fn[T, U] Stream::buffer_unordered(Self[T], concurrency~ : Int32, (T) -> U) -> Self[U]
 pub fn[T] Stream::collect(Self[T]) -> Array[T]

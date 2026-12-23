@@ -3,9 +3,9 @@
 
 ///|
 /// Optimistic sequence lock (odd version = write in progress, even = stable).
-pub struct SeqLock[T] {
-  priv mut value : T
-  priv seq : @atomic.AtomicInt64
+struct SeqLock[T] {
+  mut value : T
+  seq : @atomic.AtomicInt64
 }
 
 ///|
@@ -45,12 +45,12 @@ pub fn[T] SeqLock::read_consistent(self : SeqLock[T]) -> T {
 
 ///|
 /// Wait-free 3-slot triple buffer for decoupled producer/render snapshot handoff.
-pub struct TripleBuffer[T] {
-  priv slots : Array[T]
-  priv mut back : Int32
-  priv mut middle : Int32
-  priv mut front : Int32
-  priv dirty : @atomic.AtomicBool
+struct TripleBuffer[T] {
+  slots : Array[T]
+  mut back : Int32
+  mut middle : Int32
+  mut front : Int32
+  dirty : @atomic.AtomicBool
 }
 
 ///|
@@ -90,9 +90,9 @@ pub fn[T] TripleBuffer::read(self : TripleBuffer[T]) -> T {
 
 ///|
 /// Read-Copy-Update cell with generation tracking.
-pub struct RcuCell[T] {
-  priv mut value : T
-  priv gen : @atomic.AtomicInt64
+struct RcuCell[T] {
+  mut value : T
+  gen : @atomic.AtomicInt64
 }
 
 ///|

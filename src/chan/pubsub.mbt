@@ -9,14 +9,14 @@ priv struct OneshotState[T] {
 }
 
 ///|
-pub struct OneshotTx[T] {
-  priv state : OneshotState[T]
-  priv mut sent : Bool
+struct OneshotTx[T] {
+  state : OneshotState[T]
+  mut sent : Bool
 }
 
 ///|
-pub struct OneshotRx[T] {
-  priv state : OneshotState[T]
+struct OneshotRx[T] {
+  state : OneshotState[T]
 }
 
 ///|
@@ -72,15 +72,15 @@ pub fn[T] OneshotRx::to_event(self : OneshotRx[T]) -> @sync.Event[T] {
 
 ///|
 /// Latest-value broadcast state (`Watch`), where subscribers track version bumps.
-pub struct Watch[T] {
-  priv mut value : T
-  priv mut ver : Int64
+struct Watch[T] {
+  mut value : T
+  mut ver : Int64
 }
 
 ///|
-pub struct WatchRx[T] {
-  priv src : Watch[T]
-  priv mut seen_ver : Int64
+struct WatchRx[T] {
+  src : Watch[T]
+  mut seen_ver : Int64
 }
 
 ///|
@@ -131,18 +131,18 @@ pub fn[T] WatchRx::changed(self : WatchRx[T]) -> T? {
 
 ///|
 /// Multi-subscriber bounded broadcast bus with configurable `replay` history.
-pub struct Broadcast[T] {
-  priv items : Array[(Int64, T)]
-  priv cap : Int32
-  priv replay : Int32
-  priv mut next_seq : Int64
-  priv mut closed : Bool
+struct Broadcast[T] {
+  items : Array[(Int64, T)]
+  cap : Int32
+  replay : Int32
+  mut next_seq : Int64
+  mut closed : Bool
 }
 
 ///|
-pub struct BroadcastRx[T] {
-  priv bus : Broadcast[T]
-  priv mut cursor : Int64
+struct BroadcastRx[T] {
+  bus : Broadcast[T]
+  mut cursor : Int64
 }
 
 ///|

@@ -49,9 +49,9 @@ fn dispatch_fiber_body(id : Int32) -> Unit {
 /// OS-stackful fiber backed by Win32 Fibers (`_WIN32`) or `mmap` red-zone +
 /// `ucontext` (POSIX). Supports asymmetric `resume`/`yield_now` and symmetric
 /// `transfer_to` across arbitrary non-async call stacks.
-pub struct StackfulFiber {
-  priv id : Int32
-  priv mut handle : Int64
+struct StackfulFiber {
+  id : Int32
+  mut handle : Int64
 }
 
 ///|

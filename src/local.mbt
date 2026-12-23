@@ -3,9 +3,9 @@
 
 ///|
 /// Lexically-scoped immutable context variable (OCaml `Eio` / Kotlin `CoroutineContext` style).
-pub struct LocalKey[T] {
-  priv default_val : T
-  priv stack : Array[T]
+struct LocalKey[T] {
+  default_val : T
+  stack : Array[T]
 }
 
 ///|

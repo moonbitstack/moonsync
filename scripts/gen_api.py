@@ -52,7 +52,7 @@ FN_RE = re.compile(
     r"^pub(?:\([^)]*\))?\s+(?:async\s+)?fn(?:\[[^\]]*\])?\s+([A-Za-z_]\w*(?:::[A-Za-z_]\w*)?)"
 )
 TYPE_RE = re.compile(
-    r"^pub(?:\([^)]*\))?\s+(struct|enum|suberror|trait)\s+([A-Za-z_]\w*)"
+    r"^(?:pub(?:\([^)]*\))?\s+)?(struct|enum|suberror|trait|type)\s+([A-Za-z_]\w*)"
 )
 IMPL_RE = re.compile(r"^pub\s+impl\b(.*)$")
 DECL_RE = re.compile(
@@ -141,7 +141,7 @@ def parse_mbti(folder: str) -> list[dict]:
             attrs.append(line)
             i += 1
             continue
-        if not line or not line.startswith("pub"):
+        if not line or not (line.startswith("pub") or line.startswith("type ") or line.startswith("struct ")):
             attrs = []
             i += 1
             continue
@@ -159,7 +159,7 @@ def parse_mbti(folder: str) -> list[dict]:
         else:
             sig_lines.append(line)
             i += 1
-        first = next((s for s in sig_lines if s.startswith("pub")), line)
+        first = next((s for s in sig_lines if s.startswith("pub") or s.startswith("type ") or s.startswith("struct ")), line)
         kind, name = classify(first)
         entries.append({
             "section": section,

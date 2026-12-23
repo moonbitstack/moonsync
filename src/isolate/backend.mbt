@@ -171,8 +171,8 @@ pub impl IsolateBackend for NativeJobBackend with fn worker_count(self) {
 
 ///|
 /// Execution pool dispatching `OwnedBytes` transfers onto a chosen `IsolateBackend`.
-pub struct IsolatePool {
-  priv backend : &IsolateBackend
+struct IsolatePool {
+  backend : &IsolateBackend
 }
 
 ///|

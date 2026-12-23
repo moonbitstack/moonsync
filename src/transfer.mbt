@@ -62,8 +62,8 @@ pub impl Transfer for Double with fn encode_bytes(self) {
 
 ///|
 /// Single-owner move-only byte buffer (`take()` invalidates the source handle).
-pub struct OwnedBytes {
-  priv mut data : Bytes?
+struct OwnedBytes {
+  mut data : Bytes?
 }
 
 ///|
@@ -105,8 +105,8 @@ pub impl Transfer for OwnedBytes with fn encode_bytes(self) {
 
 ///|
 /// Immutable zero-copy published sample (`iceoryx2` model).
-pub struct Sample[T] {
-  priv value : T
+struct Sample[T] {
+  value : T
 }
 
 ///|
@@ -116,9 +116,9 @@ pub fn[T] Sample::read(self : Sample[T]) -> T {
 
 ///|
 /// Exclusive mutable loan handle: writing after `publish()` raises `SyncError::Closed`.
-pub struct Loan[T] {
-  priv mut value : T
-  priv mut published : Bool
+struct Loan[T] {
+  mut value : T
+  mut published : Bool
 }
 
 ///|

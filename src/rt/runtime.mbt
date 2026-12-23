@@ -3,10 +3,10 @@
 
 ///|
 /// Intrusive-freelist slab allocator returning dense integer slot handles.
-pub struct Slab[T] {
-  priv items : Array[T?]
-  priv free_head : Array[Int32]
-  priv mut count : Int32
+struct Slab[T] {
+  items : Array[T?]
+  free_head : Array[Int32]
+  mut count : Int32
 }
 
 ///|
@@ -61,15 +61,15 @@ pub fn[T] Slab::free(self : Slab[T], idx : Int32) -> T? {
 ///|
 /// Cooperative single-shard scheduler with Go-style `runnext` 1-slot LIFO fast
 /// path, 61-step anti-starvation fairness, and Tokio-style coop budget.
-pub struct Runtime {
-  priv mut runnext : (() -> Unit)?
-  priv queue : Array[() -> Unit]
-  priv mut head : Int32
-  priv mut ticks : Int64
-  priv coop_budget : Int32
-  priv mut completed : Int64
-  priv mut hook : &@sync.TraceHook?
-  priv mut next_task_id : Int32
+struct Runtime {
+  mut runnext : (() -> Unit)?
+  queue : Array[() -> Unit]
+  mut head : Int32
+  mut ticks : Int64
+  coop_budget : Int32
+  mut completed : Int64
+  mut hook : &@sync.TraceHook?
+  mut next_task_id : Int32
 }
 
 ///|

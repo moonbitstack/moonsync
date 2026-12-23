@@ -11,8 +11,8 @@ pub(open) trait Clock {
 
 ///|
 /// Portable monotonic logical/stepped clock usable across all 4 targets.
-pub struct MonotonicClock {
-  priv mut ticks_ns : Int64
+struct MonotonicClock {
+  mut ticks_ns : Int64
 }
 
 ///|
@@ -36,8 +36,8 @@ pub impl Clock for MonotonicClock with fn sleep_sync(self, delta_ns) {
 ///|
 /// Deterministic virtual clock for `SimDriver` and unit tests (e.g., running
 /// 24-hour timeouts in < 1 ms).
-pub struct SimClock {
-  priv mut cur_ns : Int64
+struct SimClock {
+  mut cur_ns : Int64
 }
 
 ///|

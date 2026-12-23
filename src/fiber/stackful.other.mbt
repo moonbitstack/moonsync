@@ -3,9 +3,9 @@
 
 ///|
 /// Non-native target stub for `StackfulFiber` (run-to-completion fallback).
-pub struct StackfulFiber {
-  priv body : () -> Unit
-  priv mut done : Bool
+struct StackfulFiber {
+  body : () -> Unit
+  mut done : Bool
 }
 
 ///|

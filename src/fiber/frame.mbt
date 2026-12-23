@@ -60,10 +60,10 @@ pub impl StackAllocator for DefaultStackAllocator with fn page_size(self) {
 
 ///|
 /// Yield handle for 4-target asymmetric cooperative fibers (`CoroFiber`).
-pub struct FiberYielder[T] {
-  priv mut resume_cb : ((Unit) -> Unit)?
-  priv mut next_val : T?
-  priv mut finished : Bool
+struct FiberYielder[T] {
+  mut resume_cb : ((Unit) -> Unit)?
+  mut next_val : T?
+  mut finished : Bool
 }
 
 ///|
@@ -78,10 +78,10 @@ pub async fn[T] FiberYielder::yield_(
 ///|
 /// 4-target stackless cooperative fiber (`CoroFiber`) supporting asymmetric
 /// `resume`/`yield_`.
-pub struct CoroFiber[T] {
-  priv state : FiberYielder[T]
-  priv body : async (FiberYielder[T]) -> Unit
-  priv mut started : Bool
+struct CoroFiber[T] {
+  state : FiberYielder[T]
+  body : async (FiberYielder[T]) -> Unit
+  mut started : Bool
 }
 
 ///|
@@ -145,15 +145,15 @@ priv struct SymEntry {
 }
 
 ///|
-pub struct FiberGroup {
-  priv entries : Map[String, SymEntry]
-  priv mut current_id : String?
-  priv mut next_target : String?
+struct FiberGroup {
+  entries : Map[String, SymEntry]
+  mut current_id : String?
+  mut next_target : String?
 }
 
 ///|
-pub struct SymCtx {
-  priv group : FiberGroup
+struct SymCtx {
+  group : FiberGroup
 }
 
 ///|
@@ -238,8 +238,8 @@ pub fn FiberGroup::run(self : FiberGroup, start_id : String) -> Unit {
 ///|
 /// Frame-engine signal (`Godot` / `Unity` style) with persistent and one-shot
 /// listeners.
-pub struct Signal[T] {
-  priv listeners : Array[(Bool, (T) -> Unit)]
+struct Signal[T] {
+  listeners : Array[(Bool, (T) -> Unit)]
 }
 
 ///|

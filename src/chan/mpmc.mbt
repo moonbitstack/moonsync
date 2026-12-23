@@ -3,14 +3,14 @@
 
 ///|
 /// Bounded / rendezvous / byte-weighted multi-producer multi-consumer channel.
-pub struct Mpmc[T] {
-  priv queue : Array[(T, Int32)]
-  priv cap : Int32
-  priv max_bytes : Int32
-  priv mut cur_bytes : Int32
-  priv size_of : (T) -> Int32
-  priv mut closed : Bool
-  priv mut rendezvous_slot : T?
+struct Mpmc[T] {
+  queue : Array[(T, Int32)]
+  cap : Int32
+  max_bytes : Int32
+  mut cur_bytes : Int32
+  size_of : (T) -> Int32
+  mut closed : Bool
+  mut rendezvous_slot : T?
 }
 
 ///|

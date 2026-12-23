@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "moonbitstack/moonsync/fiber"
 
 import {
@@ -11,9 +11,7 @@ pub fn is_native_stackful() -> Bool
 // Errors
 
 // Types and methods
-pub struct CoroFiber[T] {
-  // private fields
-}
+type CoroFiber[T]
 pub fn[T] CoroFiber::is_done(Self[T]) -> Bool
 pub fn[T] CoroFiber::new(async (FiberYielder[T]) -> Unit) -> Self[T]
 pub fn[T] CoroFiber::resume_(Self[T]) -> T?
@@ -24,16 +22,12 @@ pub struct DefaultStackAllocator {
 pub fn DefaultStackAllocator::new(page_bytes? : Int32) -> Self
 pub impl StackAllocator for DefaultStackAllocator
 
-pub struct FiberGroup {
-  // private fields
-}
+type FiberGroup
 pub fn FiberGroup::new() -> Self
 pub fn FiberGroup::run(Self, String) -> Unit
 pub fn FiberGroup::spawn(Self, String, async (SymCtx) -> Unit) -> Unit
 
-pub struct FiberYielder[T] {
-  // private fields
-}
+type FiberYielder[T]
 pub async fn[T] FiberYielder::yield_(Self[T], T) -> Unit noraise + nocancel
 
 pub struct FrameScheduler {
@@ -49,9 +43,7 @@ pub fn FrameScheduler::step_frame(Self, Int64) -> Int32
 pub fn FrameScheduler::wait_frames(Self, Int32, () -> Unit) -> Unit
 pub fn FrameScheduler::wait_seconds(Self, Double, () -> Unit) -> Unit
 
-pub struct Signal[T] {
-  // private fields
-}
+type Signal[T]
 pub fn[T] Signal::clear(Self[T]) -> Unit
 pub fn[T] Signal::connect(Self[T], (T) -> Unit) -> Unit
 pub fn[T] Signal::connect_once(Self[T], (T) -> Unit) -> Unit
@@ -59,9 +51,7 @@ pub fn[T] Signal::emit(Self[T], T) -> Unit
 pub fn[T] Signal::listener_count(Self[T]) -> Int32
 pub fn[T] Signal::new() -> Self[T]
 
-pub struct StackfulFiber {
-  // private fields
-}
+type StackfulFiber
 pub fn StackfulFiber::destroy(Self) -> Unit
 pub fn StackfulFiber::is_done(Self) -> Bool
 pub fn StackfulFiber::resume_(Self) -> Bool
@@ -69,9 +59,7 @@ pub fn StackfulFiber::spawn(() -> Unit, stack_bytes? : Int32) -> Self
 pub fn StackfulFiber::transfer_to(Self) -> Unit
 pub fn StackfulFiber::yield_now() -> Unit
 
-pub struct SymCtx {
-  // private fields
-}
+type SymCtx
 pub async fn SymCtx::transfer_to(Self, String) -> Unit noraise + nocancel
 
 // Type aliases

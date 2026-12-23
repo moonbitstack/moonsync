@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "moonbitstack/moonsync/chan"
 
 import {
@@ -15,24 +15,18 @@ pub fn[T] oneshot() -> (OneshotTx[T], OneshotRx[T])
 // Errors
 
 // Types and methods
-pub struct Broadcast[T] {
-  // private fields
-}
+type Broadcast[T]
 pub fn[T] Broadcast::close(Self[T]) -> Unit
 pub fn[T] Broadcast::new(Int32, replay? : Int32) -> Self[T]
 pub fn[T] Broadcast::send(Self[T], T) -> Int64
 pub fn[T] Broadcast::subscribe(Self[T]) -> BroadcastRx[T]
 
-pub struct BroadcastRx[T] {
-  // private fields
-}
+type BroadcastRx[T]
 pub fn[T] BroadcastRx::lagged(Self[T]) -> Int64
 pub fn[T] BroadcastRx::try_recv(Self[T]) -> T?
 
 #alias(Mpsc)
-pub struct Mpmc[T] {
-  // private fields
-}
+type Mpmc[T]
 pub fn[T] Mpmc::as_sink(Self[T]) -> @moonsync.Sink[T]
 pub fn[T] Mpmc::as_source(Self[T]) -> @moonsync.Source[T]
 pub fn[T] Mpmc::bounded_bytes(Int32, (T) -> Int32) -> Self[T]
@@ -49,38 +43,28 @@ pub fn[T] Mpmc::send_sync(Self[T], T) -> Unit raise @moonsync.SyncError
 pub fn[T] Mpmc::try_recv(Self[T]) -> T?
 pub fn[T] Mpmc::try_send(Self[T], T) -> Bool
 
-pub struct OneshotRx[T] {
-  // private fields
-}
+type OneshotRx[T]
 pub fn[T] OneshotRx::recv_sync(Self[T]) -> T raise @moonsync.SyncError
 pub fn[T] OneshotRx::to_event(Self[T]) -> @moonsync.Event[T]
 pub fn[T] OneshotRx::try_recv(Self[T]) -> T?
 
-pub struct OneshotTx[T] {
-  // private fields
-}
+type OneshotTx[T]
 pub fn[T] OneshotTx::close(Self[T]) -> Unit
 pub fn[T] OneshotTx::send(Self[T], T) -> Bool
 
-pub struct PipeReader {
-  // private fields
-}
+type PipeReader
 pub fn PipeReader::advance_to(Self, consumed~ : Int32, examined~ : Int32) -> Unit
 pub fn PipeReader::buffered_len(Self) -> Int32
 pub fn PipeReader::examined_len(Self) -> Int32
 pub fn PipeReader::is_closed(Self) -> Bool
 pub fn PipeReader::read_bytes(Self) -> Bytes raise @moonsync.SyncError
 
-pub struct PipeWriter {
-  // private fields
-}
+type PipeWriter
 pub fn PipeWriter::close(Self) -> Unit
 pub fn PipeWriter::write_bytes(Self, BytesView) -> Int32 raise @moonsync.SyncError
 pub impl @moonsync.Closable for PipeWriter
 
-pub struct Spsc[T] {
-  // private fields
-}
+type Spsc[T]
 pub fn[T] Spsc::as_sink(Self[T]) -> @moonsync.Sink[T]
 pub fn[T] Spsc::as_source(Self[T]) -> @moonsync.Source[T]
 pub fn[T] Spsc::capacity(Self[T]) -> Int32
@@ -95,18 +79,14 @@ pub fn[T] Spsc::send_sync(Self[T], T) -> Unit raise @moonsync.SyncError
 pub fn[T] Spsc::try_recv(Self[T]) -> T?
 pub fn[T] Spsc::try_send(Self[T], T) -> Bool
 
-pub struct Watch[T] {
-  // private fields
-}
+type Watch[T]
 pub fn[T] Watch::borrow(Self[T]) -> T
 pub fn[T] Watch::new(T) -> Self[T]
 pub fn[T] Watch::send(Self[T], T) -> Unit
 pub fn[T] Watch::subscribe(Self[T]) -> WatchRx[T]
 pub fn[T] Watch::version(Self[T]) -> Int64
 
-pub struct WatchRx[T] {
-  // private fields
-}
+type WatchRx[T]
 pub fn[T] WatchRx::borrow(Self[T]) -> T
 pub fn[T] WatchRx::changed(Self[T]) -> T?
 pub fn[T] WatchRx::has_changed(Self[T]) -> Bool

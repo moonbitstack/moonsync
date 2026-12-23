@@ -4,8 +4,8 @@
 ///|
 /// Lazy push-driven stream with early-stop backpressure and zero-allocation
 /// `@moonstl/spec.Transducer` composition.
-pub struct Stream[T] {
-  priv drive : ((T) -> Bool) -> Unit
+struct Stream[T] {
+  drive : ((T) -> Bool) -> Unit
 }
 
 ///|

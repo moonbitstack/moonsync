@@ -67,8 +67,8 @@ pub fn[T] CachePadded::set(self : CachePadded[T], v : T) -> Unit {
 
 ///|
 /// Atomic boolean.
-pub struct AtomicBool {
-  priv mut val : Bool
+struct AtomicBool {
+  mut val : Bool
 }
 
 ///|
@@ -124,8 +124,8 @@ pub fn AtomicBool::compare_exchange(
 
 ///|
 /// Atomic 32-bit signed integer.
-pub struct AtomicInt {
-  priv mut val : Int32
+struct AtomicInt {
+  mut val : Int32
 }
 
 ///|
@@ -193,8 +193,8 @@ pub fn AtomicInt::compare_exchange(
 
 ///|
 /// Atomic 64-bit signed integer.
-pub struct AtomicInt64 {
-  priv mut val : Int64
+struct AtomicInt64 {
+  mut val : Int64
 }
 
 ///|
@@ -250,8 +250,8 @@ pub fn AtomicInt64::compare_exchange(
 
 ///|
 /// Atomic 64-bit unsigned integer.
-pub struct AtomicUInt64 {
-  priv mut val : UInt64
+struct AtomicUInt64 {
+  mut val : UInt64
 }
 
 ///|
@@ -323,8 +323,8 @@ pub extend TaggedPtr with Eq::{equal, not_equal}
 pub extend TaggedPtr with Debug::{to_repr}
 
 ///|
-pub struct AtomicTaggedPtr {
-  priv state : AtomicUInt64
+struct AtomicTaggedPtr {
+  state : AtomicUInt64
 }
 
 ///|

@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "moonbitstack/moonsync/isolate"
 
 import {
@@ -12,9 +12,7 @@ import {
 // Errors
 
 // Types and methods
-pub struct ActorRef[Msg] {
-  // private fields
-}
+type ActorRef[Msg]
 pub fn[Msg, Res] ActorRef::ask_sync(Self[Msg], (@chan.OneshotTx[Res]) -> Msg) -> Res raise @moonsync.SyncError
 pub fn[Msg] ActorRef::dead_letter_count(Self[Msg]) -> Int32
 pub fn[Msg] ActorRef::drain(Self[Msg]) -> Int32
@@ -26,15 +24,11 @@ pub fn[Msg] ActorRef::stop(Self[Msg]) -> Unit
 pub fn[Msg] ActorRef::tell_sync(Self[Msg], Msg) -> Unit raise @moonsync.SyncError
 pub fn[Msg] ActorRef::try_tell(Self[Msg], Msg) -> Bool
 
-pub struct ActorSystem {
-  // private fields
-}
+type ActorSystem
 pub fn ActorSystem::new(policy? : &SupervisionPolicy) -> Self
 pub fn[Msg] ActorSystem::spawn(Self, String, capacity? : Int32, dead_letter? : (Msg) -> Unit, (Msg) -> Unit raise) -> ActorRef[Msg]
 
-pub struct IsolatePool {
-  // private fields
-}
+type IsolatePool
 pub fn IsolatePool::backend_name(Self) -> String
 pub fn IsolatePool::new(&IsolateBackend) -> Self
 pub fn IsolatePool::submit_owned(Self, @moonsync.OwnedBytes, (BytesView) -> Bytes) -> @moonsync.Task[@moonsync.OwnedBytes]

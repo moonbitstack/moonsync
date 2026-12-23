@@ -3,9 +3,9 @@
 
 ///|
 /// ABA-versioned lock-free Treiber LIFO stack.
-pub struct TreiberStack[T] {
-  priv items : Array[T]
-  priv version : @atomic.AtomicUInt64
+struct TreiberStack[T] {
+  items : Array[T]
+  version : @atomic.AtomicUInt64
 }
 
 ///|
@@ -55,11 +55,11 @@ pub fn[T] TreiberStack::peek(self : TreiberStack[T]) -> T? {
 ///|
 /// Chase-Lev work-stealing deque: owner pushes/pops LIFO at bottom; thieves
 /// steal FIFO from top.
-pub struct WorkStealingDeque[T] {
-  priv mut buf : Array[T?]
-  priv mut mask : Int32
-  priv top : @atomic.AtomicInt64
-  priv bottom : @atomic.AtomicInt64
+struct WorkStealingDeque[T] {
+  mut buf : Array[T?]
+  mut mask : Int32
+  top : @atomic.AtomicInt64
+  bottom : @atomic.AtomicInt64
 }
 
 ///|

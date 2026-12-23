@@ -98,18 +98,18 @@ pub impl WaitPolicy for AsyncSuspend with fn max_spins(_self) {
 
 ///|
 /// Mutual exclusion lock protecting a value `T` with pluggable `WaitPolicy`.
-pub struct Mutex[T] {
-  priv mut value : T
-  priv locked : @atomic.AtomicBool
-  priv poisoned : @atomic.AtomicBool
-  priv policy : &WaitPolicy
+struct Mutex[T] {
+  mut value : T
+  locked : @atomic.AtomicBool
+  poisoned : @atomic.AtomicBool
+  policy : &WaitPolicy
 }
 
 ///|
 /// RAII-style guard returned by `Mutex::lock_sync` / `Mutex::try_lock`.
-pub struct MutexGuard[T] {
-  priv mutex : Mutex[T]
-  priv mut released : Bool
+struct MutexGuard[T] {
+  mutex : Mutex[T]
+  mut released : Bool
 }
 
 ///|
@@ -213,22 +213,22 @@ pub fn[T, R] Mutex::with_lock_mut(
 
 ///|
 /// Multiple-reader / single-writer lock.
-pub struct RwLock[T] {
-  priv mut value : T
+struct RwLock[T] {
+  mut value : T
   // >= 0: active readers, -1: write locked
-  priv state : @atomic.AtomicInt
+  state : @atomic.AtomicInt
 }
 
 ///|
-pub struct ReadGuard[T] {
-  priv rw : RwLock[T]
-  priv mut released : Bool
+struct ReadGuard[T] {
+  rw : RwLock[T]
+  mut released : Bool
 }
 
 ///|
-pub struct WriteGuard[T] {
-  priv rw : RwLock[T]
-  priv mut released : Bool
+struct WriteGuard[T] {
+  rw : RwLock[T]
+  mut released : Bool
 }
 
 ///|

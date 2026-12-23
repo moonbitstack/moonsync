@@ -10,8 +10,8 @@ priv struct DagNode {
 
 ///|
 /// Atomic-indegree dependency task graph (`Taskflow` pattern).
-pub struct TaskGraph {
-  priv nodes : Array[DagNode]
+struct TaskGraph {
+  nodes : Array[DagNode]
 }
 
 ///|
@@ -105,9 +105,9 @@ pub fn TaskGraph::execute(
 
 ///|
 /// Dedicated CPU-bound compute pool (`Bevy ComputeTaskPool` pattern).
-pub struct ComputePool {
-  priv rt : @rt.Runtime
-  priv workers : Int32
+struct ComputePool {
+  rt : @rt.Runtime
+  workers : Int32
 }
 
 ///|
@@ -132,9 +132,9 @@ pub impl @sync.Executor for ComputePool with fn concurrency(self) {
 
 ///|
 /// Dedicated I/O pool (`Bevy IoTaskPool` pattern).
-pub struct IoPool {
-  priv rt : @rt.Runtime
-  priv workers : Int32
+struct IoPool {
+  rt : @rt.Runtime
+  workers : Int32
 }
 
 ///|
@@ -159,9 +159,9 @@ pub impl @sync.Executor for IoPool with fn concurrency(self) {
 
 ///|
 /// Dedicated background async-compute pool (`Bevy AsyncComputeTaskPool` pattern).
-pub struct AsyncComputePool {
-  priv rt : @rt.Runtime
-  priv workers : Int32
+struct AsyncComputePool {
+  rt : @rt.Runtime
+  workers : Int32
 }
 
 ///|

@@ -20,12 +20,12 @@ let tvar_id_gen : TxIdGen = { next_id: 1L, }
 
 ///|
 /// Transactional memory variable versioned for optimistic TL2 validation.
-pub struct TVar[T] {
-  priv id : Int64
-  priv mut val : T
-  priv mut ver : Int64
-  priv mut staged_tx : Int64
-  priv mut staged_val : T?
+struct TVar[T] {
+  id : Int64
+  mut val : T
+  mut ver : Int64
+  mut staged_tx : Int64
+  mut staged_val : T?
 }
 
 ///|
@@ -47,11 +47,11 @@ pub fn[T] TVar::version(self : TVar[T]) -> Int64 {
 
 ///|
 /// Active Software Transactional Memory (STM) transaction context.
-pub struct Tx {
-  priv id : Int64
-  priv validators : Array[() -> Bool]
-  priv commits : Array[() -> Unit]
-  priv rollbacks : Array[() -> Unit]
+struct Tx {
+  id : Int64
+  validators : Array[() -> Bool]
+  commits : Array[() -> Unit]
+  rollbacks : Array[() -> Unit]
 }
 
 ///|

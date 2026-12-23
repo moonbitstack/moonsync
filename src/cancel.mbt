@@ -9,10 +9,10 @@ async fn[X] capture_cancel(
 
 ///|
 /// Hierarchical cancellation token (cancelling a parent cancels all children).
-pub struct CancelToken {
-  priv mut cancelled : Bool
-  priv children : Array[CancelToken]
-  priv callbacks : Array[() -> Unit]
+struct CancelToken {
+  mut cancelled : Bool
+  children : Array[CancelToken]
+  callbacks : Array[() -> Unit]
 }
 
 ///|

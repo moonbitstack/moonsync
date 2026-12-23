@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "moonbitstack/moonsync/rt"
 
 import {
@@ -39,9 +39,7 @@ pub fn ProactorDriver::submit_completion(Self, Int64, Int32, (Int64, Int32) -> U
 pub fn ProactorDriver::was_woken(Self) -> Bool
 pub impl @moonsync.Driver for ProactorDriver
 
-pub struct Runtime {
-  // private fields
-}
+type Runtime
 pub fn Runtime::completed_count(Self) -> Int64
 pub fn Runtime::new(coop_budget? : Int32) -> Self
 pub fn Runtime::pending_count(Self) -> Int32
@@ -62,18 +60,14 @@ pub fn SimDriver::new(start_ns? : Int64) -> Self
 pub fn SimDriver::run_all_virtual(Self) -> Int32
 pub impl @moonsync.Driver for SimDriver
 
-pub struct Slab[T] {
-  // private fields
-}
+type Slab[T]
 pub fn[T] Slab::alloc(Self[T], T) -> Int32
 pub fn[T] Slab::free(Self[T], Int32) -> T?
 pub fn[T] Slab::get(Self[T], Int32) -> T?
 pub fn[T] Slab::len(Self[T]) -> Int32
 pub fn[T] Slab::new(capacity? : Int32) -> Self[T]
 
-pub struct TimerWheel {
-  // private fields
-}
+type TimerWheel
 pub fn TimerWheel::advance_to(Self, Int64) -> Int32
 pub fn TimerWheel::cancel(Self, Int64) -> Bool
 pub fn TimerWheel::new(now_ns? : Int64) -> Self
@@ -83,9 +77,7 @@ pub fn TimerWheel::pending_count(Self) -> Int32
 pub fn TimerWheel::schedule_after(Self, Int64, () -> Unit) -> Int64
 pub fn[Out] TimerWheel::schedule_with_backoff(Self, @moonward.Schedule[Unit, Out], () -> Bool) -> Unit
 
-pub struct WaitGraph {
-  // private fields
-}
+type WaitGraph
 pub fn WaitGraph::add_edge(Self, Int32, Int32) -> Unit
 pub fn WaitGraph::detect_cycle(Self) -> Array[Int32]?
 pub fn WaitGraph::new() -> Self

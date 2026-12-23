@@ -27,8 +27,8 @@ pub fn IoSplit::record_compute(self : IoSplit, ns : Int64) -> Unit {
 
 ///|
 /// Wait-for dependency graph with DFS cycle detection for deadlock diagnosis.
-pub struct WaitGraph {
-  priv edges : Map[Int32, Array[Int32]]
+struct WaitGraph {
+  edges : Map[Int32, Array[Int32]]
 }
 
 ///|
