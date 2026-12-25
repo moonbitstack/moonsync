@@ -1,6 +1,6 @@
 name = "moonbitstack/moonsync"
 
-version = "0.3.1"
+version = "0.3.2"
 
 readme = "README.md"
 
@@ -32,11 +32,11 @@ description = "Unified async, concurrency, parallelism, and zero-copy IPC founda
 source = "src"
 
 import {
-  "moonbitstack/moondate@0.3.0",
+  "moonbitstack/moondate@0.4.0",
   "moonbitstack/moonknob@0.4.0",
-  "moonbitstack/moonvar@0.4.0",
-  "moonbitstack/moonward@0.4.1",
-  "moonbitstack/moonstl@0.7.1",
-  "moonbitstack/moonast@0.4.0",
+  "moonbitstack/moonvar@0.5.0",
+  "moonbitstack/moonward@0.4.2",
+  "moonbitstack/moonstl@0.7.2",
+  "moonbitstack/moonast@0.5.0",
   "moonbitlang/async@0.22.11",
 }
