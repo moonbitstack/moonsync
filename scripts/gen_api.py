@@ -138,7 +138,8 @@ def parse_mbti(folder: str) -> list[dict]:
             i += 1
             continue
         if line.startswith("#"):
-            attrs.append(line)
+            if not line.startswith("#derive"):
+                attrs.append(line)
             i += 1
             continue
         if not line or not (line.startswith("pub") or line.startswith("type ") or line.startswith("struct ")):

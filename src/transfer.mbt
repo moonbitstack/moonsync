@@ -6,6 +6,41 @@
 pub(open) trait Transfer {
   fn byte_len(Self) -> Int32
   fn encode_bytes(Self) -> Bytes
+  fn decode_bytes(BytesView) -> Self raise SyncError
+}
+
+///|
+/// Writes `val` into `dst` starting at `at`, returning bytes written.
+pub fn[T : Transfer] encode_into(
+  val : T,
+  dst : @slice.MutByteSlice,
+  at~ : Int32 = 0,
+) -> Int32 raise SyncError {
+  let encoded = val.encode_bytes()
+  dst.copy_from(encoded[:], at~) catch {
+    err => raise SyncError::IpcFault(Show::to_string(err))
+  }
+  encoded.length()
+}
+
+///|
+/// Reads a `Transfer` value from a `@slice.MutByteSlice` window `[at, at + len)`.
+pub fn[T : Transfer] decode_from(
+  src : @slice.MutByteSlice,
+  at~ : Int32 = 0,
+  len~ : Int32,
+) -> T raise SyncError {
+  if len < 0 || at < 0 || at + len > src.length() {
+    raise SyncError::InvalidArg("slice window out of bounds")
+  }
+  let arr : FixedArray[Byte] = FixedArray::make(len, b'\x00')
+  for i in 0..<len {
+    arr[i] = src.get(at + i) catch {
+      err => raise SyncError::IpcFault(Show::to_string(err))
+    }
+  }
+  let b = Bytes::from_array(arr[:])
+  T::decode_bytes(b[:])
 }
 
 ///|
@@ -16,6 +51,11 @@ pub impl Transfer for Bytes with fn byte_len(self) {
 ///|
 pub impl Transfer for Bytes with fn encode_bytes(self) {
   self
+}
+
+///|
+pub impl Transfer for Bytes with fn decode_bytes(view) {
+  view.to_owned()
 }
 
 ///|
@@ -33,6 +73,22 @@ pub impl Transfer for Int32 with fn encode_bytes(self) {
 }
 
 ///|
+pub impl Transfer for Int32 with fn decode_bytes(view) {
+  if view.length() < 4 {
+    raise SyncError::InvalidArg("need 4 bytes for Int32")
+  }
+  let buf = @slice.MutByteSlice::alloc(4) catch {
+    e => raise SyncError::IpcFault(Show::to_string(e))
+  }
+  buf.copy_from(view[0:4], at=0) catch {
+    e => raise SyncError::IpcFault(Show::to_string(e))
+  }
+  buf.get_i32(0) catch {
+    e => raise SyncError::IpcFault(Show::to_string(e))
+  }
+}
+
+///|
 pub impl Transfer for Int64 with fn byte_len(_) {
   8
 }
@@ -47,6 +103,22 @@ pub impl Transfer for Int64 with fn encode_bytes(self) {
 }
 
 ///|
+pub impl Transfer for Int64 with fn decode_bytes(view) {
+  if view.length() < 8 {
+    raise SyncError::InvalidArg("need 8 bytes for Int64")
+  }
+  let buf = @slice.MutByteSlice::alloc(8) catch {
+    e => raise SyncError::IpcFault(Show::to_string(e))
+  }
+  buf.copy_from(view[0:8], at=0) catch {
+    e => raise SyncError::IpcFault(Show::to_string(e))
+  }
+  buf.get_i64(0) catch {
+    e => raise SyncError::IpcFault(Show::to_string(e))
+  }
+}
+
+///|
 pub impl Transfer for Double with fn byte_len(_) {
   8
 }
@@ -58,6 +130,22 @@ pub impl Transfer for Double with fn encode_bytes(self) {
     _ => abort("put_f64")
   }
   buf.to_bytes()
+}
+
+///|
+pub impl Transfer for Double with fn decode_bytes(view) {
+  if view.length() < 8 {
+    raise SyncError::InvalidArg("need 8 bytes for Double")
+  }
+  let buf = @slice.MutByteSlice::alloc(8) catch {
+    e => raise SyncError::IpcFault(Show::to_string(e))
+  }
+  buf.copy_from(view[0:8], at=0) catch {
+    e => raise SyncError::IpcFault(Show::to_string(e))
+  }
+  buf.get_f64(0) catch {
+    e => raise SyncError::IpcFault(Show::to_string(e))
+  }
 }
 
 ///|
@@ -101,6 +189,11 @@ pub impl Transfer for OwnedBytes with fn encode_bytes(self) {
     Some(b) => b
     None => b""
   }
+}
+
+///|
+pub impl Transfer for OwnedBytes with fn decode_bytes(view) {
+  OwnedBytes::new(view.to_owned())
 }
 
 ///|

@@ -1,6 +1,10 @@
 // Generated file, DON'T EDIT IT
 package "moonbitstack/moonsync/conc"
 
+import {
+  "moonbitstack/moonsync",
+}
+
 // Values
 
 // Errors
@@ -17,16 +21,40 @@ pub fn[V] ConcArt::range_scan(Self[V], String, String) -> Array[(String, V)]
 pub fn[V] ConcArt::remove(Self[V], String) -> V?
 
 type ConcMap[K, V]
+pub fn[K : Hash + Eq, V] ConcMap::alter(Self[K, V], K, (V?) -> V?) -> V?
 pub fn[K : Hash + Eq, V] ConcMap::contains(Self[K, V], K) -> Bool
 pub fn[K, V] ConcMap::for_each(Self[K, V], (K, V) -> Unit) -> Unit
+#alias("_[_]")
 pub fn[K : Hash + Eq, V] ConcMap::get(Self[K, V], K) -> V?
 pub fn[K : Hash + Eq, V] ConcMap::get_or_insert_with(Self[K, V], K, () -> V) -> V
 pub fn[K : Hash + Eq, V] ConcMap::insert(Self[K, V], K, V) -> V?
+pub fn[K, V] ConcMap::iter2(Self[K, V]) -> Iter2[K, V]
 pub fn[K, V] ConcMap::keys(Self[K, V]) -> Array[K]
 pub fn[K, V] ConcMap::len(Self[K, V]) -> Int32
 pub fn[K : Hash + Eq, V] ConcMap::new(shards? : Int32) -> Self[K, V]
 pub fn[K : Hash + Eq, V] ConcMap::remove(Self[K, V], K) -> V?
 pub fn[K, V] ConcMap::shard_count(Self[K, V]) -> Int32
+
+type ConcQueue[T]
+pub fn[T] ConcQueue::as_sink(Self[T]) -> @moonsync.Sink[T]
+pub fn[T] ConcQueue::as_source(Self[T]) -> @moonsync.Source[T]
+pub fn[T] ConcQueue::close(Self[T]) -> Unit
+pub fn[T] ConcQueue::dequeue(Self[T]) -> T?
+pub fn[T] ConcQueue::enqueue(Self[T], T) -> Bool
+pub fn[T] ConcQueue::is_closed(Self[T]) -> Bool
+pub fn[T] ConcQueue::is_empty(Self[T]) -> Bool
+pub fn[T] ConcQueue::len(Self[T]) -> Int32
+pub fn[T] ConcQueue::new(reclaimer? : &Reclaimer) -> Self[T]
+
+type ConcSkipMap[K, V]
+pub fn[K : Compare, V] ConcSkipMap::find_idx(Self[K, V], K) -> Int32
+#alias("_[_]")
+pub fn[K : Compare, V] ConcSkipMap::get(Self[K, V], K) -> V?
+pub fn[K : Compare, V] ConcSkipMap::insert(Self[K, V], K, V) -> V?
+pub fn[K, V] ConcSkipMap::len(Self[K, V]) -> Int32
+pub fn[K, V] ConcSkipMap::new() -> Self[K, V]
+pub fn[K : Compare, V] ConcSkipMap::range_scan(Self[K, V], K, K) -> Array[(K, V)]
+pub fn[K : Compare, V] ConcSkipMap::remove(Self[K, V], K) -> V?
 
 type Ebr
 pub fn Ebr::epoch(Self) -> Int64

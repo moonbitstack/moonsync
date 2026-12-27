@@ -40,6 +40,18 @@ pub fn Semaphore::acquire_sync(
 }
 
 ///|
+pub async fn Semaphore::acquire(
+  self : Semaphore,
+  n~ : Int32 = 1,
+) -> Unit raise @sync.SyncError {
+  let ev = @sync.Event::from_poll(
+    try_poll=() => if self.try_acquire(n~) { Some(()) } else { None },
+    subscribe=wake => if self.try_acquire(n~) { wake(()) },
+  )
+  ev.wait()
+}
+
+///|
 pub fn Semaphore::release(self : Semaphore, n~ : Int32 = 1) -> Unit {
   if n > 0 {
     let _ = self.permits.fetch_add(n)
@@ -151,6 +163,15 @@ pub fn WaitGroup::wait_sync(self : WaitGroup) -> Unit raise @sync.SyncError {
 }
 
 ///|
+pub async fn WaitGroup::wait(self : WaitGroup) -> Unit raise @sync.SyncError {
+  let ev = @sync.Event::from_poll(
+    try_poll=() => if self.is_zero() { Some(()) } else { None },
+    subscribe=wake => if self.is_zero() { wake(()) },
+  )
+  ev.wait()
+}
+
+///|
 /// One-shot countdown latch (C++20 `std::latch`).
 struct Latch {
   count : @atomic.AtomicInt
@@ -176,6 +197,15 @@ pub fn Latch::is_ready(self : Latch) -> Bool {
 ///|
 pub fn Latch::try_wait(self : Latch) -> Bool {
   self.is_ready()
+}
+
+///|
+pub async fn Latch::wait(self : Latch) -> Unit raise @sync.SyncError {
+  let ev = @sync.Event::from_poll(
+    try_poll=() => if self.is_ready() { Some(()) } else { None },
+    subscribe=wake => if self.is_ready() { wake(()) },
+  )
+  ev.wait()
 }
 
 ///|
@@ -283,81 +313,4 @@ pub fn[T] LazyLock::is_initialized(self : LazyLock[T]) -> Bool {
 ///|
 pub fn[T] LazyLock::get(self : LazyLock[T]) -> T {
   self.cell.get_or_init(self.init)
-}
-
-///|
-/// Stateless singleflight request coalescing group (`FlightGroup`).
-struct FlightGroup[K, V] {
-  inflight : Map[K, V]
-}
-
-///|
-pub fn[K : Hash + Eq, V] FlightGroup::new() -> FlightGroup[K, V] {
-  { inflight: Map([]), }
-}
-
-///|
-pub fn[K, V] FlightGroup::in_flight_count(self : FlightGroup[K, V]) -> Int32 {
-  self.inflight.length()
-}
-
-///|
-pub fn[K : Hash + Eq, V] FlightGroup::do_sync(
-  self : FlightGroup[K, V],
-  key : K,
-  f : () -> V,
-) -> (V, Bool) {
-  match self.inflight.get(key) {
-    Some(v) => (v, true)
-    None => {
-      let v = f()
-      self.inflight.set(key, v)
-      (v, false)
-    }
-  }
-}
-
-///|
-/// Key-coalescing batch loader (`DataLoader` / Haxl pattern).
-struct BatchGather[K, V] {
-  max_batch : Int32
-  pending : Array[K]
-  loader : (ArrayView[K]) -> Array[V]
-}
-
-///|
-pub fn[K, V] BatchGather::new(
-  max_batch : Int32,
-  loader : (ArrayView[K]) -> Array[V],
-) -> BatchGather[K, V] {
-  { max_batch: if max_batch < 1 { 1 } else { max_batch }, pending: [], loader, }
-}
-
-///|
-pub fn[K, V] BatchGather::enqueue(self : BatchGather[K, V], key : K) -> Int32 {
-  self.pending.push(key)
-  self.pending.length()
-}
-
-///|
-pub fn[K, V] BatchGather::flush(self : BatchGather[K, V]) -> Array[V] {
-  if self.pending.is_empty() {
-    return []
-  }
-  let out : Array[V] = []
-  let mut i = 0
-  while i < self.pending.length() {
-    let end = if i + self.max_batch < self.pending.length() {
-      i + self.max_batch
-    } else {
-      self.pending.length()
-    }
-    let chunk = (self.loader)(self.pending[i:end])
-    for v in chunk {
-      out.push(v)
-    }
-    i = end
-  }
-  self.pending.clear()
-  out
 }

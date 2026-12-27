@@ -1,4 +1,5 @@
 import {
+  "moonbitstack/moonsync" @sync,
   "moonbitstack/moonsync/atomic",
 }
 

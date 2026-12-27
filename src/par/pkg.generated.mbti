@@ -8,6 +8,8 @@ import {
 }
 
 // Values
+pub fn effective_workers(detected? : Int32, quota_pct? : Int32) -> Int32
+
 pub fn par_for(Int32, schedule? : ParSchedule, grain? : Int32, (Int32) -> Unit) -> Unit
 
 pub fn[A, B] par_map(ArrayView[A], schedule? : ParSchedule, (A) -> B) -> Array[B]
@@ -72,6 +74,14 @@ pub fn TaskGraph::add_node(Self, String, () -> Unit) -> Int32
 pub fn TaskGraph::execute(Self) -> Array[Int32] raise @moonsync.SyncError
 pub fn TaskGraph::new() -> Self
 pub fn TaskGraph::validate_acyclic(Self) -> Bool
+
+type WorkStealingPool
+pub fn WorkStealingPool::drain_all(Self) -> Int32
+pub fn WorkStealingPool::new(workers? : Int32) -> Self
+pub fn WorkStealingPool::steal_count(Self) -> Int64
+pub fn WorkStealingPool::submit_to(Self, Int32, () -> Unit) -> Unit
+pub fn WorkStealingPool::workers(Self) -> Int32
+pub impl @moonsync.Executor for WorkStealingPool
 
 // Type aliases
 

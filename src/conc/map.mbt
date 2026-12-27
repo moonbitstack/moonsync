@@ -36,8 +36,56 @@ fn[K : Hash, V] ConcMap::shard_of(self : ConcMap[K, V], key : K) -> Map[K, V] {
 }
 
 ///|
+#alias("_[_]")
 pub fn[K : Hash + Eq, V] ConcMap::get(self : ConcMap[K, V], key : K) -> V? {
   self.shard_of(key).get(key)
+}
+
+///|
+/// Atomically transforms the entry for `key` using `f(current) -> next`.
+pub fn[K : Hash + Eq, V] ConcMap::alter(
+  self : ConcMap[K, V],
+  key : K,
+  f : (V?) -> V?,
+) -> V? {
+  let shard = self.shard_of(key)
+  let old = shard.get(key)
+  let next = f(old)
+  match (old, next) {
+    (None, Some(v)) => {
+      shard.set(key, v)
+      let _ = self.count.fetch_add(1)
+    }
+    (Some(_), Some(v)) => shard.set(key, v)
+    (Some(_), None) => {
+      shard.remove(key)
+      let _ = self.count.fetch_sub(1)
+    }
+    (None, None) => ()
+  }
+  next
+}
+
+///|
+pub fn[K, V] ConcMap::iter2(self : ConcMap[K, V]) -> Iter2[K, V] {
+  let pairs : Array[(K, V)] = []
+  for s in self.shards {
+    for entry in s {
+      pairs.push(entry)
+    }
+  }
+  let mut idx = 0
+  Iter2(
+    Iter(fn() {
+      if idx >= pairs.length() {
+        None
+      } else {
+        let p = pairs[idx]
+        idx += 1
+        Some(p)
+      }
+    }),
+  )
 }
 
 ///|

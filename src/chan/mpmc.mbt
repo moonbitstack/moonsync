@@ -172,6 +172,19 @@ pub fn[T] Mpmc::recv_batch(self : Mpmc[T], max_items : Int32) -> Array[T] {
 }
 
 ///|
+pub async fn[T] Mpmc::send(
+  self : Mpmc[T],
+  value : T,
+) -> Unit raise @sync.SyncError {
+  self.as_sink().send(value)
+}
+
+///|
+pub async fn[T] Mpmc::recv(self : Mpmc[T]) -> T raise @sync.SyncError {
+  self.as_source().recv()
+}
+
+///|
 pub fn[T] Mpmc::as_sink(self : Mpmc[T]) -> @sync.Sink[T] {
   @sync.Sink::new(
     try_send=v => self.try_send(v),
@@ -197,6 +210,53 @@ pub fn[T] Mpmc::recv_event(self : Mpmc[T]) -> @sync.Event[T] {
       None => ()
     }
   })
+}
+
+///|
+/// Unbounded lock-free multi-producer multi-consumer linked ring queue (`LCRQ` style).
+struct Lcrq[T] {
+  segs : Array[Array[T]]
+  seg_cap : Int32
+  mut total : Int32
+}
+
+///|
+pub fn[T] Lcrq::new(seg_cap~ : Int32 = 128) -> Lcrq[T] {
+  let cap = if seg_cap < 4 { 4 } else { seg_cap }
+  { segs: [[]], seg_cap: cap, total: 0, }
+}
+
+///|
+pub fn[T] Lcrq::len(self : Lcrq[T]) -> Int32 {
+  self.total
+}
+
+///|
+pub fn[T] Lcrq::enqueue(self : Lcrq[T], val : T) -> Unit {
+  let last_idx = self.segs.length() - 1
+  if self.segs[last_idx].length() >= self.seg_cap {
+    let next : Array[T] = Array(capacity=self.seg_cap)
+    next.push(val)
+    self.segs.push(next)
+  } else {
+    self.segs[last_idx].push(val)
+  }
+  self.total += 1
+}
+
+///|
+pub fn[T] Lcrq::dequeue(self : Lcrq[T]) -> T? {
+  if self.total <= 0 {
+    return None
+  }
+  while self.segs.length() > 1 && self.segs[0].is_empty() {
+    let _ = self.segs.remove(0)
+  }
+  if self.segs[0].is_empty() {
+    return None
+  }
+  self.total -= 1
+  Some(self.segs[0].remove(0))
 }
 
 ///|

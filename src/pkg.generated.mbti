@@ -3,15 +3,28 @@ package "moonbitstack/moonsync"
 
 import {
   "moonbitlang/core/debug",
+  "moonbitstack/moondate",
+  "moonbitstack/moonknob",
+  "moonbitstack/moonvar/slice",
   "moonbitstack/moonward",
 }
 
 // Values
+pub fn[C : Clock] after_event(C, @moondate.Span) -> Event[Unit]
+
 pub async fn[R, T] bracket(acquire~ : async () -> R, release~ : async (R) -> Unit, use_~ : async (R) -> T) -> T
 
 pub fn[R, T] bracket_sync(acquire~ : () -> R raise, release~ : (R) -> Unit, use_~ : (R) -> T raise) -> T raise
 
-pub fn[T] run_sync((Scope) -> T raise) -> T raise
+pub fn[T : Transfer] decode_from(@slice.MutByteSlice, at? : Int32, len~ : Int32) -> T raise SyncError
+
+pub fn[T : Transfer] encode_into(T, @slice.MutByteSlice, at? : Int32) -> Int32 raise SyncError
+
+pub async fn[T] run(config? : SyncConfig, async (Scope) -> T) -> T
+
+pub fn[T] run_sync(config? : SyncConfig, (Scope) -> T raise) -> T raise
+
+pub let sync_config : SyncConfig
 
 pub async fn[T] uncancelable(async () -> T noraise, fallback~ : () -> T) -> T noraise + nocancel
 
@@ -69,9 +82,11 @@ pub impl Closable for DropGuard
 
 type Event[T]
 pub fn[T] Event::always(T) -> Self[T]
+pub fn[T] Event::choose(ArrayView[Self[T]]) -> Self[T]
 pub fn[T] Event::from_poll(try_poll~ : () -> T?, subscribe~ : ((T) -> Unit) -> Unit, nack? : () -> Unit) -> Self[T]
 pub fn[T, U] Event::map(Self[T], (T) -> U) -> Self[U]
 pub fn[T] Event::never() -> Self[T]
+pub fn[T] Event::prepare(() -> Self[T]) -> Self[T]
 pub fn[T] Event::try_wait(Self[T]) -> T?
 pub async fn[T] Event::wait(Self[T]) -> T raise SyncError
 pub fn[T] Event::wait_sync(Self[T]) -> T raise SyncError
@@ -119,21 +134,28 @@ pub fn[T] Sample::read(Self[T]) -> T
 
 pub struct Scope {
   cancel_token : CancelToken
+  config : SyncConfig
   // private fields
 }
+pub async fn[T] Scope::all(Self, ArrayView[async () -> T], max_concurrency? : Int32) -> Array[T] raise SyncError
 pub async fn[A, B] Scope::both(Self, async () -> A, async () -> B) -> (A, B) raise SyncError
 pub fn Scope::close_all(Self) -> Unit
 pub async fn Scope::close_all_async(Self) -> Unit
 pub fn Scope::defer_fn(Self, () -> Unit) -> Unit
-pub fn[T] Scope::fiber(Self, () -> T raise SyncError) -> Task[T]
-pub fn[T] Scope::go(Self, async () -> T) -> Task[T]
+#callsite(autofill(loc))
+pub fn[T] Scope::fiber(Self, () -> T raise SyncError, loc~ : SourceLoc) -> Task[T]
+#callsite(autofill(loc))
+pub fn[T] Scope::go(Self, async () -> T, loc~ : SourceLoc) -> Task[T]
 pub fn Scope::manage(Self, &Closable) -> Unit
 pub fn Scope::manage_async(Self, &AsyncClosable) -> Unit
-pub fn Scope::new(parent? : CancelToken) -> Self
-pub fn[In, Out] Scope::process(Self, In, (In) -> Out raise SyncError) -> Task[Out]
+pub fn Scope::new(parent? : CancelToken, config? : SyncConfig) -> Self
+#callsite(autofill(loc))
+pub fn[In, Out] Scope::process(Self, In, (In) -> Out raise SyncError, loc~ : SourceLoc) -> Task[Out]
 pub async fn[T] Scope::race(Self, async () -> T, async () -> T) -> T raise SyncError
 pub fn[C : Clock, Out, T] Scope::retry(Self, schedule~ : @moonward.Schedule[SyncError, Out], clock~ : C, () -> T raise SyncError) -> T raise SyncError
-pub fn[In, Out] Scope::thread(Self, In, (In) -> Out raise SyncError) -> Task[Out]
+pub fn Scope::spawn_locations(Self) -> Array[SourceLoc]
+#callsite(autofill(loc))
+pub fn[In, Out] Scope::thread(Self, In, (In) -> Out raise SyncError, loc~ : SourceLoc) -> Task[Out]
 
 type SimClock
 pub fn SimClock::advance_ns(Self, Int64) -> Unit
@@ -144,14 +166,31 @@ pub impl Clock for SimClock
 type Sink[T]
 pub fn[T] Sink::close(Self[T]) -> Unit
 pub fn[T] Sink::new(try_send~ : (T) -> Bool, send_sync~ : (T) -> Unit raise SyncError, close~ : () -> Unit) -> Self[T]
+pub async fn[T] Sink::send(Self[T], T) -> Unit raise SyncError
 pub fn[T] Sink::send_sync(Self[T], T) -> Unit raise SyncError
 pub fn[T] Sink::try_send(Self[T], T) -> Bool
 
 type Source[T]
 pub fn[T] Source::is_closed(Self[T]) -> Bool
 pub fn[T] Source::new(try_recv~ : () -> T?, recv_sync~ : () -> T raise SyncError, is_closed~ : () -> Bool) -> Self[T]
+pub async fn[T] Source::recv(Self[T]) -> T raise SyncError
 pub fn[T] Source::recv_sync(Self[T]) -> T raise SyncError
 pub fn[T] Source::try_recv(Self[T]) -> T?
+
+#derive(Eq, @debug.Debug)
+pub struct SyncConfig {
+  coop_budget : Int32
+  default_stack_bytes : Int32
+  max_concurrency : Int32
+  default_chan_cap : Int32
+  fair_select : Bool
+}
+pub fn SyncConfig::equal(Self, Self) -> Bool
+pub fn SyncConfig::new(coop_budget? : Int32, default_stack_bytes? : Int32, max_concurrency? : Int32, default_chan_cap? : Int32, fair_select? : Bool) -> Self
+pub fn SyncConfig::not_equal(Self, Self) -> Bool
+#callsite(autofill(loc))
+pub fn SyncConfig::resolve(config? : Self, coop_budget? : Int32, default_stack_bytes? : Int32, max_concurrency? : Int32, default_chan_cap? : Int32, fair_select? : Bool, wins? : @moonknob.Wins, clash? : @moonknob.OnClash[Self], loc~ : SourceLoc) -> Self
+pub fn SyncConfig::to_repr(Self) -> @debug.Repr
 
 type Task[T]
 pub fn[T] Task::cancel(Self[T]) -> Unit
@@ -164,11 +203,27 @@ pub fn[T] Task::new(carrier? : CarrierKind, cancel_token? : CancelToken) -> Self
 pub fn[T] Task::on_done(Self[T]) -> Event[Outcome[T]]
 pub fn[T] Task::try_join(Self[T]) -> T?
 
+type TaskGroup[T]
+pub async fn[T] TaskGroup::join_all(Self[T]) -> Array[T] raise SyncError
+pub fn[T] TaskGroup::len(Self[T]) -> Int32
+pub fn[T] TaskGroup::new(Scope, max_concurrency? : Int32) -> Self[T]
+pub fn[T] TaskGroup::spawn(Self[T], async () -> T) -> Task[T]
+
 // Type aliases
 
 // Traits
 pub(open) trait AsyncClosable {
   async fn close_async(Self) -> Unit
+}
+
+pub(open) trait ByteSink {
+  fn try_write_bytes(Self, BytesView) -> Bool
+  fn close_bytes(Self) -> Unit
+}
+
+pub(open) trait ByteSource {
+  fn try_read_bytes(Self) -> Bytes?
+  fn is_closed_bytes(Self) -> Bool
 }
 
 pub(open) trait Clock {
@@ -201,6 +256,7 @@ pub(open) trait TraceHook {
 pub(open) trait Transfer {
   fn byte_len(Self) -> Int32
   fn encode_bytes(Self) -> Bytes
+  fn decode_bytes(BytesView) -> Self raise SyncError
 }
 pub impl Transfer for Int32
 pub impl Transfer for Int64

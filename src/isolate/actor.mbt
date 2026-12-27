@@ -105,13 +105,14 @@ pub impl SupervisionPolicy for OneForAll with fn on_failure(
 }
 
 ///|
-/// Strongly typed actor handle with bounded mailbox, `ask_sync`, and dead-letter
-/// accounting.
+/// Strongly typed actor handle with bounded mailbox, `ask_sync`, `ask`,
+/// `watch`/`link` death notifications, and dead-letter accounting.
 struct ActorRef[Msg] {
   actor_name : String
   mailbox : @chan.Mpmc[Msg]
   handler : (Msg) -> Unit raise
   dead_letter : ((Msg) -> Unit)?
+  watchers : Array[(String) -> Unit]
   policy : &SupervisionPolicy
   mut stopped : Bool
   mut restarts : Int32
@@ -140,9 +141,48 @@ pub fn[Msg] ActorRef::dead_letter_count(self : ActorRef[Msg]) -> Int32 {
 }
 
 ///|
+pub fn[Msg] ActorRef::watch(
+  self : ActorRef[Msg],
+  on_down : (String) -> Unit,
+) -> Unit {
+  if self.stopped {
+    on_down(self.actor_name)
+  } else {
+    self.watchers.push(on_down)
+  }
+}
+
+///|
 pub fn[Msg] ActorRef::stop(self : ActorRef[Msg]) -> Unit {
+  if self.stopped {
+    return
+  }
   self.stopped = true
   self.mailbox.close()
+  let ws = self.watchers.copy()
+  self.watchers.clear()
+  for w in ws {
+    w(self.actor_name)
+  }
+}
+
+///|
+pub async fn[Msg] ActorRef::tell(
+  self : ActorRef[Msg],
+  msg : Msg,
+) -> Unit raise @sync.SyncError {
+  self.mailbox.send(msg)
+}
+
+///|
+pub async fn[Msg, Res] ActorRef::ask(
+  self : ActorRef[Msg],
+  make : (@chan.OneshotTx[Res]) -> Msg,
+) -> Res raise @sync.SyncError {
+  let (tx, rx) = @chan.oneshot()
+  self.tell(make(tx))
+  let _ = self.drain()
+  rx.to_event().wait()
 }
 
 ///|
@@ -255,6 +295,7 @@ pub fn[Msg] ActorSystem::spawn(
     mailbox: @chan.Mpmc::new(capacity~),
     handler,
     dead_letter,
+    watchers: [],
     policy: self.policy,
     stopped: false,
     restarts: 0,

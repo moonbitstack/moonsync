@@ -3,10 +3,11 @@ package "moonbitstack/moonsync/chan"
 
 import {
   "moonbitstack/moonsync",
+  "moonbitstack/moonvar/slice",
 }
 
 // Values
-pub fn byte_pipe(capacity? : Int32) -> (PipeWriter, PipeReader) raise @moonsync.SyncError
+pub fn byte_pipe(capacity? : Int32, high_watermark? : Int32, low_watermark? : Int32) -> (PipeWriter, PipeReader) raise @moonsync.SyncError
 
 pub fn[T] mpsc(capacity? : Int32) -> Mpmc[T]
 
@@ -23,7 +24,15 @@ pub fn[T] Broadcast::subscribe(Self[T]) -> BroadcastRx[T]
 
 type BroadcastRx[T]
 pub fn[T] BroadcastRx::lagged(Self[T]) -> Int64
+pub async fn[T] BroadcastRx::recv(Self[T]) -> T raise @moonsync.SyncError
+pub fn[T] BroadcastRx::to_event(Self[T]) -> @moonsync.Event[T]
 pub fn[T] BroadcastRx::try_recv(Self[T]) -> T?
+
+type Lcrq[T]
+pub fn[T] Lcrq::dequeue(Self[T]) -> T?
+pub fn[T] Lcrq::enqueue(Self[T], T) -> Unit
+pub fn[T] Lcrq::len(Self[T]) -> Int32
+pub fn[T] Lcrq::new(seg_cap? : Int32) -> Self[T]
 
 #alias(Mpsc)
 type Mpmc[T]
@@ -35,9 +44,11 @@ pub fn[T] Mpmc::close(Self[T]) -> Unit
 pub fn[T] Mpmc::is_closed(Self[T]) -> Bool
 pub fn[T] Mpmc::len(Self[T]) -> Int32
 pub fn[T] Mpmc::new(capacity? : Int32) -> Self[T]
+pub async fn[T] Mpmc::recv(Self[T]) -> T raise @moonsync.SyncError
 pub fn[T] Mpmc::recv_batch(Self[T], Int32) -> Array[T]
 pub fn[T] Mpmc::recv_event(Self[T]) -> @moonsync.Event[T]
 pub fn[T] Mpmc::recv_sync(Self[T]) -> T raise @moonsync.SyncError
+pub async fn[T] Mpmc::send(Self[T], T) -> Unit raise @moonsync.SyncError
 pub fn[T] Mpmc::send_batch(Self[T], ArrayView[T]) -> Int32
 pub fn[T] Mpmc::send_sync(Self[T], T) -> Unit raise @moonsync.SyncError
 pub fn[T] Mpmc::try_recv(Self[T]) -> T?
@@ -57,11 +68,16 @@ pub fn PipeReader::advance_to(Self, consumed~ : Int32, examined~ : Int32) -> Uni
 pub fn PipeReader::buffered_len(Self) -> Int32
 pub fn PipeReader::examined_len(Self) -> Int32
 pub fn PipeReader::is_closed(Self) -> Bool
+pub fn PipeReader::low_watermark(Self) -> Int32
+pub async fn PipeReader::read_async(Self) -> Bytes raise @moonsync.SyncError
 pub fn PipeReader::read_bytes(Self) -> Bytes raise @moonsync.SyncError
 
 type PipeWriter
 pub fn PipeWriter::close(Self) -> Unit
+pub async fn PipeWriter::flush_async(Self) -> Unit raise @moonsync.SyncError
+pub fn PipeWriter::is_backpressured(Self) -> Bool
 pub fn PipeWriter::write_bytes(Self, BytesView) -> Int32 raise @moonsync.SyncError
+pub fn PipeWriter::write_slice(Self) -> @slice.MutByteSlice raise @moonsync.SyncError
 pub impl @moonsync.Closable for PipeWriter
 
 type Spsc[T]
@@ -90,6 +106,7 @@ type WatchRx[T]
 pub fn[T] WatchRx::borrow(Self[T]) -> T
 pub fn[T] WatchRx::changed(Self[T]) -> T?
 pub fn[T] WatchRx::has_changed(Self[T]) -> Bool
+pub fn[T] WatchRx::wait_changed(Self[T]) -> @moonsync.Event[T]
 
 // Type aliases
 

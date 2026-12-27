@@ -35,6 +35,8 @@ pub struct ProactorDriver {
 }
 pub fn ProactorDriver::new() -> Self
 pub fn ProactorDriver::pending_completions(Self) -> Int32
+pub fn ProactorDriver::runnext_hits(Self) -> Int64
+pub fn ProactorDriver::schedule_next(Self, () -> Unit) -> Unit
 pub fn ProactorDriver::submit_completion(Self, Int64, Int32, (Int64, Int32) -> Unit) -> Unit
 pub fn ProactorDriver::was_woken(Self) -> Bool
 pub impl @moonsync.Driver for ProactorDriver

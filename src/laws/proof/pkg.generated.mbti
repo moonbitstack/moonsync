@@ -4,7 +4,13 @@ package "moonbitstack/moonsync/laws/proof"
 // Values
 pub fn law_batch_gather_trigger(Int32, Int32) -> Bool
 
+pub fn law_cancel_token_monotone(Bool, Bool) -> Bool
+
 pub fn law_chase_lev_size_nonneg(Int32, Int32) -> Bool
+
+pub fn law_event_left_bias_priority(Bool, Bool) -> Bool
+
+pub fn law_otp_restart_bounded(Int32, Int32) -> Bool
 
 pub fn law_semaphore_permits_bounded(Int32, Int32, Int32) -> Bool
 
@@ -17,6 +23,8 @@ pub fn law_spsc_count_conservation(Int32, Int32, Int32) -> Bool
 pub fn law_spsc_mask_bounds(Int32, Int32) -> Bool
 
 pub fn law_timer_monotone_advance(Int64, Int64) -> Bool
+
+pub fn law_tl2_commit_version_strict(Int64, Int64) -> Bool
 
 // Errors
 

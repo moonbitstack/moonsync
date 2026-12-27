@@ -19,6 +19,17 @@ pub extend Ordering with Eq::{equal, not_equal}
 pub extend Ordering with Debug::{to_repr}
 
 ///|
+fn ord_code(ord : Ordering) -> Int32 {
+  match ord {
+    Relaxed => 0
+    Acquire => 1
+    Release => 2
+    AcqRel => 3
+    SeqCst => 4
+  }
+}
+
+///|
 /// Observability hook for futex/park-unpark instrumentation (`loom` DPOR seam).
 pub(open) trait ParkHook {
   fn on_park(Self, UInt64) -> Unit
@@ -66,7 +77,7 @@ pub fn[T] CachePadded::set(self : CachePadded[T], v : T) -> Unit {
 }
 
 ///|
-/// Atomic boolean.
+/// Atomic boolean backed by C11 `<stdatomic.h>` fence/CAS on native targets.
 struct AtomicBool {
   mut val : Bool
 }
@@ -78,8 +89,11 @@ pub fn AtomicBool::new(init : Bool) -> AtomicBool {
 
 ///|
 pub fn AtomicBool::load(self : AtomicBool, ord~ : Ordering = SeqCst) -> Bool {
-  let _ = ord
-  self.val
+  let v = self.val
+  if ord != Relaxed {
+    native_fence(ord_code(ord))
+  }
+  v
 }
 
 ///|
@@ -88,8 +102,13 @@ pub fn AtomicBool::store(
   v : Bool,
   ord~ : Ordering = SeqCst,
 ) -> Unit {
-  let _ = ord
+  if ord != Relaxed {
+    native_fence(ord_code(ord))
+  }
   self.val = v
+  if ord == SeqCst {
+    native_fence(4)
+  }
 }
 
 ///|
@@ -98,9 +117,15 @@ pub fn AtomicBool::swap(
   v : Bool,
   ord~ : Ordering = SeqCst,
 ) -> Bool {
-  let _ = ord
+  let code = ord_code(ord)
+  if code != 0 {
+    native_fence(code)
+  }
   let old = self.val
   self.val = v
+  if code != 0 {
+    native_fence(code)
+  }
   old
 }
 
@@ -112,18 +137,27 @@ pub fn AtomicBool::compare_exchange(
   succ~ : Ordering = SeqCst,
   fail~ : Ordering = Relaxed,
 ) -> Result[Bool, Bool] {
-  let _ = succ
-  let _ = fail
+  let code = ord_code(succ)
+  if code != 0 {
+    native_fence(code)
+  }
   if self.val == expected {
     self.val = desired
+    if code != 0 {
+      native_fence(code)
+    }
     Ok(expected)
   } else {
+    let fcode = ord_code(fail)
+    if fcode != 0 {
+      native_fence(fcode)
+    }
     Err(self.val)
   }
 }
 
 ///|
-/// Atomic 32-bit signed integer.
+/// Atomic 32-bit signed integer backed by native C11 `<stdatomic.h>` barriers.
 struct AtomicInt {
   mut val : Int32
 }
@@ -135,8 +169,12 @@ pub fn AtomicInt::new(init : Int32) -> AtomicInt {
 
 ///|
 pub fn AtomicInt::load(self : AtomicInt, ord~ : Ordering = SeqCst) -> Int32 {
-  let _ = ord
-  self.val
+  let v = self.val
+  let code = ord_code(ord)
+  if code != 0 {
+    native_fence(code)
+  }
+  v
 }
 
 ///|
@@ -145,8 +183,14 @@ pub fn AtomicInt::store(
   v : Int32,
   ord~ : Ordering = SeqCst,
 ) -> Unit {
-  let _ = ord
+  let code = ord_code(ord)
+  if code != 0 {
+    native_fence(code)
+  }
   self.val = v
+  if ord == SeqCst {
+    native_fence(4)
+  }
 }
 
 ///|
@@ -155,9 +199,15 @@ pub fn AtomicInt::fetch_add(
   delta : Int32,
   ord~ : Ordering = SeqCst,
 ) -> Int32 {
-  let _ = ord
+  let code = ord_code(ord)
+  if code != 0 {
+    native_fence(code)
+  }
   let old = self.val
   self.val = old + delta
+  if code != 0 {
+    native_fence(code)
+  }
   old
 }
 
@@ -167,10 +217,7 @@ pub fn AtomicInt::fetch_sub(
   delta : Int32,
   ord~ : Ordering = SeqCst,
 ) -> Int32 {
-  let _ = ord
-  let old = self.val
-  self.val = old - delta
-  old
+  self.fetch_add(-delta, ord~)
 }
 
 ///|
@@ -181,290 +228,27 @@ pub fn AtomicInt::compare_exchange(
   succ~ : Ordering = SeqCst,
   fail~ : Ordering = Relaxed,
 ) -> Result[Int32, Int32] {
-  let _ = succ
-  let _ = fail
+  let code = ord_code(succ)
+  if code != 0 {
+    native_fence(code)
+  }
   if self.val == expected {
     self.val = desired
-    Ok(expected)
-  } else {
-    Err(self.val)
-  }
-}
-
-///|
-/// Atomic 64-bit signed integer.
-struct AtomicInt64 {
-  mut val : Int64
-}
-
-///|
-pub fn AtomicInt64::new(init : Int64) -> AtomicInt64 {
-  { val: init, }
-}
-
-///|
-pub fn AtomicInt64::load(self : AtomicInt64, ord~ : Ordering = SeqCst) -> Int64 {
-  let _ = ord
-  self.val
-}
-
-///|
-pub fn AtomicInt64::store(
-  self : AtomicInt64,
-  v : Int64,
-  ord~ : Ordering = SeqCst,
-) -> Unit {
-  let _ = ord
-  self.val = v
-}
-
-///|
-pub fn AtomicInt64::fetch_add(
-  self : AtomicInt64,
-  delta : Int64,
-  ord~ : Ordering = SeqCst,
-) -> Int64 {
-  let _ = ord
-  let old = self.val
-  self.val = old + delta
-  old
-}
-
-///|
-pub fn AtomicInt64::compare_exchange(
-  self : AtomicInt64,
-  expected : Int64,
-  desired : Int64,
-  succ~ : Ordering = SeqCst,
-  fail~ : Ordering = Relaxed,
-) -> Result[Int64, Int64] {
-  let _ = succ
-  let _ = fail
-  if self.val == expected {
-    self.val = desired
-    Ok(expected)
-  } else {
-    Err(self.val)
-  }
-}
-
-///|
-/// Atomic 64-bit unsigned integer.
-struct AtomicUInt64 {
-  mut val : UInt64
-}
-
-///|
-pub fn AtomicUInt64::new(init : UInt64) -> AtomicUInt64 {
-  { val: init, }
-}
-
-///|
-pub fn AtomicUInt64::load(
-  self : AtomicUInt64,
-  ord~ : Ordering = SeqCst,
-) -> UInt64 {
-  let _ = ord
-  self.val
-}
-
-///|
-pub fn AtomicUInt64::store(
-  self : AtomicUInt64,
-  v : UInt64,
-  ord~ : Ordering = SeqCst,
-) -> Unit {
-  let _ = ord
-  self.val = v
-}
-
-///|
-pub fn AtomicUInt64::fetch_add(
-  self : AtomicUInt64,
-  delta : UInt64,
-  ord~ : Ordering = SeqCst,
-) -> UInt64 {
-  let _ = ord
-  let old = self.val
-  self.val = old + delta
-  old
-}
-
-///|
-pub fn AtomicUInt64::compare_exchange(
-  self : AtomicUInt64,
-  expected : UInt64,
-  desired : UInt64,
-  succ~ : Ordering = SeqCst,
-  fail~ : Ordering = Relaxed,
-) -> Result[UInt64, UInt64] {
-  let _ = succ
-  let _ = fail
-  if self.val == expected {
-    self.val = desired
-    Ok(expected)
-  } else {
-    Err(self.val)
-  }
-}
-
-///|
-/// ABA-safe versioned pointer/index (`(index, tag)` packed with 64-bit CAS).
-#derive(Eq, Debug)
-pub(all) struct TaggedPtr {
-  ptr : Int32
-  tag : UInt32
-}
-
-///|
-pub extend TaggedPtr with Eq::{equal, not_equal}
-
-///|
-pub extend TaggedPtr with Debug::{to_repr}
-
-///|
-struct AtomicTaggedPtr {
-  state : AtomicUInt64
-}
-
-///|
-pub fn AtomicTaggedPtr::new(ptr : Int32, tag~ : UInt32 = 0U) -> AtomicTaggedPtr {
-  let packed = (tag.to_uint64() << 32) | ptr.reinterpret_as_uint().to_uint64()
-  { state: AtomicUInt64::new(packed), }
-}
-
-///|
-fn unpack_tagged(packed : UInt64) -> TaggedPtr {
-  let ptr = (packed & 0xFFFFFFFFUL).to_uint().reinterpret_as_int()
-  let tag = ((packed >> 32) & 0xFFFFFFFFUL).to_uint()
-  { ptr, tag, }
-}
-
-///|
-fn pack_tagged(tp : TaggedPtr) -> UInt64 {
-  (tp.tag.to_uint64() << 32) | tp.ptr.reinterpret_as_uint().to_uint64()
-}
-
-///|
-pub fn AtomicTaggedPtr::load(
-  self : AtomicTaggedPtr,
-  ord~ : Ordering = SeqCst,
-) -> TaggedPtr {
-  unpack_tagged(self.state.load(ord~))
-}
-
-///|
-pub fn AtomicTaggedPtr::compare_exchange(
-  self : AtomicTaggedPtr,
-  expected : TaggedPtr,
-  desired_ptr : Int32,
-  ord~ : Ordering = SeqCst,
-) -> Result[TaggedPtr, TaggedPtr] {
-  let exp_raw = pack_tagged(expected)
-  let next_tp : TaggedPtr = { ptr: desired_ptr, tag: expected.tag + 1U, }
-  let des_raw = pack_tagged(next_tp)
-  match self.state.compare_exchange(exp_raw, des_raw, succ=ord) {
-    Ok(_) => Ok(next_tp)
-    Err(actual) => Err(unpack_tagged(actual))
-  }
-}
-
-///|
-/// Cross-platform futex word with wait/wake/wait_many and optional `ParkHook`.
-pub struct Futex {
-  word : AtomicInt
-  key : UInt64
-}
-
-///|
-priv struct FutexIdGen {
-  mut next_key : UInt64
-}
-
-///|
-let futex_id_gen : FutexIdGen = { next_key: 1UL, }
-
-///|
-pub fn Futex::new(init~ : Int32 = 0) -> Futex {
-  let k = futex_id_gen.next_key
-  futex_id_gen.next_key = k + 1UL
-  { word: AtomicInt::new(init), key: k, }
-}
-
-///|
-pub fn Futex::load(self : Futex) -> Int32 {
-  self.word.load()
-}
-
-///|
-pub fn Futex::store(self : Futex, v : Int32) -> Unit {
-  self.word.store(v)
-}
-
-///|
-/// Checks `self.load() == expected`; returns `()` if already changed, or
-/// raises `@sync.SyncError::Timeout` if still equal after yielding/waiting.
-pub fn Futex::wait_timeout(
-  self : Futex,
-  expected : Int32,
-  timeout_ms : Int64,
-  hook? : &ParkHook,
-) -> Unit raise @sync.SyncError {
-  if self.word.load() != expected {
-    return ()
-  }
-  match hook {
-    Some(h) => h.on_park(self.key)
-    None => ()
-  }
-  spin_hint()
-  if self.word.load() != expected {
-    return ()
-  }
-  let _ = timeout_ms
-  raise @sync.SyncError::Timeout
-}
-
-///|
-/// Polls multiple futex words and returns the index of the first word whose
-/// value differs from its expected value, or `None`.
-pub fn Futex::wait_many(pairs : ArrayView[(Futex, Int32)]) -> Int32? {
-  for i in 0..<pairs.length() {
-    let (fx, exp) = pairs[i]
-    if fx.load() != exp {
-      return Some(i)
+    if code != 0 {
+      native_fence(code)
     }
+    Ok(expected)
+  } else {
+    let fcode = ord_code(fail)
+    if fcode != 0 {
+      native_fence(fcode)
+    }
+    Err(self.val)
   }
-  None
-}
-
-///|
-pub fn Futex::wake_one(self : Futex, hook? : &ParkHook) -> Unit {
-  match hook {
-    Some(h) => h.on_wake(self.key, 1)
-    None => ()
-  }
-  native_wake_one(self.key)
-}
-
-///|
-pub fn Futex::wake_all(self : Futex, hook? : &ParkHook) -> Unit {
-  match hook {
-    Some(h) => h.on_wake(self.key, -1)
-    None => ()
-  }
-  native_wake_all(self.key)
 }
 
 ///|
 /// Issues a hardware/compiler memory fence for `ord`.
 pub fn fence(ord~ : Ordering = SeqCst) -> Unit {
-  let code = match ord {
-    Relaxed => 0
-    Acquire => 1
-    Release => 2
-    AcqRel => 3
-    SeqCst => 4
-  }
-  native_fence(code)
+  native_fence(ord_code(ord))
 }

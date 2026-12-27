@@ -12,6 +12,8 @@ pub fn[S] check_linearizable(S, ArrayView[HistoryOp], (S, String, Int32) -> (S, 
 
 pub fn explore(Array[Array[Op]], (Map[Int32, Int32], Map[Int32, Int32]) -> Bool, config? : LoomConfig) -> LoomReport
 
+pub fn explore_wmm(Int32, Int32, Array[Array[Op]], model? : MemoryModel, max_schedules? : Int32, (ArrayView[Int32], ArrayView[Array[Int32]]) -> Bool) -> WmmReport
+
 pub let loom_config : LoomConfig
 
 pub fn loom_error(String) -> @moonsync.SyncError
@@ -43,6 +45,17 @@ pub struct LoomReport {
   counterexample : Array[TraceStep]?
 }
 
+#derive(Eq, @debug.Debug)
+pub(all) enum MemoryModel {
+  Sc
+  Tso
+  Armv8
+  Rvwmo
+}
+pub fn MemoryModel::equal(Self, Self) -> Bool
+pub fn MemoryModel::not_equal(Self, Self) -> Bool
+pub fn MemoryModel::to_repr(Self) -> @debug.Repr
+
 pub(all) enum Op {
   Load(var_id~ : Int32, reg~ : Int32)
   Store(var_id~ : Int32, val~ : Int32)
@@ -56,6 +69,14 @@ pub(all) struct TraceStep {
   tid : Int32
   pc : Int32
   op_desc : String
+}
+
+pub struct WmmReport {
+  model : MemoryModel
+  explored : Int32
+  sleep_pruned : Int32
+  passed : Bool
+  counterexample : Array[TraceStep]?
 }
 
 // Type aliases

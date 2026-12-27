@@ -5,6 +5,8 @@
 /// Zero-copy framing byte pipe inspired by `.NET System.IO.Pipelines`.
 priv struct PipeState {
   buf : @slice.MutByteSlice
+  high_watermark : Int32
+  low_watermark : Int32
   mut read_pos : Int32
   mut write_pos : Int32
   mut examined_pos : Int32
@@ -24,19 +26,79 @@ struct PipeReader {
 ///|
 pub fn byte_pipe(
   capacity~ : Int32 = 4096,
+  high_watermark~ : Int32 = -1,
+  low_watermark~ : Int32 = -1,
 ) -> (PipeWriter, PipeReader) raise @sync.SyncError {
   let cap = if capacity < 16 { 16 } else { capacity }
+  let hw = if high_watermark <= 0 || high_watermark > cap {
+    cap * 3 / 4
+  } else {
+    high_watermark
+  }
+  let lw = if low_watermark < 0 || low_watermark >= hw {
+    cap / 4
+  } else {
+    low_watermark
+  }
   let buf = @slice.MutByteSlice::alloc(cap) catch {
     err => raise @sync.SyncError::IpcFault(Show::to_string(err))
   }
   let state : PipeState = {
     buf,
+    high_watermark: hw,
+    low_watermark: lw,
     read_pos: 0,
     write_pos: 0,
     examined_pos: 0,
     closed: false,
   }
   ({ state, }, { state, })
+}
+
+///|
+pub fn PipeWriter::is_backpressured(self : PipeWriter) -> Bool {
+  self.state.write_pos - self.state.read_pos >= self.state.high_watermark
+}
+
+///|
+pub fn PipeWriter::write_slice(
+  self : PipeWriter,
+) -> @slice.MutByteSlice raise @sync.SyncError {
+  if self.state.closed {
+    raise @sync.SyncError::Closed
+  }
+  self.state.buf
+}
+
+///|
+pub async fn PipeWriter::flush_async(
+  self : PipeWriter,
+) -> Unit raise @sync.SyncError {
+  if self.state.closed {
+    raise @sync.SyncError::Closed
+  }
+  let ev : @sync.Event[Unit] = @sync.Event::from_poll(
+    try_poll=() => if self.is_backpressured() { None } else { Some(()) },
+    subscribe=wake => if !self.is_backpressured() { wake(()) },
+  )
+  ev.wait()
+}
+
+///|
+pub async fn PipeReader::read_async(
+  self : PipeReader,
+) -> Bytes raise @sync.SyncError {
+  let ev : @sync.Event[Bytes] = @sync.Event::from_poll(
+    try_poll=() => {
+      if self.buffered_len() > 0 {
+        Some(self.read_bytes() catch { _ => b"" })
+      } else {
+        None
+      }
+    },
+    subscribe=wake => wake(self.read_bytes() catch { _ => b"" }),
+  )
+  ev.wait()
 }
 
 ///|
@@ -93,6 +155,11 @@ pub impl @sync.Closable for PipeWriter with fn close_sync(self) {
 ///|
 pub fn PipeReader::buffered_len(self : PipeReader) -> Int32 {
   self.state.write_pos - self.state.read_pos
+}
+
+///|
+pub fn PipeReader::low_watermark(self : PipeReader) -> Int32 {
+  self.state.low_watermark
 }
 
 ///|

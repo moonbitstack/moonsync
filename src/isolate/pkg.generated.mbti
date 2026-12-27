@@ -13,6 +13,7 @@ import {
 
 // Types and methods
 type ActorRef[Msg]
+pub async fn[Msg, Res] ActorRef::ask(Self[Msg], (@chan.OneshotTx[Res]) -> Msg) -> Res raise @moonsync.SyncError
 pub fn[Msg, Res] ActorRef::ask_sync(Self[Msg], (@chan.OneshotTx[Res]) -> Msg) -> Res raise @moonsync.SyncError
 pub fn[Msg] ActorRef::dead_letter_count(Self[Msg]) -> Int32
 pub fn[Msg] ActorRef::drain(Self[Msg]) -> Int32
@@ -21,8 +22,10 @@ pub fn[Msg] ActorRef::name(Self[Msg]) -> String
 pub fn[Msg] ActorRef::restart_count(Self[Msg]) -> Int32
 pub fn[Msg] ActorRef::step_one(Self[Msg]) -> Bool
 pub fn[Msg] ActorRef::stop(Self[Msg]) -> Unit
+pub async fn[Msg] ActorRef::tell(Self[Msg], Msg) -> Unit raise @moonsync.SyncError
 pub fn[Msg] ActorRef::tell_sync(Self[Msg], Msg) -> Unit raise @moonsync.SyncError
 pub fn[Msg] ActorRef::try_tell(Self[Msg], Msg) -> Bool
+pub fn[Msg] ActorRef::watch(Self[Msg], (String) -> Unit) -> Unit
 
 type ActorSystem
 pub fn ActorSystem::new(policy? : &SupervisionPolicy) -> Self

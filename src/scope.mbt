@@ -9,18 +9,36 @@ fn run_async_root(f : async () -> Unit noraise + nocancel) = "%async.run"
 /// (`go`, `fiber`, `thread`, `process`) and LIFO closeable resources.
 pub struct Scope {
   cancel_token : CancelToken
+  config : SyncConfig
   priv on_teardown : Array[() -> Unit]
   priv resources : Array[&Closable]
   priv async_resources : Array[&AsyncClosable]
+  priv spawn_sites : Array[SourceLoc]
 }
 
 ///|
-pub fn Scope::new(parent? : CancelToken) -> Scope {
+pub fn Scope::new(
+  parent? : CancelToken,
+  config~ : SyncConfig = sync_config,
+) -> Scope {
   let tok = match parent {
     Some(p) => p.child()
     None => CancelToken::new()
   }
-  { cancel_token: tok, on_teardown: [], resources: [], async_resources: [], }
+  {
+    cancel_token: tok,
+    config,
+    on_teardown: [],
+    resources: [],
+    async_resources: [],
+    spawn_sites: [],
+  }
+}
+
+///|
+/// Recorded `#callsite` locations for child tasks spawned inside `self`.
+pub fn Scope::spawn_locations(self : Scope) -> Array[SourceLoc] {
+  self.spawn_sites.copy()
 }
 
 ///|
@@ -79,7 +97,13 @@ pub async fn Scope::close_all_async(self : Scope) -> Unit {
 
 ///|
 /// Spawns a stackless coroutine task (`CarrierKind::Coro`) inside `self`.
-pub fn[T] Scope::go(self : Scope, f : async () -> T) -> Task[T] {
+#callsite(autofill(loc))
+pub fn[T] Scope::go(
+  self : Scope,
+  f : async () -> T,
+  loc~ : SourceLoc,
+) -> Task[T] {
+  self.spawn_sites.push(loc)
   let task : Task[T] = Task::new(
     carrier=Coro,
     cancel_token=self.cancel_token.child(),
@@ -107,7 +131,13 @@ pub fn[T] Scope::go(self : Scope, f : async () -> T) -> Task[T] {
 
 ///|
 /// Spawns a fiber task (`CarrierKind::Fiber`) inside `self`.
-pub fn[T] Scope::fiber(self : Scope, f : () -> T raise SyncError) -> Task[T] {
+#callsite(autofill(loc))
+pub fn[T] Scope::fiber(
+  self : Scope,
+  f : () -> T raise SyncError,
+  loc~ : SourceLoc,
+) -> Task[T] {
+  self.spawn_sites.push(loc)
   let task : Task[T] = Task::new(
     carrier=Fiber,
     cancel_token=self.cancel_token.child(),
@@ -124,11 +154,14 @@ pub fn[T] Scope::fiber(self : Scope, f : () -> T raise SyncError) -> Task[T] {
 
 ///|
 /// Spawns a cross-thread transferable task (`CarrierKind::Thread`) inside `self`.
+#callsite(autofill(loc))
 pub fn[In, Out] Scope::thread(
   self : Scope,
   input : In,
   f : (In) -> Out raise SyncError,
+  loc~ : SourceLoc,
 ) -> Task[Out] {
+  self.spawn_sites.push(loc)
   let task : Task[Out] = Task::new(
     carrier=Thread,
     cancel_token=self.cancel_token.child(),
@@ -145,11 +178,14 @@ pub fn[In, Out] Scope::thread(
 
 ///|
 /// Spawns a process-isolated transferable task (`CarrierKind::Process`) inside `self`.
+#callsite(autofill(loc))
 pub fn[In, Out] Scope::process(
   self : Scope,
   input : In,
   f : (In) -> Out raise SyncError,
+  loc~ : SourceLoc,
 ) -> Task[Out] {
+  self.spawn_sites.push(loc)
   let task : Task[Out] = Task::new(
     carrier=Process,
     cancel_token=self.cancel_token.child(),
@@ -162,6 +198,76 @@ pub fn[In, Out] Scope::process(
     e => task.complete(Err(e))
   }
   task
+}
+
+///|
+/// Dynamic bounded task group (`tokio::task::JoinSet` / Python `TaskGroup`).
+struct TaskGroup[T] {
+  scope : Scope
+  tasks : Array[Task[T]]
+  limit : Int32
+}
+
+///|
+pub fn[T] TaskGroup::new(
+  scope : Scope,
+  max_concurrency~ : Int32 = scope.config.max_concurrency,
+) -> TaskGroup[T] {
+  {
+    scope,
+    tasks: [],
+    limit: if max_concurrency < 1 {
+      1
+    } else {
+      max_concurrency
+    },
+  }
+}
+
+///|
+pub fn[T] TaskGroup::len(self : TaskGroup[T]) -> Int32 {
+  self.tasks.length()
+}
+
+///|
+pub fn[T] TaskGroup::spawn(self : TaskGroup[T], f : async () -> T) -> Task[T] {
+  if self.tasks.length() >= self.limit {
+    let _ = self.tasks[0].try_join()
+  }
+  let t = self.scope.go(f)
+  self.tasks.push(t)
+  t
+}
+
+///|
+/// Awaits all tasks in order; on the first error, cancels all remaining siblings.
+pub async fn[T] TaskGroup::join_all(
+  self : TaskGroup[T],
+) -> Array[T] raise SyncError {
+  let out : Array[T] = Array(capacity=self.tasks.length())
+  for i in 0..<self.tasks.length() {
+    errdefer (for j in 0..<self.tasks.length() {
+      if j != i {
+        self.tasks[j].cancel()
+      }
+    })
+    out.push(self.tasks[i].join())
+  }
+  out
+}
+
+///|
+/// Runs `jobs` concurrently inside `self`, cancelling siblings if any job fails.
+pub async fn[T] Scope::all(
+  self : Scope,
+  jobs : ArrayView[async () -> T],
+  max_concurrency~ : Int32 = self.config.max_concurrency,
+) -> Array[T] raise SyncError {
+  let grp : TaskGroup[T] = TaskGroup::new(self, max_concurrency~)
+  for job in jobs {
+    let _ = grp.spawn(job)
+  }
+  grp.join_all()
 }
 
 ///|
@@ -230,10 +336,26 @@ pub fn[C : Clock, Out, T] Scope::retry(
 }
 
 ///|
+/// Top-level async structured concurrency entrypoint.
+pub async fn[T] run(
+  config~ : SyncConfig = sync_config,
+  body : async (Scope) -> T,
+) -> T {
+  let scope = Scope::new(config~)
+  errdefer scope.close_all()
+  let out = body(scope)
+  scope.close_all_async()
+  out
+}
+
+///|
 /// Opens a structured `Scope`, runs `body`, and cancels/closes all children
 /// and managed resources on exit.
-pub fn[T] run_sync(body : (Scope) -> T raise) -> T raise {
-  let scope = Scope::new()
+pub fn[T] run_sync(
+  config~ : SyncConfig = sync_config,
+  body : (Scope) -> T raise,
+) -> T raise {
+  let scope = Scope::new(config~)
   errdefer scope.close_all()
   let out = body(scope)
   scope.close_all()

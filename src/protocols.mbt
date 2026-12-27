@@ -70,6 +70,8 @@ pub(open) trait TraceHook {
 
 ///|
 /// Horizontal Sink protocol decoupling producers from concrete channel/ring types.
+/// Note: MoonBit traits do not accept generic type parameters `[T]`, so `Sink[T]`
+/// provides a unified tri-modal (`try_send` / `send_sync` / `send`) adapter.
 struct Sink[T] {
   try_send_fn : (T) -> Bool
   send_sync_fn : (T) -> Unit raise SyncError
@@ -93,6 +95,23 @@ pub fn[T] Sink::try_send(self : Sink[T], val : T) -> Bool {
 ///|
 pub fn[T] Sink::send_sync(self : Sink[T], val : T) -> Unit raise SyncError {
   (self.send_sync_fn)(val)
+}
+
+///|
+pub async fn[T] Sink::send(self : Sink[T], val : T) -> Unit raise SyncError {
+  if self.try_send(val) {
+    return ()
+  }
+  async_suspend(fn(resume_fn) {
+    let ok = try {
+      self.send_sync(val)
+      true
+    } catch {
+      _ => false
+    }
+    resume_fn(ok)
+  })
+  |> ok => { if !ok { raise SyncError::Full } }
 }
 
 ///|
@@ -128,6 +147,27 @@ pub fn[T] Source::recv_sync(self : Source[T]) -> T raise SyncError {
 }
 
 ///|
+pub async fn[T] Source::recv(self : Source[T]) -> T raise SyncError {
+  match self.try_recv() {
+    Some(v) => return v
+    None => ()
+  }
+  let res : T? = async_suspend(fn(resume_fn) {
+    let got : T? = Some(self.recv_sync()) catch { _ => None }
+    resume_fn(got)
+  })
+  match res {
+    Some(v) => v
+    None =>
+      if self.is_closed() {
+        raise SyncError::Closed
+      } else {
+        raise SyncError::Empty
+      }
+  }
+}
+
+///|
 pub fn[T] Source::is_closed(self : Source[T]) -> Bool {
   (self.is_closed_fn)()
 }
@@ -146,4 +186,18 @@ pub fn[T] EventSource::new(to_event~ : () -> Event[T]) -> EventSource[T] {
 ///|
 pub fn[T] EventSource::to_event(self : EventSource[T]) -> Event[T] {
   (self.to_event_fn)()
+}
+
+///|
+/// Unparameterized byte-level sink trait for zero-wrapper custom transports.
+pub(open) trait ByteSink {
+  fn try_write_bytes(Self, BytesView) -> Bool
+  fn close_bytes(Self) -> Unit
+}
+
+///|
+/// Unparameterized byte-level source trait for zero-wrapper custom transports.
+pub(open) trait ByteSource {
+  fn try_read_bytes(Self) -> Bytes?
+  fn is_closed_bytes(Self) -> Bool
 }

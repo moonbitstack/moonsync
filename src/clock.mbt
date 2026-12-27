@@ -65,6 +65,23 @@ pub impl Clock for SimClock with fn now_ns(self) {
 }
 
 ///|
+/// Returns an `Event[Unit]` that becomes ready once `clock` reaches `now + span`.
+pub fn[C : Clock] after_event(clock : C, span : @moondate.Span) -> Event[Unit] {
+  let delta_ns = (span.total_seconds() * 1_000_000_000.0).to_int64()
+  let deadline = clock.now_ns() + (if delta_ns < 0L { 0L } else { delta_ns })
+  Event::from_poll(
+    try_poll=fn() { if clock.now_ns() >= deadline { Some(()) } else { None } },
+    subscribe=fn(wake) {
+      let rem = deadline - clock.now_ns()
+      if rem > 0L {
+        clock.sleep_sync(rem)
+      }
+      wake(())
+    },
+  )
+}
+
+///|
 pub impl Clock for SimClock with fn sleep_sync(self, delta_ns) {
   self.advance_ns(delta_ns)
 }

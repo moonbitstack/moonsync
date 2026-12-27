@@ -13,6 +13,19 @@ import {
 // Errors
 
 // Types and methods
+type AsyncStream[T]
+pub fn[T, U] AsyncStream::buffer_unordered_async(Self[T], concurrency? : Int32, async (T) -> U) -> Self[U]
+pub async fn[T] AsyncStream::collect_async(Self[T]) -> Array[T]
+pub fn[T, U] AsyncStream::flat_map_async(Self[T], async (T) -> Self[U]) -> Self[U]
+pub async fn[T] AsyncStream::for_each_async(Self[T], async (T) -> Unit) -> Unit
+pub fn[T] AsyncStream::from_array(ArrayView[T]) -> Self[T]
+pub fn[T] AsyncStream::from_source(@moonsync.Source[T]) -> Self[T]
+pub fn[T] AsyncStream::make(async () -> T?) -> Self[T]
+pub fn[T, U] AsyncStream::map_async(Self[T], concurrency? : Int32, policy? : &BackpressurePolicy, async (T) -> U) -> Self[U]
+pub async fn[T] AsyncStream::next(Self[T]) -> T?
+pub fn[T, S] AsyncStream::scan_async(Self[T], S, async (S, T) -> S) -> Self[S]
+pub async fn[T] AsyncStream::share(Self[T], Int32, policy? : &BackpressurePolicy) -> Array[Self[T]]
+
 pub struct DropNewestPolicy {
   cap : Int32
 }

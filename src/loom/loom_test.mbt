@@ -94,3 +94,25 @@ test "Porcupine-style LinearizabilityChecker accepts valid and rejects invalid F
   ]
   @test.assert_eq(@loom.check_linearizable([], invalid[:], step), false)
 }
+
+///|
+test "explore_wmm detects missing Fence on Armv8 and passes with Fence" {
+  let no_fence : Array[Array[@loom.Op]] = [
+    [@loom.Store(var_id=0, val=1), @loom.Load(var_id=1, reg=0)],
+    [@loom.Store(var_id=1, val=1), @loom.Load(var_id=0, reg=0)],
+  ]
+  let inv = fn(_mem : ArrayView[Int32], regs : ArrayView[Array[Int32]]) {
+    !(regs[0][0] == 0 && regs[1][0] == 0)
+  }
+  let bad = @loom.explore_wmm(2, 1, no_fence, model=Armv8, inv)
+  @test.assert_eq(bad.passed, false)
+  @test.assert_eq(bad.counterexample is Some(_), true)
+
+  let with_fence : Array[Array[@loom.Op]] = [
+    [@loom.Store(var_id=0, val=1), @loom.Fence, @loom.Load(var_id=1, reg=0)],
+    [@loom.Store(var_id=1, val=1), @loom.Fence, @loom.Load(var_id=0, reg=0)],
+  ]
+  let ok = @loom.explore_wmm(2, 1, with_fence, model=Rvwmo, inv)
+  @test.assert_eq(ok.passed, true)
+  @test.assert_eq(ok.sleep_pruned >= 0, true)
+}

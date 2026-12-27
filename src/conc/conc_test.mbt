@@ -77,3 +77,36 @@ test "ConcArt ordered prefix_scan and range_scan" {
   @test.assert_eq(art.remove("car"), Some(1))
   @test.assert_eq(art.len(), 3)
 }
+
+///|
+test "ConcQueue FIFO Sink/Source and ConcSkipMap ordered range_scan" {
+  let q : @conc.ConcQueue[Int32] = @conc.ConcQueue::new()
+  let sink = q.as_sink()
+  let src = q.as_source()
+  @test.assert_eq(sink.try_send(10), true)
+  @test.assert_eq(sink.try_send(20), true)
+  @test.assert_eq(src.try_recv(), Some(10))
+  @test.assert_eq(src.try_recv(), Some(20))
+  @test.assert_eq(src.try_recv(), None)
+
+  let m : @conc.ConcMap[String, Int32] = @conc.ConcMap::new(shards=4)
+  let _ = m.alter("k", fn(_) { Some(5) })
+  @test.assert_eq(m["k"], Some(5))
+  let _ = m.alter("k", fn(old) { old.map(fn(v) { v * 2 }) })
+  @test.assert_eq(m["k"], Some(10))
+  let mut seen = 0
+  for _k, _v in m.iter2() {
+    seen += 1
+  }
+  @test.assert_eq(seen, 1)
+
+  let sm : @conc.ConcSkipMap[Int32, String] = @conc.ConcSkipMap::new()
+  let _ = sm.insert(3, "c")
+  let _ = sm.insert(1, "a")
+  let _ = sm.insert(2, "b")
+  let _ = sm.insert(4, "d")
+  @test.assert_eq(sm[2], Some("b"))
+  @test.assert_eq(sm.range_scan(2, 3), [(2, "b"), (3, "c")])
+  @test.assert_eq(sm.remove(2), Some("b"))
+  @test.assert_eq(sm.len(), 3)
+}

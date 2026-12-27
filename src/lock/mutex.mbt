@@ -212,6 +212,22 @@ pub fn[T, R] Mutex::with_lock_mut(
 }
 
 ///|
+/// Async mutex scope preventing holding an OS lock across suspension points.
+pub async fn[T, R] Mutex::with_lock_async(
+  self : Mutex[T],
+  f : async (T) -> R,
+) -> R raise @sync.SyncError {
+  let g = self.lock_sync()
+  defer g.release()
+  let res = f(g.get()) catch {
+    @sync.SyncError::Cancelled => raise @sync.SyncError::Cancelled
+    @sync.SyncError::Timeout => raise @sync.SyncError::Timeout
+    e => raise @sync.SyncError::IpcFault(e.to_string())
+  }
+  res
+}
+
+///|
 /// Multiple-reader / single-writer lock.
 struct RwLock[T] {
   mut value : T
@@ -342,5 +358,31 @@ pub fn[T, R] RwLock::with_write(
   let (next_val, res) = f(g.get())
   g.set(next_val)
   g.release()
+  res
+}
+
+///|
+pub async fn[T, R] RwLock::with_read_async(
+  self : RwLock[T],
+  f : async (T) -> R,
+) -> R raise @sync.SyncError {
+  let g = self.read_sync()
+  defer g.release()
+  f(g.get()) catch {
+    e => raise @sync.SyncError::IpcFault(e.to_string())
+  }
+}
+
+///|
+pub async fn[T, R] RwLock::with_write_async(
+  self : RwLock[T],
+  f : async (T) -> (T, R),
+) -> R raise @sync.SyncError {
+  let g = self.write_sync()
+  defer g.release()
+  let (next_val, res) = f(g.get()) catch {
+    e => raise @sync.SyncError::IpcFault(e.to_string())
+  }
+  g.set(next_val)
   res
 }

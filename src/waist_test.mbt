@@ -93,3 +93,27 @@ test "LocalKey, CancelToken hierarchy, bracket, and Scope::retry with moonward.S
   @test.assert_eq(attempts, 3)
   @test.assert_eq(order, ["second", "first"])
 }
+
+///|
+test "SyncConfig::resolve, Event::choose/prepare, and Transfer decode_bytes" {
+  let cfg = @moonsync.SyncConfig::resolve(coop_budget=128, max_concurrency=64)
+  @test.assert_eq(cfg.coop_budget, 128)
+  @test.assert_eq(cfg.max_concurrency, 64)
+
+  let mut nacks = 0
+  let evs : Array[@moonsync.Event[Int32]] = [
+    @moonsync.Event::never(),
+    @moonsync.Event::always(7),
+    @moonsync.Event::always(9).with_nack(fn() { nacks += 1 }),
+  ]
+  @test.assert_eq(@moonsync.Event::choose(evs[:]).try_wait(), Some(7))
+  @test.assert_eq(nacks, 1)
+  @test.assert_eq(
+    @moonsync.Event::prepare(fn() { @moonsync.Event::always(99) }).try_wait(),
+    Some(99),
+  )
+
+  let enc = @moonsync.Transfer::encode_bytes(123456)
+  let dec : Int32 = @moonsync.Transfer::decode_bytes(enc[:])
+  @test.assert_eq(dec, 123456)
+}

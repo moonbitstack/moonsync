@@ -117,16 +117,48 @@ priv struct CompletionEntry {
 }
 
 ///|
-/// Completion-queue proactor driver unifying IOCP/io_uring/kqueue/event-loop callbacks.
+/// Completion-queue proactor driver with Go-style 1-slot `runnext` hot handoff
+/// and 61-step global fairness poll check (`SY20`).
 pub struct ProactorDriver {
   clock : @sync.MonotonicClock
   priv completions : Array[CompletionEntry]
+  priv mut runnext : (() -> Unit)?
+  priv ready : Array[() -> Unit]
+  priv mut tick_count : Int32
+  priv mut runnext_hits : Int64
   priv mut woken : Bool
 }
 
 ///|
 pub fn ProactorDriver::new() -> ProactorDriver {
-  { clock: @sync.MonotonicClock::new(), completions: [], woken: false, }
+  {
+    clock: @sync.MonotonicClock::new(),
+    completions: [],
+    runnext: None,
+    ready: [],
+    tick_count: 0,
+    runnext_hits: 0L,
+    woken: false,
+  }
+}
+
+///|
+/// Schedules a task via the L1-hot 1-slot `runnext` handoff, displacing any
+/// previous occupant to the global ready queue.
+pub fn ProactorDriver::schedule_next(
+  self : ProactorDriver,
+  job : () -> Unit,
+) -> Unit {
+  match self.runnext {
+    Some(prev) => self.ready.push(prev)
+    None => ()
+  }
+  self.runnext = Some(job)
+}
+
+///|
+pub fn ProactorDriver::runnext_hits(self : ProactorDriver) -> Int64 {
+  self.runnext_hits
 }
 
 ///|
@@ -152,6 +184,29 @@ pub fn ProactorDriver::pending_completions(self : ProactorDriver) -> Int32 {
 ///|
 pub impl @sync.Driver for ProactorDriver with fn poll_once(self, _timeout_ms) {
   self.woken = false
+  let mut ran = 0
+  // Go G-M-P fairness: check global ready queue every 61st step.
+  self.tick_count += 1
+  if self.tick_count % 61 == 0 && !self.ready.is_empty() {
+    let job = self.ready.remove(0)
+    job()
+    ran += 1
+  } else {
+    match self.runnext {
+      Some(job) => {
+        self.runnext = None
+        self.runnext_hits += 1L
+        job()
+        ran += 1
+      }
+      None =>
+        if !self.ready.is_empty() {
+          let job = self.ready.remove(0)
+          job()
+          ran += 1
+        }
+    }
+  }
   let batch : Array[CompletionEntry] = []
   for c in self.completions {
     batch.push(c)
@@ -159,8 +214,9 @@ pub impl @sync.Driver for ProactorDriver with fn poll_once(self, _timeout_ms) {
   self.completions.clear()
   for c in batch {
     (c.cb)(c.id, c.result)
+    ran += 1
   }
-  batch.length()
+  ran
 }
 
 ///|

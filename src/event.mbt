@@ -73,6 +73,47 @@ pub fn[T] Event::from_poll(
 }
 
 ///|
+/// Dynamically combines `N` events in left-biased priority order (`Hopac Alt.choose`).
+pub fn[T] Event::choose(events : ArrayView[Event[T]]) -> Event[T] {
+  let combined : Array[EventBranch[T]] = []
+  for ev in events {
+    for b in ev.branches {
+      combined.push(b)
+    }
+  }
+  { branches: combined, }
+}
+
+///|
+/// Lazily constructs an event at poll/subscribe time (`Hopac Alt.prepareFun`).
+pub fn[T] Event::prepare(make : () -> Event[T]) -> Event[T] {
+  {
+    branches: [
+      {
+        try_poll: fn() { make().try_wait() },
+        subscribe: fn(wake) {
+          let inner = make()
+          let mut fired = false
+          for i in 0..<inner.branches.length() {
+            (inner.branches[i].subscribe)(fn(v) {
+              if !fired {
+                fired = true
+                fire_nacks(inner.branches, i)
+                wake(v)
+              }
+            })
+            if fired {
+              break
+            }
+          }
+        },
+        nack: None,
+      },
+    ],
+  }
+}
+
+///|
 /// Maps the outcome of `self` using `f`.
 pub fn[T, U] Event::map(self : Event[T], f : (T) -> U) -> Event[U] {
   let mapped : Array[EventBranch[U]] = []

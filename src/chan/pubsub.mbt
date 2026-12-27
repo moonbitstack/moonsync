@@ -130,6 +130,16 @@ pub fn[T] WatchRx::changed(self : WatchRx[T]) -> T? {
 }
 
 ///|
+pub fn[T] WatchRx::wait_changed(self : WatchRx[T]) -> @sync.Event[T] {
+  @sync.Event::from_poll(try_poll=() => self.changed(), subscribe=wake => {
+    match self.changed() {
+      Some(v) => wake(v)
+      None => ()
+    }
+  })
+}
+
+///|
 /// Multi-subscriber bounded broadcast bus with configurable `replay` history.
 struct Broadcast[T] {
   items : Array[(Int64, T)]
@@ -195,6 +205,23 @@ pub fn[T] BroadcastRx::try_recv(self : BroadcastRx[T]) -> T? {
     }
   }
   None
+}
+
+///|
+pub async fn[T] BroadcastRx::recv(
+  self : BroadcastRx[T],
+) -> T raise @sync.SyncError {
+  self.to_event().wait()
+}
+
+///|
+pub fn[T] BroadcastRx::to_event(self : BroadcastRx[T]) -> @sync.Event[T] {
+  @sync.Event::from_poll(try_poll=() => self.try_recv(), subscribe=wake => {
+    match self.try_recv() {
+      Some(v) => wake(v)
+      None => ()
+    }
+  })
 }
 
 ///|
